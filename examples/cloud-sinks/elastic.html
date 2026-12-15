@@ -233,7 +233,7 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="elastic-opensearch">
-<h1>Elastic / OpenSearch<a class="headerlink" href="#elastic-opensearch" title="Link to this heading"></a></h1>
+<span id="elastic--opensearch"></span><h1>Elastic / OpenSearch<a class="headerlink" href="#elastic-opensearch" title="Link to this heading"></a></h1>
 <p>Send JSON logs to Elastic Cloud or OpenSearch using the HTTP sink or a custom sink built on <code class="docutils literal notranslate"><span class="pre">CloudSinkBase</span></code>.</p>
 <section id="quick-sketch">
 <h2>Quick sketch<a class="headerlink" href="#quick-sketch" title="Link to this heading"></a></h2>
@@ -242,7 +242,7 @@
 
 <span class="n">sink</span> <span class="o">=</span> <span class="n">HttpSink</span><span class="p">(</span>
     <span class="n">config</span><span class="o">=</span><span class="n">HttpSinkConfig</span><span class="p">(</span>
-        <span class="n">endpoint</span><span class="o">=</span><span class="s2">&quot;https://elastic.example.com/_bulk&quot;</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="o">=</span><span class="s2">"https://elastic.example.com/_bulk"</span><span class="p">,</span>
         <span class="n">batch_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
         <span class="n">batch_timeout_seconds</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
         <span class="n">batch_format</span><span class="o">=</span><span class="n">BatchFormat</span><span class="o">.</span><span class="n">NDJSON</span><span class="p">,</span>
@@ -279,7 +279,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

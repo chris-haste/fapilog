@@ -240,7 +240,7 @@
 <section id="the-problem-slow-sinks-block-your-app">
 <h2>The Problem: Slow Sinks Block Your App<a class="headerlink" href="#the-problem-slow-sinks-block-your-app" title="Link to this heading"></a></h2>
 <p>In a traditional logging setup, each log call writes directly to the destination:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Request → log.info(&quot;...&quot;) → [WAIT for network/disk] → Continue processing
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Request → log.info("...") → [WAIT for network/disk] → Continue processing
 </pre></div>
 </div>
 <p>When the sink is fast, this works fine. But sinks can slow down:</p>
@@ -319,7 +319,7 @@ Request D → waiting...
 <h3>Audit-Critical Services<a class="headerlink" href="#audit-critical-services" title="Link to this heading"></a></h3>
 <p>For services where every log must be delivered (financial transactions, security events), use a large queue and protected levels:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">max_queue_size</span> <span class="o">=</span> <span class="mi">100_000</span>  <span class="c1"># Large buffer</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">protected_levels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">,</span> <span class="s2">&quot;AUDIT&quot;</span><span class="p">,</span> <span class="s2">&quot;SECURITY&quot;</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">protected_levels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">,</span> <span class="s2">"AUDIT"</span><span class="p">,</span> <span class="s2">"SECURITY"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Protected levels use priority eviction — when the queue is full, lower-priority events are evicted to make room for protected ones.</p>
@@ -333,7 +333,7 @@ Request D → waiting...
 <h3>Queue Depth<a class="headerlink" href="#queue-depth" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">queue_depth_high_watermark</span></code> in logger stats shows the maximum queue depth reached:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Queue high watermark: </span><span class="si">{</span><span class="n">stats</span><span class="o">.</span><span class="n">queue_depth_high_watermark</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Queue high watermark: </span><span class="si">{</span><span class="n">stats</span><span class="o">.</span><span class="n">queue_depth_high_watermark</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>If this approaches <code class="docutils literal notranslate"><span class="pre">max_queue_size</span></code>, you’re hitting backpressure regularly.</p>
@@ -360,16 +360,16 @@ Request D → waiting...
 <span class="c1"># Configure for latency-critical API with backpressure</span>
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;fastapi&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"fastapi"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_backpressure</span><span class="p">(</span><span class="n">drop_on_full</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">wait_ms</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>  <span class="c1"># Max 50ms wait</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/orders/</span><span class="si">{order_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/orders/</span><span class="si">{order_id}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_order</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">Depends</span><span class="p">(</span><span class="n">get_request_logger</span><span class="p">)):</span>
     <span class="c1"># This log call returns in &lt;50ms even if CloudWatch is slow</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Fetching order&quot;</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="n">order_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;order_id&quot;</span><span class="p">:</span> <span class="n">order_id</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Fetching order"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="n">order_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="n">order_id</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -400,7 +400,7 @@ Request D → waiting...
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

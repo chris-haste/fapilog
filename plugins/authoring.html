@@ -237,24 +237,24 @@
 <section id="entry-points">
 <h2>Entry Points<a class="headerlink" href="#entry-points" title="Link to this heading"></a></h2>
 <p>Declare entry points in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> under one of the v3 groups per plugin type:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;fapilog.sinks&quot;</span><span class="p">]</span>
-<span class="s2">&quot;my_sink&quot;</span> <span class="o">=</span> <span class="s2">&quot;my_package.my_sink&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"fapilog.sinks"</span><span class="p">]</span>
+<span class="s2">"my_sink"</span> <span class="o">=</span> <span class="s2">"my_package.my_sink"</span>
 
-<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;fapilog.processors&quot;</span><span class="p">]</span>
-<span class="s2">&quot;my_processor&quot;</span> <span class="o">=</span> <span class="s2">&quot;my_package.my_processor&quot;</span>
+<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"fapilog.processors"</span><span class="p">]</span>
+<span class="s2">"my_processor"</span> <span class="o">=</span> <span class="s2">"my_package.my_processor"</span>
 
-<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;fapilog.enrichers&quot;</span><span class="p">]</span>
-<span class="s2">&quot;my_enricher&quot;</span> <span class="o">=</span> <span class="s2">&quot;my_package.my_enricher&quot;</span>
+<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"fapilog.enrichers"</span><span class="p">]</span>
+<span class="s2">"my_enricher"</span> <span class="o">=</span> <span class="s2">"my_package.my_enricher"</span>
 
-<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;fapilog.redactors&quot;</span><span class="p">]</span>
-<span class="s2">&quot;my_redactor&quot;</span> <span class="o">=</span> <span class="s2">&quot;my_package.my_redactor&quot;</span>
+<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"fapilog.redactors"</span><span class="p">]</span>
+<span class="s2">"my_redactor"</span> <span class="o">=</span> <span class="s2">"my_package.my_redactor"</span>
 
-<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;fapilog.filters&quot;</span><span class="p">]</span>
-<span class="s2">&quot;my_filter&quot;</span> <span class="o">=</span> <span class="s2">&quot;my_package.my_filter&quot;</span>
+<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"fapilog.filters"</span><span class="p">]</span>
+<span class="s2">"my_filter"</span> <span class="o">=</span> <span class="s2">"my_package.my_filter"</span>
 
-<span class="c1"># Fallback generic group (type derived from PLUGIN_METADATA[&quot;plugin_type&quot;]) when needed</span>
-<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;fapilog.plugins&quot;</span><span class="p">]</span>
-<span class="s2">&quot;legacy-plugin&quot;</span> <span class="o">=</span> <span class="s2">&quot;my_package.legacy&quot;</span>
+<span class="c1"># Fallback generic group (type derived from PLUGIN_METADATA["plugin_type"]) when needed</span>
+<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"fapilog.plugins"</span><span class="p">]</span>
+<span class="s2">"legacy-plugin"</span> <span class="o">=</span> <span class="s2">"my_package.legacy"</span>
 </pre></div>
 </div>
 </section>
@@ -268,20 +268,20 @@
 </ul>
 </section>
 <section id="plugin-metadata">
-<h2>PLUGIN_METADATA<a class="headerlink" href="#plugin-metadata" title="Link to this heading"></a></h2>
+<span id="plugin_metadata"></span><h2>PLUGIN_METADATA<a class="headerlink" href="#plugin-metadata" title="Link to this heading"></a></h2>
 <p>Each module must export a <code class="docutils literal notranslate"><span class="pre">PLUGIN_METADATA</span></code> mapping with at least:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PLUGIN_METADATA</span> <span class="o">=</span> <span class="p">{</span>
-  <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;my_plugin&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.2.3&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;plugin_type&quot;</span><span class="p">:</span> <span class="s2">&quot;sink&quot;</span><span class="p">,</span>  <span class="c1"># sink|processor|enricher|redactor|filter</span>
-  <span class="s2">&quot;entry_point&quot;</span><span class="p">:</span> <span class="s2">&quot;my_package.my_sink:Plugin&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;...&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;author&quot;</span><span class="p">:</span> <span class="s2">&quot;Your Name&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;compatibility&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min_fapilog_version&quot;</span><span class="p">:</span> <span class="s2">&quot;3.0.0&quot;</span><span class="p">},</span>
-  <span class="s2">&quot;api_version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0&quot;</span><span class="p">,</span>  <span class="c1"># Plugin API contract version</span>
+  <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"my_plugin"</span><span class="p">,</span>
+  <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.2.3"</span><span class="p">,</span>
+  <span class="s2">"plugin_type"</span><span class="p">:</span> <span class="s2">"sink"</span><span class="p">,</span>  <span class="c1"># sink|processor|enricher|redactor|filter</span>
+  <span class="s2">"entry_point"</span><span class="p">:</span> <span class="s2">"my_package.my_sink:Plugin"</span><span class="p">,</span>
+  <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">,</span>
+  <span class="s2">"author"</span><span class="p">:</span> <span class="s2">"Your Name"</span><span class="p">,</span>
+  <span class="s2">"compatibility"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min_fapilog_version"</span><span class="p">:</span> <span class="s2">"3.0.0"</span><span class="p">},</span>
+  <span class="s2">"api_version"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">,</span>  <span class="c1"># Plugin API contract version</span>
   <span class="c1"># Optional configuration docs</span>
-  <span class="s2">&quot;config_schema&quot;</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
-  <span class="s2">&quot;default_config&quot;</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+  <span class="s2">"config_schema"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+  <span class="s2">"default_config"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -326,7 +326,7 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">MyPluginConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span>
         <span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">extra</span><span class="o">=</span><span class="s2">&quot;forbid&quot;</span><span class="p">,</span>
+        <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">,</span>
         <span class="n">validate_default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 
@@ -339,7 +339,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyPlugin</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my_plugin&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my_plugin"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -385,7 +385,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

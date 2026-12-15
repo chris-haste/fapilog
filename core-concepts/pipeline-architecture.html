@@ -250,12 +250,12 @@
 <section id="pipeline-stages">
 <h2>Pipeline Stages<a class="headerlink" href="#pipeline-stages" title="Link to this heading"></a></h2>
 <section id="application-layer">
-<h3>1. Application Layer<a class="headerlink" href="#application-layer" title="Link to this heading"></a></h3>
+<span id="1-application-layer"></span><h3>1. Application Layer<a class="headerlink" href="#application-layer" title="Link to this heading"></a></h3>
 <p>Your application code calls logging methods:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User action&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;123&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User action"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"123"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>What happens:</strong></p>
@@ -267,10 +267,10 @@
 </ul>
 </section>
 <section id="context-binding">
-<h3>2. Context Binding<a class="headerlink" href="#context-binding" title="Link to this heading"></a></h3>
+<span id="2-context-binding"></span><h3>2. Context Binding<a class="headerlink" href="#context-binding" title="Link to this heading"></a></h3>
 <p>Context is automatically attached to messages:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Context is automatically included</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request processed&quot;</span><span class="p">,</span> <span class="n">status_code</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request processed"</span><span class="p">,</span> <span class="n">status_code</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Context includes:</strong></p>
@@ -283,7 +283,7 @@
 </ul>
 </section>
 <section id="filters">
-<h3>3. Filters<a class="headerlink" href="#filters" title="Link to this heading"></a></h3>
+<span id="3-filters"></span><h3>3. Filters<a class="headerlink" href="#filters" title="Link to this heading"></a></h3>
 <p>Filters run first and can drop or tweak events before any enrichment or redaction. Returning <code class="docutils literal notranslate"><span class="pre">None</span></code> drops the event; returning a dict continues processing.</p>
 <p><strong>Built-in filters:</strong></p>
 <ul class="simple">
@@ -293,7 +293,7 @@
 </ul>
 </section>
 <section id="enrichers">
-<h3>4. Enrichers<a class="headerlink" href="#enrichers" title="Link to this heading"></a></h3>
+<span id="4-enrichers"></span><h3>4. Enrichers<a class="headerlink" href="#enrichers" title="Link to this heading"></a></h3>
 <p>Enrichers add additional metadata to messages:</p>
 <p><strong>Built-in enrichers:</strong></p>
 <ul class="simple">
@@ -303,22 +303,22 @@
 </ul>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Message before enrichment</span>
-<span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;User logged in&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="s2">&quot;123&quot;</span><span class="p">}</span>
+<span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"User logged in"</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">:</span> <span class="s2">"123"</span><span class="p">}</span>
 
 <span class="c1"># Message after enrichment</span>
 <span class="p">{</span>
-  <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;User logged in&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="s2">&quot;123&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;timestamp&quot;</span><span class="p">:</span> <span class="s2">&quot;2024-01-15T10:30:00.123Z&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;process_id&quot;</span><span class="p">:</span> <span class="mi">12345</span><span class="p">,</span>
-  <span class="s2">&quot;python_version&quot;</span><span class="p">:</span> <span class="s2">&quot;3.11.0&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;request_id&quot;</span><span class="p">:</span> <span class="s2">&quot;req-abc123&quot;</span>
+  <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"User logged in"</span><span class="p">,</span>
+  <span class="s2">"user_id"</span><span class="p">:</span> <span class="s2">"123"</span><span class="p">,</span>
+  <span class="s2">"timestamp"</span><span class="p">:</span> <span class="s2">"2024-01-15T10:30:00.123Z"</span><span class="p">,</span>
+  <span class="s2">"process_id"</span><span class="p">:</span> <span class="mi">12345</span><span class="p">,</span>
+  <span class="s2">"python_version"</span><span class="p">:</span> <span class="s2">"3.11.0"</span><span class="p">,</span>
+  <span class="s2">"request_id"</span><span class="p">:</span> <span class="s2">"req-abc123"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
 <section id="redactors">
-<h3>5. Redactors<a class="headerlink" href="#redactors" title="Link to this heading"></a></h3>
+<span id="5-redactors"></span><h3>5. Redactors<a class="headerlink" href="#redactors" title="Link to this heading"></a></h3>
 <p>Redactors remove or mask sensitive information:</p>
 <p><strong>Built-in redactors:</strong></p>
 <ul class="simple">
@@ -329,24 +329,24 @@
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before redaction</span>
 <span class="p">{</span>
-  <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;User credentials&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="s2">&quot;john_doe&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="s2">&quot;secret123&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;api_key&quot;</span><span class="p">:</span> <span class="s2">&quot;sk-1234567890abcdef&quot;</span>
+  <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"User credentials"</span><span class="p">,</span>
+  <span class="s2">"username"</span><span class="p">:</span> <span class="s2">"john_doe"</span><span class="p">,</span>
+  <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"secret123"</span><span class="p">,</span>
+  <span class="s2">"api_key"</span><span class="p">:</span> <span class="s2">"sk-1234567890abcdef"</span>
 <span class="p">}</span>
 
 <span class="c1"># After redaction</span>
 <span class="p">{</span>
-  <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;User credentials&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="s2">&quot;john_doe&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="s2">&quot;***&quot;</span><span class="p">,</span>
-  <span class="s2">&quot;api_key&quot;</span><span class="p">:</span> <span class="s2">&quot;***&quot;</span>
+  <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"User credentials"</span><span class="p">,</span>
+  <span class="s2">"username"</span><span class="p">:</span> <span class="s2">"john_doe"</span><span class="p">,</span>
+  <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">,</span>
+  <span class="s2">"api_key"</span><span class="p">:</span> <span class="s2">"***"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
 <section id="processors">
-<h3>6. Processors<a class="headerlink" href="#processors" title="Link to this heading"></a></h3>
+<span id="6-processors"></span><h3>6. Processors<a class="headerlink" href="#processors" title="Link to this heading"></a></h3>
 <p>Processors transform and optimize messages:</p>
 <p><strong>Built-in processors:</strong></p>
 <ul class="simple">
@@ -356,7 +356,7 @@
 </ul>
 </section>
 <section id="queue">
-<h3>6. Queue<a class="headerlink" href="#queue" title="Link to this heading"></a></h3>
+<span id="6-queue"></span><h3>6. Queue<a class="headerlink" href="#queue" title="Link to this heading"></a></h3>
 <p>The queue buffers messages between processing and output:</p>
 <p><strong>Features:</strong></p>
 <ul class="simple">
@@ -367,7 +367,7 @@
 </ul>
 </section>
 <section id="sinks">
-<h3>7. Sinks<a class="headerlink" href="#sinks" title="Link to this heading"></a></h3>
+<span id="7-sinks"></span><h3>7. Sinks<a class="headerlink" href="#sinks" title="Link to this heading"></a></h3>
 <p>Sinks are the final destination for messages:</p>
 <p><strong>Built-in sinks:</strong></p>
 <ul class="simple">
@@ -409,18 +409,18 @@
 <section id="guarantees">
 <h2>Guarantees<a class="headerlink" href="#guarantees" title="Link to this heading"></a></h2>
 <section id="async-operations">
-<h3>1. Async Operations<a class="headerlink" href="#async-operations" title="Link to this heading"></a></h3>
+<span id="1-async-operations"></span><h3>1. Async Operations<a class="headerlink" href="#async-operations" title="Link to this heading"></a></h3>
 <p>Logging calls enqueue work without blocking on sinks:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sync</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Processing started&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Processing started"</span><span class="p">)</span>
 
 <span class="c1"># Async</span>
-<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Processing started&quot;</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Processing started"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="bounded-memory">
-<h3>2. Bounded Memory<a class="headerlink" href="#bounded-memory" title="Link to this heading"></a></h3>
+<span id="2-bounded-memory"></span><h3>2. Bounded Memory<a class="headerlink" href="#bounded-memory" title="Link to this heading"></a></h3>
 <p>Memory usage is bounded and configurable:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set maximum queue size</span>
 <span class="n">export</span> <span class="n">FAPILOG_CORE__MAX_QUEUE_SIZE</span><span class="o">=</span><span class="mi">8192</span>
@@ -431,7 +431,7 @@
 </div>
 </section>
 <section id="backpressure-handling">
-<h3>3. Backpressure Handling<a class="headerlink" href="#backpressure-handling" title="Link to this heading"></a></h3>
+<span id="3-backpressure-handling"></span><h3>3. Backpressure Handling<a class="headerlink" href="#backpressure-handling" title="Link to this heading"></a></h3>
 <p>System handles overload gracefully:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configure backpressure behavior</span>
 <span class="n">export</span> <span class="n">FAPILOG_CORE__DROP_ON_FULL</span><span class="o">=</span><span class="n">true</span>
@@ -440,7 +440,7 @@
 </div>
 </section>
 <section id="deduplication">
-<h3>4. Deduplication<a class="headerlink" href="#deduplication" title="Link to this heading"></a></h3>
+<span id="4-deduplication"></span><h3>4. Deduplication<a class="headerlink" href="#deduplication" title="Link to this heading"></a></h3>
 <p>Automatic deduplication of similar messages:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configure deduplication window</span>
 <span class="n">export</span> <span class="n">FAPILOG_CORE__ERROR_DEDUPE_WINDOW_SECONDS</span><span class="o">=</span><span class="mi">60</span>
@@ -462,7 +462,7 @@
     <span class="n">core__backpressure_wait_ms</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
     <span class="n">core__error_dedupe_window_seconds</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
     <span class="c1"># Optional HTTP sink</span>
-    <span class="n">http__endpoint</span><span class="o">=</span><span class="s2">&quot;https://logs.example.com/ingest&quot;</span><span class="p">,</span>
+    <span class="n">http__endpoint</span><span class="o">=</span><span class="s2">"https://logs.example.com/ingest"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -547,7 +547,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

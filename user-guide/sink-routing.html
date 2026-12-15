@@ -237,18 +237,18 @@
 <section id="quick-start-settings">
 <h2>Quick start (settings)<a class="headerlink" href="#quick-start-settings" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__ENABLED</span><span class="o">=</span><span class="nb">true</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__RULES</span><span class="o">=</span><span class="s1">&#39;[</span>
-<span class="s1">  {&quot;levels&quot;: [&quot;ERROR&quot;, &quot;CRITICAL&quot;], &quot;sinks&quot;: [&quot;postgres&quot;]},</span>
-<span class="s1">  {&quot;levels&quot;: [&quot;DEBUG&quot;, &quot;INFO&quot;, &quot;WARNING&quot;], &quot;sinks&quot;: [&quot;stdout_json&quot;]}</span>
-<span class="s1">]&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__FALLBACK_SINKS</span><span class="o">=</span><span class="s1">&#39;[&quot;rotating_file&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__RULES</span><span class="o">=</span><span class="s1">'[</span>
+<span class="s1">  {"levels": ["ERROR", "CRITICAL"], "sinks": ["postgres"]},</span>
+<span class="s1">  {"levels": ["DEBUG", "INFO", "WARNING"], "sinks": ["stdout_json"]}</span>
+<span class="s1">]'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__FALLBACK_SINKS</span><span class="o">=</span><span class="s1">'["rotating_file"]'</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">runtime</span>
 
 <span class="k">with</span> <span class="n">runtime</span><span class="p">()</span> <span class="k">as</span> <span class="n">log</span><span class="p">:</span>
-    <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Stored in postgres&quot;</span><span class="p">)</span>
-    <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Goes to stdout&quot;</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Stored in postgres"</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Goes to stdout"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -286,10 +286,10 @@
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">sink_routing</span><span class="o">.</span><span class="n">enabled</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">sink_routing</span><span class="o">.</span><span class="n">rules</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">RoutingRule</span><span class="p">(</span><span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;postgres&quot;</span><span class="p">,</span> <span class="s2">&quot;webhook&quot;</span><span class="p">]),</span>
-    <span class="n">RoutingRule</span><span class="p">(</span><span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">],</span> <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">]),</span>
+    <span class="n">RoutingRule</span><span class="p">(</span><span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"postgres"</span><span class="p">,</span> <span class="s2">"webhook"</span><span class="p">]),</span>
+    <span class="n">RoutingRule</span><span class="p">(</span><span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"WARNING"</span><span class="p">],</span> <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">]),</span>
 <span class="p">]</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">sink_routing</span><span class="o">.</span><span class="n">fallback_sinks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">sink_routing</span><span class="o">.</span><span class="n">fallback_sinks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">]</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
 </pre></div>
@@ -302,17 +302,17 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">&quot;/logs/errors&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;error_file&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">&quot;/logs/info&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;info_file&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">"/logs/errors"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"error_file"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">"/logs/info"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"info_file"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_routing</span><span class="p">([</span>
-        <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;error_file&quot;</span><span class="p">]},</span>
-        <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">,</span> <span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;info_file&quot;</span><span class="p">]},</span>
+        <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"error_file"</span><span class="p">]},</span>
+        <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"DEBUG"</span><span class="p">,</span> <span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"WARNING"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"info_file"</span><span class="p">]},</span>
     <span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Goes to /logs/errors&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Goes to /logs/info&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Goes to /logs/errors"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Goes to /logs/info"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>All <code class="docutils literal notranslate"><span class="pre">add_*</span></code> sink methods support the <code class="docutils literal notranslate"><span class="pre">name</span></code> parameter:</p>
@@ -336,12 +336,12 @@
 <span class="n">routing_sink</span> <span class="o">=</span> <span class="n">RoutingSink</span><span class="p">(</span>
     <span class="n">RoutingSinkConfig</span><span class="p">(</span>
         <span class="n">routes</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;ERROR&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;postgres&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;CRITICAL&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;postgres&quot;</span><span class="p">,</span> <span class="s2">&quot;webhook&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;INFO&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;*&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">],</span>  <span class="c1"># fallback</span>
+            <span class="s2">"ERROR"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"postgres"</span><span class="p">],</span>
+            <span class="s2">"CRITICAL"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"postgres"</span><span class="p">,</span> <span class="s2">"webhook"</span><span class="p">],</span>
+            <span class="s2">"INFO"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
+            <span class="s2">"*"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">],</span>  <span class="c1"># fallback</span>
         <span class="p">},</span>
-        <span class="n">sink_configs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;postgres&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;table_name&quot;</span><span class="p">:</span> <span class="s2">&quot;errors_only&quot;</span><span class="p">}},</span>
+        <span class="n">sink_configs</span><span class="o">=</span><span class="p">{</span><span class="s2">"postgres"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"table_name"</span><span class="p">:</span> <span class="s2">"errors_only"</span><span class="p">}},</span>
         <span class="n">parallel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 <span class="p">)</span>
@@ -355,13 +355,13 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_http</span><span class="p">(</span><span class="s2">&quot;https://logs.example.com/ingest&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_http</span><span class="p">(</span><span class="s2">"https://logs.example.com/ingest"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span>
         <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">failure_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
-        <span class="n">recovery_timeout</span><span class="o">=</span><span class="s2">&quot;30s&quot;</span><span class="p">,</span>
-        <span class="n">fallback_sink</span><span class="o">=</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">,</span>
+        <span class="n">recovery_timeout</span><span class="o">=</span><span class="s2">"30s"</span><span class="p">,</span>
+        <span class="n">fallback_sink</span><span class="o">=</span><span class="s2">"rotating_file"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -369,7 +369,7 @@
 </div>
 <p>In this example, if the HTTP sink fails 5 times in a row, the circuit opens and events are written to the rotating file sink instead. After 30 seconds, the circuit enters a half-open state and probes the HTTP sink with a single event to check recovery.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> preset enables this automatically with <code class="docutils literal notranslate"><span class="pre">rotating_file</span></code> as the fallback:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"adaptive"</span><span class="p">)</span>
 <span class="c1"># Circuit breaker enabled with rotating_file fallback</span>
 </pre></div>
 </div>
@@ -403,7 +403,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

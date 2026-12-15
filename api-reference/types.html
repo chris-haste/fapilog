@@ -265,11 +265,11 @@
 <li><p>Numeric strings (including decimals) are treated as raw seconds: <code class="docutils literal notranslate"><span class="pre">&quot;9.5&quot;</span></code></p></li>
 </ul>
 <p>Examples:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_parse_duration</span><span class="p">(</span><span class="s2">&quot;100ms&quot;</span><span class="p">)</span>   <span class="c1"># 0.1 seconds</span>
-<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">&quot;500ms&quot;</span><span class="p">)</span>   <span class="c1"># 0.5 seconds</span>
-<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">&quot;0.5s&quot;</span><span class="p">)</span>    <span class="c1"># 0.5 seconds</span>
-<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">&quot;1.5h&quot;</span><span class="p">)</span>    <span class="c1"># 5400.0 seconds</span>
-<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">&quot;2.5d&quot;</span><span class="p">)</span>    <span class="c1"># 216000.0 seconds</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_parse_duration</span><span class="p">(</span><span class="s2">"100ms"</span><span class="p">)</span>   <span class="c1"># 0.1 seconds</span>
+<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">"500ms"</span><span class="p">)</span>   <span class="c1"># 0.5 seconds</span>
+<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">"0.5s"</span><span class="p">)</span>    <span class="c1"># 0.5 seconds</span>
+<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">"1.5h"</span><span class="p">)</span>    <span class="c1"># 5400.0 seconds</span>
+<span class="n">_parse_duration</span><span class="p">(</span><span class="s2">"2.5d"</span><span class="p">)</span>    <span class="c1"># 216000.0 seconds</span>
 </pre></div>
 </div>
 </section>
@@ -304,7 +304,7 @@ durations.</p></li>
     <span class="n">interval_seconds</span><span class="p">:</span> <span class="n">RotationDurationField</span>
 
 
-<span class="n">cfg</span> <span class="o">=</span> <span class="n">MyConfig</span><span class="p">(</span><span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span><span class="p">,</span> <span class="n">timeout_seconds</span><span class="o">=</span><span class="s2">&quot;5s&quot;</span><span class="p">,</span> <span class="n">interval_seconds</span><span class="o">=</span><span class="s2">&quot;daily&quot;</span><span class="p">)</span>
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">MyConfig</span><span class="p">(</span><span class="n">max_bytes</span><span class="o">=</span><span class="s2">"10 MB"</span><span class="p">,</span> <span class="n">timeout_seconds</span><span class="o">=</span><span class="s2">"5s"</span><span class="p">,</span> <span class="n">interval_seconds</span><span class="o">=</span><span class="s2">"daily"</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">cfg</span><span class="o">.</span><span class="n">max_bytes</span> <span class="o">==</span> <span class="mi">10</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
 <span class="k">assert</span> <span class="n">cfg</span><span class="o">.</span><span class="n">timeout_seconds</span> <span class="o">==</span> <span class="mf">5.0</span>
 <span class="k">assert</span> <span class="n">cfg</span><span class="o">.</span><span class="n">interval_seconds</span> <span class="o">==</span> <span class="mf">86400.0</span>
@@ -330,7 +330,7 @@ durations.</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

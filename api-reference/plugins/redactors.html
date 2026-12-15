@@ -241,10 +241,10 @@ PII embedded in the message string will pass through unchanged.
 
 ```python
 # UNSAFE - email will NOT be redacted
-logger.info(f&quot;User {email} logged in&quot;)
+logger.info(f"User {email} logged in")
 
 # SAFE - email field will be redacted
-logger.info(&quot;User logged in&quot;, email=email)
+logger.info("User logged in", email=email)
 ```
 
 See [PII Showing Despite Redaction](../../troubleshooting/pii-showing-despite-redaction.md)
@@ -294,7 +294,7 @@ for more details.
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

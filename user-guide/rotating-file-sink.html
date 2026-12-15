@@ -240,14 +240,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.sinks</span><span class="w"> </span><span class="kn">import</span> <span class="n">rotating_file</span>
 
 <span class="c1"># Simple file logging</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">rotating_file</span><span class="p">(</span><span class="s2">&quot;logs/app.log&quot;</span><span class="p">)])</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">rotating_file</span><span class="p">(</span><span class="s2">"logs/app.log"</span><span class="p">)])</span>
 
 <span class="c1"># With rotation and retention</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span>
     <span class="n">sinks</span><span class="o">=</span><span class="p">[</span>
         <span class="n">rotating_file</span><span class="p">(</span>
-            <span class="s2">&quot;logs/app.log&quot;</span><span class="p">,</span>
-            <span class="n">rotation</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span><span class="p">,</span>
+            <span class="s2">"logs/app.log"</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="s2">"10 MB"</span><span class="p">,</span>
             <span class="n">retention</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
             <span class="n">compression</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
@@ -259,11 +259,11 @@
 <section id="enable-via-environment">
 <h2>Enable via environment<a class="headerlink" href="#enable-via-environment" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__DIRECTORY</span><span class="o">=</span>/var/log/myapp
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">"10 MB"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_FILES</span><span class="o">=</span><span class="m">5</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__COMPRESS_ROTATED</span><span class="o">=</span><span class="nb">true</span>
 <span class="c1"># Optional time-based rotation</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">&quot;daily&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">"daily"</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">&quot;daily&quot;</span></code>/<code class="docutils literal notranslate"><span class="pre">&quot;hourly&quot;</span></code>/<code class="docutils literal notranslate"><span class="pre">&quot;weekly&quot;</span></code> are fixed intervals (e.g., 24 hours), not wall-clock boundaries.</p>
@@ -276,16 +276,16 @@
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">Settings</span><span class="o">.</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">rotating_file</span><span class="o">=</span><span class="n">RotatingFileSettings</span><span class="p">(</span>
-            <span class="n">directory</span><span class="o">=</span><span class="s2">&quot;logs&quot;</span><span class="p">,</span>
-            <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">&quot;app&quot;</span><span class="p">,</span>
-            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span><span class="p">,</span>
+            <span class="n">directory</span><span class="o">=</span><span class="s2">"logs"</span><span class="p">,</span>
+            <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">"app"</span><span class="p">,</span>
+            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"10 MB"</span><span class="p">,</span>
             <span class="n">max_files</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
             <span class="n">compress_rotated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">)</span>
 <span class="p">)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;configured via Settings&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"configured via Settings"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -294,7 +294,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;to file&quot;</span><span class="p">,</span> <span class="n">event</span><span class="o">=</span><span class="s2">&quot;startup&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"to file"</span><span class="p">,</span> <span class="n">event</span><span class="o">=</span><span class="s2">"startup"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -305,8 +305,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.plugins.sinks.rotating_file</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotatingFileSink</span><span class="p">,</span> <span class="n">RotatingFileSinkConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">RotatingFileSinkConfig</span><span class="p">(</span>
-    <span class="n">directory</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./logs&quot;</span><span class="p">),</span>
-    <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">&quot;app&quot;</span><span class="p">,</span>
+    <span class="n">directory</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"./logs"</span><span class="p">),</span>
+    <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">"app"</span><span class="p">,</span>
     <span class="n">max_bytes</span><span class="o">=</span><span class="mi">10_000_000</span><span class="p">,</span>  <span class="c1"># 10 MB</span>
     <span class="n">max_files</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
     <span class="n">compress_rotated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -355,7 +355,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

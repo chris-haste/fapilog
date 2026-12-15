@@ -242,14 +242,14 @@
 </ul>
 </section>
 <section id="client-errors-400-401-403">
-<h2>Client errors (400/401/403)<a class="headerlink" href="#client-errors-400-401-403" title="Link to this heading"></a></h2>
+<span id="client-errors-400401403"></span><h2>Client errors (400/401/403)<a class="headerlink" href="#client-errors-400-401-403" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>Cause:</strong> Invalid payload, missing auth, or tenant mismatch.</p></li>
 <li><p><strong>Fix:</strong> Verify <code class="docutils literal notranslate"><span class="pre">url</span></code>, <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code>, and auth settings. Check diagnostics for the response snippet. Ensure labels are valid (<code class="docutils literal notranslate"><span class="pre">[A-Za-z0-9_-]</span></code> only).</p></li>
 </ul>
 </section>
 <section id="connection-errors-timeouts">
-<h2>Connection errors/timeouts<a class="headerlink" href="#connection-errors-timeouts" title="Link to this heading"></a></h2>
+<span id="connection-errorstimeouts"></span><h2>Connection errors/timeouts<a class="headerlink" href="#connection-errors-timeouts" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>Cause:</strong> Loki not reachable or slow.</p></li>
 <li><p><strong>Fix:</strong> Confirm <code class="docutils literal notranslate"><span class="pre">FAPILOG_LOKI__URL</span></code>, container health, and network egress. Increase <code class="docutils literal notranslate"><span class="pre">timeout_seconds</span></code> if necessary.</p></li>
@@ -282,7 +282,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

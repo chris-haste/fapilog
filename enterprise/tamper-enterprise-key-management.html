@@ -242,7 +242,7 @@
 </section>
 <section id="installation">
 <h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;./packages/fapilog-tamper[all-kms]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'./packages/fapilog-tamper[all-kms]'</span>
 </pre></div>
 </div>
 <p>Or pick a provider:</p>
@@ -259,16 +259,16 @@
 
 <span class="n">cfg</span> <span class="o">=</span> <span class="n">TamperConfig</span><span class="p">(</span>
     <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">key_id</span><span class="o">=</span><span class="s2">&quot;alias/audit-2025&quot;</span><span class="p">,</span>
-    <span class="n">key_source</span><span class="o">=</span><span class="s2">&quot;aws-kms&quot;</span><span class="p">,</span>        <span class="c1"># env | file | aws-kms | gcp-kms | azure-keyvault | vault</span>
+    <span class="n">key_id</span><span class="o">=</span><span class="s2">"alias/audit-2025"</span><span class="p">,</span>
+    <span class="n">key_source</span><span class="o">=</span><span class="s2">"aws-kms"</span><span class="p">,</span>        <span class="c1"># env | file | aws-kms | gcp-kms | azure-keyvault | vault</span>
     <span class="n">use_kms_signing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>        <span class="c1"># prefer provider Sign/Verify so keys stay in KMS/Vault</span>
     <span class="n">key_cache_ttl_seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>   <span class="c1"># data-key cache when exporting</span>
-    <span class="n">aws_region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>      <span class="c1"># optional</span>
-    <span class="n">vault_addr</span><span class="o">=</span><span class="s2">&quot;https://vault.example.com&quot;</span><span class="p">,</span>
-    <span class="n">vault_auth_method</span><span class="o">=</span><span class="s2">&quot;approle&quot;</span><span class="p">,</span> <span class="c1"># token | approle | kubernetes</span>
-    <span class="n">vault_role</span><span class="o">=</span><span class="s2">&quot;audit-writer&quot;</span><span class="p">,</span>
-    <span class="n">azure_tenant_id</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
-    <span class="n">azure_client_id</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
+    <span class="n">aws_region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>      <span class="c1"># optional</span>
+    <span class="n">vault_addr</span><span class="o">=</span><span class="s2">"https://vault.example.com"</span><span class="p">,</span>
+    <span class="n">vault_auth_method</span><span class="o">=</span><span class="s2">"approle"</span><span class="p">,</span> <span class="c1"># token | approle | kubernetes</span>
+    <span class="n">vault_role</span><span class="o">=</span><span class="s2">"audit-writer"</span><span class="p">,</span>
+    <span class="n">azure_tenant_id</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span>
+    <span class="n">azure_client_id</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -363,7 +363,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

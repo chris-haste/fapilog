@@ -277,11 +277,11 @@
 <section id="what-makes-fapilog-different">
 <h2>What Makes Fapilog Different<a class="headerlink" href="#what-makes-fapilog-different" title="Link to this heading"></a></h2>
 <section id="true-async-first-architecture">
-<h3>1. True Async-First Architecture<a class="headerlink" href="#true-async-first-architecture" title="Link to this heading"></a></h3>
+<span id="1-true-async-first-architecture"></span><h3>1. True Async-First Architecture<a class="headerlink" href="#true-async-first-architecture" title="Link to this heading"></a></h3>
 <p>Most Python logging libraries are synchronous—they block your application while writing to disk or network. <strong>With fapilog, your log calls never block on I/O.</strong> Whether you use <code class="docutils literal notranslate"><span class="pre">get_logger()</span></code> in sync code or <code class="docutils literal notranslate"><span class="pre">get_async_logger()</span></code> in async code, the actual writes happen in background workers. A slow CloudWatch API or full disk won’t stall your request handlers.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Your code          Background worker
     │                     │
-log.info(&quot;msg&quot;) ──queue──→ │
+log.info("msg") ──queue──→ │
     │ (returns)           ↓
     │               serialize → enrich → write to sink
     ↓
@@ -289,21 +289,21 @@ log.info(&quot;msg&quot;) ──queue──→ │
 </pre></div>
 </div>
 <p>The difference between the two APIs is the calling convention, not the architecture:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sync API - for sync code or when you don&#39;t want to await</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sync API - for sync code or when you don't want to await</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request processed&quot;</span><span class="p">)</span>  <span class="c1"># Enqueues and returns</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request processed"</span><span class="p">)</span>  <span class="c1"># Enqueues and returns</span>
 
 <span class="c1"># Async API - for async code with tighter event loop integration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_async_logger</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request processed&quot;</span><span class="p">)</span>  <span class="c1"># Enqueues and returns</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request processed"</span><span class="p">)</span>  <span class="c1"># Enqueues and returns</span>
 </pre></div>
 </div>
 <p><strong>In async contexts</strong>, both are non-blocking. <strong>In sync contexts</strong>, <code class="docutils literal notranslate"><span class="pre">get_logger()</span></code> may briefly wait (up to 50ms by default) for queue space before returning—still far faster than blocking on network I/O.</p>
 </section>
 <section id="backpressure-handling">
-<h3>2. Backpressure Handling<a class="headerlink" href="#backpressure-handling" title="Link to this heading"></a></h3>
+<span id="2-backpressure-handling"></span><h3>2. Backpressure Handling<a class="headerlink" href="#backpressure-handling" title="Link to this heading"></a></h3>
 <p>What happens when logs arrive faster than they can be written? Most libraries either block (hurting latency) or silently drop logs (hurting reliability). Fapilog lets you configure the tradeoff:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
@@ -345,32 +345,32 @@ log.info(&quot;msg&quot;) ──queue──→ │
 </table>
 </section>
 <section id="built-in-redaction">
-<h3>3. Built-in Redaction<a class="headerlink" href="#built-in-redaction" title="Link to this heading"></a></h3>
+<span id="3-built-in-redaction"></span><h3>3. Built-in Redaction<a class="headerlink" href="#built-in-redaction" title="Link to this heading"></a></h3>
 <p>PII and secrets are masked by default with the production preset. No compliance surprises.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User login&quot;</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">&quot;secret123&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;user@example.com&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User login"</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">"secret123"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"user@example.com"</span><span class="p">)</span>
 <span class="c1"># Output: password=**REDACTED**, email=**REDACTED**</span>
 </pre></div>
 </div>
 </section>
 <section id="fastapi-integration">
-<h3>4. FastAPI Integration<a class="headerlink" href="#fastapi-integration" title="Link to this heading"></a></h3>
+<span id="4-fastapi-integration"></span><h3>4. FastAPI Integration<a class="headerlink" href="#fastapi-integration" title="Link to this heading"></a></h3>
 <p>One line gets you request logging, correlation IDs, and context propagation:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPIBuilder</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;fastapi&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"fastapi"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="level-based-sink-routing">
-<h3>5. Level-Based Sink Routing<a class="headerlink" href="#level-based-sink-routing" title="Link to this heading"></a></h3>
+<span id="5-level-based-sink-routing"></span><h3>5. Level-Based Sink Routing<a class="headerlink" href="#level-based-sink-routing" title="Link to this heading"></a></h3>
 <p>Send errors to a database for alerting while info logs go to stdout:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
@@ -378,8 +378,8 @@ log.info(&quot;msg&quot;) ──queue──→ │
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_routing</span><span class="p">(</span>
         <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;postgres&quot;</span><span class="p">]},</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">,</span> <span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;stdout&quot;</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"postgres"</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"DEBUG"</span><span class="p">,</span> <span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"WARNING"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stdout"</span><span class="p">]},</span>
         <span class="p">]</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -449,7 +449,7 @@ log.info(&quot;msg&quot;) ──queue──→ │
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

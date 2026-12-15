@@ -236,7 +236,7 @@
 <p>Use filter-based sampling to trim DEBUG/INFO noise while keeping critical signals intact.</p>
 <section id="probabilistic-sampling-20">
 <h2>Probabilistic sampling (20%)<a class="headerlink" href="#probabilistic-sampling-20" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">&#39;[&quot;sampling&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">'["sampling"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__SAMPLING__CONFIG__SAMPLE_RATE</span><span class="o">=</span><span class="m">0</span>.2
 </pre></div>
 </div>
@@ -244,8 +244,8 @@
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">log_with_sampling</span><span class="p">():</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">()</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;expensive debug payload&quot;</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;high-volume event&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"expensive debug payload"</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="s2">"..."</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"high-volume event"</span><span class="p">)</span>
     <span class="c1"># Sampling applies only to DEBUG/INFO; WARN/ERROR always pass.</span>
 </pre></div>
 </div>
@@ -253,7 +253,7 @@
 <section id="adaptive-sampling-target-eps">
 <h2>Adaptive sampling (target EPS)<a class="headerlink" href="#adaptive-sampling-target-eps" title="Link to this heading"></a></h2>
 <p>Keep a representative sample at high volume, ramp up sampling during quiet periods.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">&#39;[&quot;adaptive_sampling&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">'["adaptive_sampling"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__ADAPTIVE_SAMPLING__CONFIG__TARGET_EPS</span><span class="o">=</span><span class="m">150</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__ADAPTIVE_SAMPLING__CONFIG__MIN_SAMPLE_RATE</span><span class="o">=</span><span class="m">0</span>.01
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__ADAPTIVE_SAMPLING__CONFIG__MAX_SAMPLE_RATE</span><span class="o">=</span><span class="m">1</span>.0
@@ -263,7 +263,7 @@
 <section id="trace-aware-sampling">
 <h2>Trace-aware sampling<a class="headerlink" href="#trace-aware-sampling" title="Link to this heading"></a></h2>
 <p>Ensure whole traces stay together:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">&#39;[&quot;trace_sampling&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">'["trace_sampling"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__TRACE_SAMPLING__CONFIG__SAMPLE_RATE</span><span class="o">=</span><span class="m">0</span>.15
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__TRACE_SAMPLING__CONFIG__TRACE_ID_FIELD</span><span class="o">=</span>trace_id
 </pre></div>
@@ -292,7 +292,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

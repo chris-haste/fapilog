@@ -242,12 +242,12 @@
     <span class="n">core__max_queue_size</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
     <span class="n">core__batch_max_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
     <span class="n">core__enable_metrics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">http__endpoint</span><span class="o">=</span><span class="s2">&quot;https://logs.example.com/ingest&quot;</span><span class="p">,</span>  <span class="c1"># optional HTTP sink</span>
-    <span class="n">http__headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="s2">&quot;Bearer token&quot;</span><span class="p">},</span>
+    <span class="n">http__endpoint</span><span class="o">=</span><span class="s2">"https://logs.example.com/ingest"</span><span class="p">,</span>  <span class="c1"># optional HTTP sink</span>
+    <span class="n">http__headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="s2">"Bearer token"</span><span class="p">},</span>
 <span class="p">)</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">&quot;api&quot;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;configured&quot;</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">max_queue_size</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">"api"</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"configured"</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">max_queue_size</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -260,8 +260,8 @@
 
 <span class="c1"># Enable rotating file sink via env (uses defaults for prefix/size/rotation)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__DIRECTORY</span><span class="o">=</span>/var/log/myapp
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">&quot;daily&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">"10 MB"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">"daily"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_FILES</span><span class="o">=</span><span class="m">5</span>
 
 <span class="c1"># Optional HTTP sink</span>
@@ -271,7 +271,7 @@
 
 <span class="c1"># Optional integrity add-on (if installed)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__INTEGRITY_PLUGIN</span><span class="o">=</span>tamper-sealed
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__INTEGRITY_CONFIG</span><span class="o">=</span><span class="s1">&#39;{&quot;key_id&quot;:&quot;audit-key-2025Q1&quot;}&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__INTEGRITY_CONFIG</span><span class="o">=</span><span class="s1">'{"key_id":"audit-key-2025Q1"}'</span>
 </pre></div>
 </div>
 </section>
@@ -327,7 +327,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

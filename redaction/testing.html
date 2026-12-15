@@ -244,21 +244,21 @@
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_password_is_redacted</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify password fields are masked in log output.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Verify password fields are masked in log output."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">])</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">])</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Login attempt&quot;</span><span class="p">,</span> <span class="n">username</span><span class="o">=</span><span class="s2">&quot;alice&quot;</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">&quot;hunter2&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Login attempt"</span><span class="p">,</span> <span class="n">username</span><span class="o">=</span><span class="s2">"alice"</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">"hunter2"</span><span class="p">)</span>
 
     <span class="c1"># Password value should not appear</span>
-    <span class="k">assert</span> <span class="s2">&quot;hunter2&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"hunter2"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
     <span class="c1"># Mask should appear instead</span>
-    <span class="k">assert</span> <span class="s2">&quot;***&quot;</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"***"</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
     <span class="c1"># Non-sensitive data preserved</span>
-    <span class="k">assert</span> <span class="s2">&quot;alice&quot;</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"alice"</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 </pre></div>
 </div>
 </section>
@@ -267,32 +267,32 @@
 <p>Verify compliance presets cover expected fields:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_gdpr_preset_redacts_email</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;GDPR preset should redact email addresses.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""GDPR preset should redact email addresses."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User signup&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;test@example.com&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;John Doe&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User signup"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"test@example.com"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"John Doe"</span><span class="p">)</span>
 
-    <span class="k">assert</span> <span class="s2">&quot;test@example.com&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
-    <span class="k">assert</span> <span class="s2">&quot;John Doe&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>  <span class="c1"># name is also PII</span>
+    <span class="k">assert</span> <span class="s2">"test@example.com"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"John Doe"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>  <span class="c1"># name is also PII</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_hipaa_preset_redacts_mrn</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;HIPAA preset should redact medical record numbers.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""HIPAA preset should redact medical record numbers."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Patient visit&quot;</span><span class="p">,</span> <span class="n">mrn</span><span class="o">=</span><span class="s2">&quot;MRN-12345&quot;</span><span class="p">,</span> <span class="n">ssn</span><span class="o">=</span><span class="s2">&quot;123-45-6789&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Patient visit"</span><span class="p">,</span> <span class="n">mrn</span><span class="o">=</span><span class="s2">"MRN-12345"</span><span class="p">,</span> <span class="n">ssn</span><span class="o">=</span><span class="s2">"123-45-6789"</span><span class="p">)</span>
 
-    <span class="k">assert</span> <span class="s2">&quot;MRN-12345&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
-    <span class="k">assert</span> <span class="s2">&quot;123-45-6789&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"MRN-12345"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"123-45-6789"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 </pre></div>
 </div>
 </section>
@@ -301,23 +301,23 @@
 <p>Verify regex patterns catch variations:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_pattern_catches_variations</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pattern should catch password variations.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Pattern should catch password variations."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">&quot;(?i).*password.*&quot;</span><span class="p">])</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">"(?i).*password.*"</span><span class="p">])</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
         <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">&quot;Auth data&quot;</span><span class="p">,</span>
-            <span class="n">user_password</span><span class="o">=</span><span class="s2">&quot;secret1&quot;</span><span class="p">,</span>
-            <span class="n">password_hash</span><span class="o">=</span><span class="s2">&quot;abc123&quot;</span><span class="p">,</span>
-            <span class="n">old_passwd</span><span class="o">=</span><span class="s2">&quot;secret2&quot;</span><span class="p">,</span>
+            <span class="s2">"Auth data"</span><span class="p">,</span>
+            <span class="n">user_password</span><span class="o">=</span><span class="s2">"secret1"</span><span class="p">,</span>
+            <span class="n">password_hash</span><span class="o">=</span><span class="s2">"abc123"</span><span class="p">,</span>
+            <span class="n">old_passwd</span><span class="o">=</span><span class="s2">"secret2"</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">assert</span> <span class="s2">&quot;secret1&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
-    <span class="k">assert</span> <span class="s2">&quot;abc123&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
-    <span class="c1"># Note: &quot;passwd&quot; doesn&#39;t match &quot;password&quot; pattern</span>
+    <span class="k">assert</span> <span class="s2">"secret1"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"abc123"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="c1"># Note: "passwd" doesn't match "password" pattern</span>
     <span class="c1"># Add separate pattern if needed</span>
 </pre></div>
 </div>
@@ -326,19 +326,19 @@
 <h2>Testing URL Credential Stripping<a class="headerlink" href="#testing-url-credential-stripping" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_url_credentials_stripped</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;URL credentials should be stripped by default.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""URL credentials should be stripped by default."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">&quot;Database connection&quot;</span><span class="p">,</span>
-            <span class="n">url</span><span class="o">=</span><span class="s2">&quot;postgres://admin:supersecret@db.example.com/app&quot;</span><span class="p">,</span>
+            <span class="s2">"Database connection"</span><span class="p">,</span>
+            <span class="n">url</span><span class="o">=</span><span class="s2">"postgres://admin:supersecret@db.example.com/app"</span><span class="p">,</span>
         <span class="p">)</span>
 
     <span class="c1"># Credentials stripped</span>
-    <span class="k">assert</span> <span class="s2">&quot;supersecret&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
-    <span class="k">assert</span> <span class="s2">&quot;admin:&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"supersecret"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"admin:"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
     <span class="c1"># Host preserved</span>
-    <span class="k">assert</span> <span class="s2">&quot;db.example.com&quot;</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"db.example.com"</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 </pre></div>
 </div>
 </section>
@@ -347,55 +347,55 @@
 <p>Document expected behavior for unsupported scenarios:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_message_string_not_redacted</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;PII in message string is NOT redacted - this is expected.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""PII in message string is NOT redacted - this is expected."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
         <span class="c1"># WRONG way to log PII</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User email: test@example.com&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User email: test@example.com"</span><span class="p">)</span>
 
     <span class="c1"># PII IS exposed - this test documents the limitation</span>
-    <span class="k">assert</span> <span class="s2">&quot;test@example.com&quot;</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"test@example.com"</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_arbitrary_field_name_not_redacted</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Arbitrary field names are NOT redacted unless configured.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Arbitrary field names are NOT redacted unless configured."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
-        <span class="c1"># Field name &quot;customer_contact&quot; not in GDPR preset</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Ticket&quot;</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">&quot;test@example.com&quot;</span><span class="p">)</span>
+        <span class="c1"># Field name "customer_contact" not in GDPR preset</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ticket"</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">"test@example.com"</span><span class="p">)</span>
 
-    <span class="c1"># NOT redacted - field name doesn&#39;t match</span>
-    <span class="k">assert</span> <span class="s2">&quot;test@example.com&quot;</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="c1"># NOT redacted - field name doesn't match</span>
+    <span class="k">assert</span> <span class="s2">"test@example.com"</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 </pre></div>
 </div>
 </section>
 <section id="ci-cd-verification">
-<h2>CI/CD Verification<a class="headerlink" href="#ci-cd-verification" title="Link to this heading"></a></h2>
+<span id="cicd-verification"></span><h2>CI/CD Verification<a class="headerlink" href="#ci-cd-verification" title="Link to this heading"></a></h2>
 <section id="forbidden-patterns-test">
 <h3>Forbidden Patterns Test<a class="headerlink" href="#forbidden-patterns-test" title="Link to this heading"></a></h3>
 <p>Fail CI if sensitive patterns appear in logs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
 <span class="n">FORBIDDEN_PATTERNS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="sa">r</span><span class="s2">&quot;\b[A-Za-z0-9]{32,}\b&quot;</span><span class="p">,</span>      <span class="c1"># Long tokens</span>
-    <span class="sa">r</span><span class="s2">&quot;\b\d</span><span class="si">{3}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">-\d</span><span class="si">{4}</span><span class="s2">\b&quot;</span><span class="p">,</span>     <span class="c1"># SSN format</span>
-    <span class="sa">r</span><span class="s2">&quot;password\s*[:=]\s*\S+&quot;</span><span class="p">,</span>     <span class="c1"># password=value</span>
-    <span class="sa">r</span><span class="s2">&quot;[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+&quot;</span><span class="p">,</span>  <span class="c1"># Email addresses</span>
+    <span class="sa">r</span><span class="s2">"\b[A-Za-z0-9]{32,}\b"</span><span class="p">,</span>      <span class="c1"># Long tokens</span>
+    <span class="sa">r</span><span class="s2">"\b\d</span><span class="si">{3}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">-\d</span><span class="si">{4}</span><span class="s2">\b"</span><span class="p">,</span>     <span class="c1"># SSN format</span>
+    <span class="sa">r</span><span class="s2">"password\s*[:=]\s*\S+"</span><span class="p">,</span>     <span class="c1"># password=value</span>
+    <span class="sa">r</span><span class="s2">"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+"</span><span class="p">,</span>  <span class="c1"># Email addresses</span>
 <span class="p">]</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_no_sensitive_patterns_in_logs</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fail if any forbidden pattern appears in log output.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Fail if any forbidden pattern appears in log output."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="c1"># Run your application code here</span>
         <span class="c1"># ...</span>
@@ -403,7 +403,7 @@
 
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">FORBIDDEN_PATTERNS</span><span class="p">:</span>
         <span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
-        <span class="k">assert</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Sensitive pattern found: </span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">matches</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Sensitive pattern found: </span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">matches</span><span class="si">}</span><span class="s2">"</span>
 </pre></div>
 </div>
 </section>
@@ -414,14 +414,14 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_production_preset_enables_redaction</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Production preset should have all redactors enabled.&quot;&quot;&quot;</span>
-    <span class="n">builder</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Production preset should have all redactors enabled."""</span>
+    <span class="n">builder</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="n">config</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">_config</span>
 
     <span class="c1"># Verify redactors are configured</span>
-    <span class="k">assert</span> <span class="s2">&quot;field_mask&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;core&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;redactors&quot;</span><span class="p">,</span> <span class="p">[])</span>
-    <span class="k">assert</span> <span class="s2">&quot;regex_mask&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;core&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;redactors&quot;</span><span class="p">,</span> <span class="p">[])</span>
-    <span class="k">assert</span> <span class="s2">&quot;url_credentials&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;core&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;redactors&quot;</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="k">assert</span> <span class="s2">"field_mask"</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"core"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"redactors"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="k">assert</span> <span class="s2">"regex_mask"</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"core"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"redactors"</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="k">assert</span> <span class="s2">"url_credentials"</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"core"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"redactors"</span><span class="p">,</span> <span class="p">[])</span>
 </pre></div>
 </div>
 </section>
@@ -433,29 +433,29 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_gdpr_preset_field_coverage</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Document all fields covered by GDPR preset for audit.&quot;&quot;&quot;</span>
-    <span class="n">info</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="o">.</span><span class="n">get_redaction_preset_info</span><span class="p">(</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Document all fields covered by GDPR preset for audit."""</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="o">.</span><span class="n">get_redaction_preset_info</span><span class="p">(</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
 
     <span class="c1"># Verify required categories are covered</span>
-    <span class="n">fields</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;fields&quot;</span><span class="p">])</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"fields"</span><span class="p">])</span>
 
     <span class="c1"># Contact info</span>
-    <span class="k">assert</span> <span class="s2">&quot;email&quot;</span> <span class="ow">in</span> <span class="n">fields</span>
-    <span class="k">assert</span> <span class="s2">&quot;phone&quot;</span> <span class="ow">in</span> <span class="n">fields</span>
-    <span class="k">assert</span> <span class="s2">&quot;address&quot;</span> <span class="ow">in</span> <span class="n">fields</span>
+    <span class="k">assert</span> <span class="s2">"email"</span> <span class="ow">in</span> <span class="n">fields</span>
+    <span class="k">assert</span> <span class="s2">"phone"</span> <span class="ow">in</span> <span class="n">fields</span>
+    <span class="k">assert</span> <span class="s2">"address"</span> <span class="ow">in</span> <span class="n">fields</span>
 
     <span class="c1"># Personal identifiers</span>
-    <span class="k">assert</span> <span class="s2">&quot;name&quot;</span> <span class="ow">in</span> <span class="n">fields</span>
-    <span class="k">assert</span> <span class="s2">&quot;dob&quot;</span> <span class="ow">in</span> <span class="n">fields</span>
+    <span class="k">assert</span> <span class="s2">"name"</span> <span class="ow">in</span> <span class="n">fields</span>
+    <span class="k">assert</span> <span class="s2">"dob"</span> <span class="ow">in</span> <span class="n">fields</span>
 
     <span class="c1"># Online identifiers</span>
-    <span class="k">assert</span> <span class="s2">&quot;ip_address&quot;</span> <span class="ow">in</span> <span class="n">fields</span>
-    <span class="k">assert</span> <span class="s2">&quot;cookie_id&quot;</span> <span class="ow">in</span> <span class="n">fields</span>
+    <span class="k">assert</span> <span class="s2">"ip_address"</span> <span class="ow">in</span> <span class="n">fields</span>
+    <span class="k">assert</span> <span class="s2">"cookie_id"</span> <span class="ow">in</span> <span class="n">fields</span>
 
     <span class="c1"># Print for audit documentation</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">GDPR_PII covers </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">GDPR_PII covers </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields:"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fields</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -472,27 +472,27 @@
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_file_sink_receives_redacted_data</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify redacted data reaches file sink.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Verify redacted data reaches file sink."""</span>
     <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
-        <span class="n">log_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;app.log&quot;</span>
+        <span class="n">log_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"app.log"</span>
 
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;CREDENTIALS&quot;</span><span class="p">)</span>
-            <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="n">directory</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;app.log&quot;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"CREDENTIALS"</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="n">directory</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">"app.log"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
 
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Auth event&quot;</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">&quot;secret123&quot;</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="s2">&quot;alice&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Auth event"</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">"secret123"</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="s2">"alice"</span><span class="p">)</span>
         <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
 
         <span class="c1"># Read and verify file contents</span>
         <span class="n">content</span> <span class="o">=</span> <span class="n">log_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
         <span class="n">log_entry</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">content</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
 
-        <span class="k">assert</span> <span class="n">log_entry</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">][</span><span class="s2">&quot;password&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;***&quot;</span>
-        <span class="k">assert</span> <span class="n">log_entry</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">][</span><span class="s2">&quot;user&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;alice&quot;</span>
-        <span class="k">assert</span> <span class="s2">&quot;secret123&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">content</span>
+        <span class="k">assert</span> <span class="n">log_entry</span><span class="p">[</span><span class="s2">"data"</span><span class="p">][</span><span class="s2">"password"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"***"</span>
+        <span class="k">assert</span> <span class="n">log_entry</span><span class="p">[</span><span class="s2">"data"</span><span class="p">][</span><span class="s2">"user"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"alice"</span>
+        <span class="k">assert</span> <span class="s2">"secret123"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">content</span>
 </pre></div>
 </div>
 </section>
@@ -500,13 +500,13 @@
 <h2>Checklist<a class="headerlink" href="#checklist" title="Link to this heading"></a></h2>
 <p>Before deploying:</p>
 <ul class="contains-task-list simple">
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Test each preset you use covers expected fields</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Test custom fields are redacted</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Test patterns catch expected variations</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Document known limitations (message strings, arbitrary fields)</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Add forbidden pattern tests to CI</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Verify production config enables redaction</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Generate audit evidence for compliance</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox">Test each preset you use covers expected fields</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox">Test custom fields are redacted</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox">Test patterns catch expected variations</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox">Document known limitations (message strings, arbitrary fields)</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox">Add forbidden pattern tests to CI</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox">Verify production config enables redaction</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox">Generate audit evidence for compliance</p></li>
 </ul>
 </section>
 <section id="related">
@@ -536,7 +536,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

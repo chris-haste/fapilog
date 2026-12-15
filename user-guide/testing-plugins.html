@@ -272,22 +272,22 @@
 <span class="c1"># Basic usage</span>
 <span class="n">sink</span> <span class="o">=</span> <span class="n">MockSink</span><span class="p">()</span>
 <span class="k">await</span> <span class="n">sink</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">sink</span><span class="o">.</span><span class="n">write</span><span class="p">({</span><span class="s2">&quot;level&quot;</span><span class="p">:</span> <span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;test&quot;</span><span class="p">})</span>
+<span class="k">await</span> <span class="n">sink</span><span class="o">.</span><span class="n">write</span><span class="p">({</span><span class="s2">"level"</span><span class="p">:</span> <span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"test"</span><span class="p">})</span>
 
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">sink</span><span class="o">.</span><span class="n">events</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
-<span class="k">assert</span> <span class="n">sink</span><span class="o">.</span><span class="n">events</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;message&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;test&quot;</span>
+<span class="k">assert</span> <span class="n">sink</span><span class="o">.</span><span class="n">events</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"message"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"test"</span>
 
 <span class="c1"># With failure simulation</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">MockSinkConfig</span><span class="p">(</span>
     <span class="n">fail_after</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>  <span class="c1"># Fail after 5 writes</span>
-    <span class="n">fail_with</span><span class="o">=</span><span class="ne">IOError</span><span class="p">(</span><span class="s2">&quot;connection lost&quot;</span><span class="p">),</span>
+    <span class="n">fail_with</span><span class="o">=</span><span class="ne">IOError</span><span class="p">(</span><span class="s2">"connection lost"</span><span class="p">),</span>
     <span class="n">latency_seconds</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>  <span class="c1"># Simulate network latency</span>
 <span class="p">)</span>
 <span class="n">sink</span> <span class="o">=</span> <span class="n">MockSink</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
 
 <span class="c1"># Assertion helpers</span>
 <span class="n">sink</span><span class="o">.</span><span class="n">assert_event_count</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">sink</span><span class="o">.</span><span class="n">assert_event_contains</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="s2">&quot;test&quot;</span><span class="p">)</span>
+<span class="n">sink</span><span class="o">.</span><span class="n">assert_event_contains</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="s2">"test"</span><span class="p">)</span>
 
 <span class="c1"># Reset for reuse</span>
 <span class="n">sink</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
@@ -300,13 +300,13 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockEnricher</span><span class="p">,</span> <span class="n">MockEnricherConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MockEnricherConfig</span><span class="p">(</span>
-    <span class="n">fields_to_add</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0.0&quot;</span><span class="p">},</span>
+    <span class="n">fields_to_add</span><span class="o">=</span><span class="p">{</span><span class="s2">"service"</span><span class="p">:</span> <span class="s2">"test"</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.0.0"</span><span class="p">},</span>
     <span class="n">latency_seconds</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">enricher</span> <span class="o">=</span> <span class="n">MockEnricher</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
 
-<span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">enricher</span><span class="o">.</span><span class="n">enrich</span><span class="p">({</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;hello&quot;</span><span class="p">})</span>
-<span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="p">{</span><span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0.0&quot;</span><span class="p">}</span>
+<span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">enricher</span><span class="o">.</span><span class="n">enrich</span><span class="p">({</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"hello"</span><span class="p">})</span>
+<span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"service"</span><span class="p">:</span> <span class="s2">"test"</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.0.0"</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -316,14 +316,14 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockRedactor</span><span class="p">,</span> <span class="n">MockRedactorConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MockRedactorConfig</span><span class="p">(</span>
-    <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;user.password&quot;</span><span class="p">,</span> <span class="s2">&quot;auth.token&quot;</span><span class="p">],</span>
-    <span class="n">mask_string</span><span class="o">=</span><span class="s2">&quot;***REDACTED***&quot;</span><span class="p">,</span>
+    <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">"user.password"</span><span class="p">,</span> <span class="s2">"auth.token"</span><span class="p">],</span>
+    <span class="n">mask_string</span><span class="o">=</span><span class="s2">"***REDACTED***"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">redactor</span> <span class="o">=</span> <span class="n">MockRedactor</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
 
-<span class="n">event</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;user&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;alice&quot;</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="s2">&quot;secret&quot;</span><span class="p">}}</span>
+<span class="n">event</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"user"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"alice"</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"secret"</span><span class="p">}}</span>
 <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">redactor</span><span class="o">.</span><span class="n">redact</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;user&quot;</span><span class="p">][</span><span class="s2">&quot;password&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;***REDACTED***&quot;</span>
+<span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">"user"</span><span class="p">][</span><span class="s2">"password"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"***REDACTED***"</span>
 </pre></div>
 </div>
 </section>
@@ -333,7 +333,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockProcessor</span>
 
 <span class="n">processor</span> <span class="o">=</span> <span class="n">MockProcessor</span><span class="p">()</span>
-<span class="n">view</span> <span class="o">=</span> <span class="nb">memoryview</span><span class="p">(</span><span class="sa">b</span><span class="s1">&#39;{&quot;message&quot;: &quot;test&quot;}&#39;</span><span class="p">)</span>
+<span class="n">view</span> <span class="o">=</span> <span class="nb">memoryview</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"message": "test"}'</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">processor</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
 
 <span class="k">assert</span> <span class="n">processor</span><span class="o">.</span><span class="n">call_count</span> <span class="o">==</span> <span class="mi">1</span>
@@ -347,7 +347,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_sink</span><span class="p">,</span> <span class="n">validate_enricher</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyCustomSink</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my-sink&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my-sink"</span>
     
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">pass</span>
@@ -363,7 +363,7 @@
     <span class="n">sink</span> <span class="o">=</span> <span class="n">MyCustomSink</span><span class="p">()</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">validate_sink</span><span class="p">(</span><span class="n">sink</span><span class="p">)</span>
     
-    <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">valid</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Validation failed: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">errors</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">valid</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Validation failed: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">errors</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">assert</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">warnings</span>
 </pre></div>
 </div>
@@ -377,7 +377,7 @@
 </ol>
 </section>
 <section id="validate-plugin-lifecycle">
-<h3>validate_plugin_lifecycle<a class="headerlink" href="#validate-plugin-lifecycle" title="Link to this heading"></a></h3>
+<span id="validate_plugin_lifecycle"></span><h3>validate_plugin_lifecycle<a class="headerlink" href="#validate-plugin-lifecycle" title="Link to this heading"></a></h3>
 <p>Test that lifecycle methods work correctly:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_plugin_lifecycle</span>
@@ -389,8 +389,8 @@
     
     <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">valid</span>
     <span class="c1"># Checks:</span>
-    <span class="c1"># - start() doesn&#39;t raise</span>
-    <span class="c1"># - stop() doesn&#39;t raise</span>
+    <span class="c1"># - start() doesn't raise</span>
+    <span class="c1"># - stop() doesn't raise</span>
     <span class="c1"># - stop() is idempotent (can be called twice)</span>
 </pre></div>
 </div>
@@ -407,17 +407,17 @@
 
 <span class="c1"># Single event with defaults</span>
 <span class="n">event</span> <span class="o">=</span> <span class="n">create_log_event</span><span class="p">()</span>
-<span class="c1"># {&quot;level&quot;: &quot;INFO&quot;, &quot;message&quot;: &quot;Test message 1234&quot;, ...}</span>
+<span class="c1"># {"level": "INFO", "message": "Test message 1234", ...}</span>
 
 <span class="c1"># With custom values</span>
 <span class="n">event</span> <span class="o">=</span> <span class="n">create_log_event</span><span class="p">(</span>
-    <span class="n">level</span><span class="o">=</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span>
-    <span class="n">message</span><span class="o">=</span><span class="s2">&quot;Something went wrong&quot;</span><span class="p">,</span>
-    <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;user-123&quot;</span><span class="p">,</span>
+    <span class="n">level</span><span class="o">=</span><span class="s2">"ERROR"</span><span class="p">,</span>
+    <span class="n">message</span><span class="o">=</span><span class="s2">"Something went wrong"</span><span class="p">,</span>
+    <span class="n">user_id</span><span class="o">=</span><span class="s2">"user-123"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># Batch of events</span>
-<span class="n">events</span> <span class="o">=</span> <span class="n">create_batch_events</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">)</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">create_batch_events</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"DEBUG"</span><span class="p">)</span>
 
 <span class="c1"># Event with sensitive data (for redaction testing)</span>
 <span class="n">sensitive</span> <span class="o">=</span> <span class="n">create_sensitive_event</span><span class="p">()</span>
@@ -434,7 +434,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyDatabaseSink</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my-database&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my-database"</span>
     
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">connection_string</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_conn_str</span> <span class="o">=</span> <span class="n">connection_string</span>
@@ -455,17 +455,17 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_protocol_compliance</span><span class="p">():</span>
-    <span class="n">sink</span> <span class="o">=</span> <span class="n">MyDatabaseSink</span><span class="p">(</span><span class="s2">&quot;sqlite:///:memory:&quot;</span><span class="p">)</span>
+    <span class="n">sink</span> <span class="o">=</span> <span class="n">MyDatabaseSink</span><span class="p">(</span><span class="s2">"sqlite:///:memory:"</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">validate_sink</span><span class="p">(</span><span class="n">sink</span><span class="p">)</span>
     <span class="n">result</span><span class="o">.</span><span class="n">raise_if_invalid</span><span class="p">()</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_write_events</span><span class="p">():</span>
-    <span class="n">sink</span> <span class="o">=</span> <span class="n">MyDatabaseSink</span><span class="p">(</span><span class="s2">&quot;sqlite:///:memory:&quot;</span><span class="p">)</span>
+    <span class="n">sink</span> <span class="o">=</span> <span class="n">MyDatabaseSink</span><span class="p">(</span><span class="s2">"sqlite:///:memory:"</span><span class="p">)</span>
     <span class="k">await</span> <span class="n">sink</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
     
-    <span class="n">event</span> <span class="o">=</span> <span class="n">create_log_event</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="s2">&quot;test&quot;</span><span class="p">)</span>
+    <span class="n">event</span> <span class="o">=</span> <span class="n">create_log_event</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="s2">"test"</span><span class="p">)</span>
     <span class="k">await</span> <span class="n">sink</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
     
     <span class="c1"># Verify event was written</span>
@@ -483,7 +483,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyEnricher</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my-enricher&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my-enricher"</span>
     
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">pass</span>
@@ -492,7 +492,7 @@
         <span class="k">pass</span>
     
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">enrich</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;enriched_at&quot;</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"enriched_at"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_protocol_compliance</span><span class="p">():</span>
@@ -508,8 +508,8 @@
     
     <span class="n">additions</span> <span class="o">=</span> <span class="k">await</span> <span class="n">enricher</span><span class="o">.</span><span class="n">enrich</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
     
-    <span class="k">assert</span> <span class="s2">&quot;enriched_at&quot;</span> <span class="ow">in</span> <span class="n">additions</span>
-    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">additions</span><span class="p">[</span><span class="s2">&quot;enriched_at&quot;</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="s2">"enriched_at"</span> <span class="ow">in</span> <span class="n">additions</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">additions</span><span class="p">[</span><span class="s2">"enriched_at"</span><span class="p">],</span> <span class="nb">float</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -521,13 +521,13 @@
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_redacts_sensitive_fields</span><span class="p">():</span>
-    <span class="n">redactor</span> <span class="o">=</span> <span class="n">MyRedactor</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">])</span>
+    <span class="n">redactor</span> <span class="o">=</span> <span class="n">MyRedactor</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">])</span>
     <span class="n">event</span> <span class="o">=</span> <span class="n">create_sensitive_event</span><span class="p">()</span>
     
     <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">redactor</span><span class="o">.</span><span class="n">redact</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
     
-    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;user&quot;</span><span class="p">][</span><span class="s2">&quot;password&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;supersecret123&quot;</span>
-    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;user&quot;</span><span class="p">][</span><span class="s2">&quot;ssn&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;123-45-6789&quot;</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">"user"</span><span class="p">][</span><span class="s2">"password"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"supersecret123"</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">"user"</span><span class="p">][</span><span class="s2">"ssn"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"123-45-6789"</span>
 </pre></div>
 </div>
 </section>
@@ -536,14 +536,14 @@
 <h2>Test Isolation with Logger Caching<a class="headerlink" href="#test-isolation-with-logger-caching" title="Link to this heading"></a></h2>
 <p>Since fapilog caches logger instances by name, tests need isolation to avoid shared state. Two approaches:</p>
 <section id="option-1-use-reuse-false-recommended">
-<h3>Option 1: Use <code class="docutils literal notranslate"><span class="pre">reuse=False</span></code> (Recommended)<a class="headerlink" href="#option-1-use-reuse-false-recommended" title="Link to this heading"></a></h3>
+<span id="option-1-use-reusefalse-recommended"></span><h3>Option 1: Use <code class="docutils literal notranslate"><span class="pre">reuse=False</span></code> (Recommended)<a class="headerlink" href="#option-1-use-reuse-false-recommended" title="Link to this heading"></a></h3>
 <p>Create independent logger instances per test:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_my_feature</span><span class="p">():</span>
     <span class="c1"># reuse=False creates a fresh instance not added to cache</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="n">reuse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"test"</span><span class="p">,</span> <span class="n">reuse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;test message&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"test message"</span><span class="p">)</span>
 
     <span class="c1"># Clean up when done</span>
     <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">drain</span><span class="p">()</span>
@@ -588,7 +588,7 @@
 
 <span class="c1"># After (correct)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">MySink</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my-sink&quot;</span>  <span class="c1"># Required!</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my-sink"</span>  <span class="c1"># Required!</span>
     
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="o">...</span>
@@ -615,7 +615,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

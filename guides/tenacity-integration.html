@@ -251,7 +251,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TenacityAdapter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Adapt Tenacity to Fapilog&#39;s RetryCallable protocol.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Adapt Tenacity to Fapilog's RetryCallable protocol."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">retrying</span><span class="p">:</span> <span class="n">AsyncRetrying</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_retrying</span> <span class="o">=</span> <span class="n">retrying</span>
@@ -263,7 +263,7 @@
 
 
 <span class="n">sink</span> <span class="o">=</span> <span class="n">HttpSink</span><span class="p">(</span>
-    <span class="n">endpoint</span><span class="o">=</span><span class="s2">&quot;https://api.example.com/logs&quot;</span><span class="p">,</span>
+    <span class="n">endpoint</span><span class="o">=</span><span class="s2">"https://api.example.com/logs"</span><span class="p">,</span>
     <span class="n">retry</span><span class="o">=</span><span class="n">TenacityAdapter</span><span class="p">(</span>
         <span class="n">AsyncRetrying</span><span class="p">(</span>
             <span class="n">stop</span><span class="o">=</span><span class="n">stop_after_attempt</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>
@@ -294,7 +294,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

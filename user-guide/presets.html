@@ -301,21 +301,21 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">LoggerBuilder</span>
 
 <span class="c1"># Simple usage</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
 
 <span class="c1"># Builder API</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
 <span class="c1"># Customize a preset</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>  <span class="c1"># Add HIPAA compliance</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">)</span>                  <span class="c1"># Override log level</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>  <span class="c1"># Add HIPAA compliance</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"DEBUG"</span><span class="p">)</span>                  <span class="c1"># Override log level</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -414,7 +414,7 @@
 </tbody>
 </table>
 <section id="understanding-drop-on-full">
-<h3>Understanding <code class="docutils literal notranslate"><span class="pre">drop_on_full</span></code><a class="headerlink" href="#understanding-drop-on-full" title="Link to this heading"></a></h3>
+<span id="understanding-drop_on_full"></span><h3>Understanding <code class="docutils literal notranslate"><span class="pre">drop_on_full</span></code><a class="headerlink" href="#understanding-drop-on-full" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">False</span></code></strong> (production, hardened): The caller thread retries with exponential backoff up to <code class="docutils literal notranslate"><span class="pre">backpressure_wait_ms</span></code> (default 50ms) before dropping. This ensures durability with bounded latency impact.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">True</span></code></strong> (serverless, minimal): Drops events immediately when queue is full, maintaining application throughput. Events may be lost under extreme load.</p></li>
@@ -473,7 +473,7 @@
 <section id="dev">
 <h3>dev<a class="headerlink" href="#dev" title="Link to this heading"></a></h3>
 <p>Local development with maximum visibility.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;dev&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"dev"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Settings:</strong></p>
@@ -489,7 +489,7 @@
 <section id="production">
 <h3>production<a class="headerlink" href="#production" title="Link to this heading"></a></h3>
 <p>Production deployment with adaptive scaling, backpressure retry, and circuit breaker fallback.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Settings:</strong></p>
@@ -509,18 +509,18 @@
 <p>For fine-grained control over adaptive behavior, use the builder:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_adaptive</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span><span class="n">fallback_sink</span><span class="o">=</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span><span class="n">fallback_sink</span><span class="o">=</span><span class="s2">"rotating_file"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
 <span class="c1"># Enable batch sizing when using batch-aware sinks (CloudWatch, Loki, PostgreSQL)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_adaptive</span><span class="p">(</span><span class="n">batch_sizing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -530,7 +530,7 @@
 <section id="serverless">
 <h3>serverless<a class="headerlink" href="#serverless" title="Link to this heading"></a></h3>
 <p>Optimized for AWS Lambda, Google Cloud Run, Azure Functions.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"serverless"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Settings:</strong></p>
@@ -546,7 +546,7 @@
 <section id="hardened">
 <h3>hardened<a class="headerlink" href="#hardened" title="Link to this heading"></a></h3>
 <p>Maximum security for regulated environments (HIPAA, PCI-DSS, financial services).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;hardened&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"hardened"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Settings:</strong></p>
@@ -569,7 +569,7 @@
 <section id="minimal">
 <h3>minimal<a class="headerlink" href="#minimal" title="Link to this heading"></a></h3>
 <p>Matches <code class="docutils literal notranslate"><span class="pre">get_logger()</span></code> with no arguments. Use for explicit preset selection while maintaining backwards compatibility.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;minimal&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"minimal"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Settings:</strong></p>
@@ -585,11 +585,11 @@
 <h2>Migration: <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> to <code class="docutils literal notranslate"><span class="pre">production</span></code><a class="headerlink" href="#migration-adaptive-to-production" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> preset name is deprecated as of Story 1.53. All adaptive features are now included in the <code class="docutils literal notranslate"><span class="pre">production</span></code> preset.</p>
 <p><strong>Before:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>  <span class="c1"># DeprecationWarning</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"adaptive"</span><span class="p">)</span>  <span class="c1"># DeprecationWarning</span>
 </pre></div>
 </div>
 <p><strong>After:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>  <span class="c1"># Same features, no warning</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>  <span class="c1"># Same features, no warning</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> name continues to work as an alias but emits a <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>.</p>
@@ -602,11 +602,11 @@
 <span class="c1"># Start with production, customize for your needs</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">)</span>                          <span class="c1"># Override log level</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>           <span class="c1"># Add HIPAA fields</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"DEBUG"</span><span class="p">)</span>                          <span class="c1"># Override log level</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>           <span class="c1"># Add HIPAA fields</span>
     <span class="o">.</span><span class="n">with_sampling</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>                      <span class="c1"># Sample 10%</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">)</span>                <span class="c1"># Add CloudWatch sink</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">)</span>                <span class="c1"># Add CloudWatch sink</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -616,8 +616,8 @@
 <span class="c1"># This adds CloudWatch without removing those</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">)</span>  <span class="c1"># Now has 2 primary sinks + fallback</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">)</span>  <span class="c1"># Now has 2 primary sinks + fallback</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -668,7 +668,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">list_presets</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">list_presets</span><span class="p">())</span>
-<span class="c1"># [&#39;adaptive&#39;, &#39;dev&#39;, &#39;hardened&#39;, &#39;minimal&#39;, &#39;production&#39;, &#39;serverless&#39;]</span>
+<span class="c1"># ['adaptive', 'dev', 'hardened', 'minimal', 'production', 'serverless']</span>
 </pre></div>
 </div>
 </section>
@@ -703,7 +703,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

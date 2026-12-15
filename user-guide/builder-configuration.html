@@ -250,12 +250,12 @@
 
 <span class="c1"># Minimal setup - stdout JSON logging</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Hello from builder!&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Hello from builder!"</span><span class="p">)</span>
 
 <span class="c1"># With preset for sensible defaults</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -266,11 +266,11 @@
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
         <span class="n">AsyncLoggerBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
         <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
     <span class="p">)</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Async logging ready&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Async logging ready"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -282,7 +282,7 @@
 <p>Control which messages are logged:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>  <span class="c1"># DEBUG, INFO, WARNING, ERROR</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>  <span class="c1"># DEBUG, INFO, WARNING, ERROR</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -295,8 +295,8 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>                                    <span class="c1"># Console output</span>
-    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">&quot;logs/app&quot;</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;50 MB&quot;</span><span class="p">)</span>        <span class="c1"># File rotation</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">)</span>  <span class="c1"># CloudWatch</span>
+    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">"logs/app"</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"50 MB"</span><span class="p">)</span>        <span class="c1"># File rotation</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">)</span>  <span class="c1"># CloudWatch</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -308,8 +308,8 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">add_file</span><span class="p">(</span>
-        <span class="s2">&quot;logs/app&quot;</span><span class="p">,</span>
-        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;100 MB&quot;</span><span class="p">,</span>    <span class="c1"># Rotate at 100 MB</span>
+        <span class="s2">"logs/app"</span><span class="p">,</span>
+        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"100 MB"</span><span class="p">,</span>    <span class="c1"># Rotate at 100 MB</span>
         <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>          <span class="c1"># Keep 10 rotated files</span>
         <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>         <span class="c1"># Gzip old files</span>
     <span class="p">)</span>
@@ -324,7 +324,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Simple field-based redaction</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -333,10 +333,10 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_field_mask</span><span class="p">(</span>
-        <span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;credit_card&quot;</span><span class="p">],</span>
-        <span class="n">mask</span><span class="o">=</span><span class="s2">&quot;[REDACTED]&quot;</span><span class="p">,</span>
+        <span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"credit_card"</span><span class="p">],</span>
+        <span class="n">mask</span><span class="o">=</span><span class="s2">"[REDACTED]"</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="o">.</span><span class="n">with_regex_mask</span><span class="p">([</span><span class="s2">&quot;(?i).*secret.*&quot;</span><span class="p">,</span> <span class="s2">&quot;(?i).*token.*&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_regex_mask</span><span class="p">([</span><span class="s2">"(?i).*secret.*"</span><span class="p">,</span> <span class="s2">"(?i).*token.*"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">with_url_credential_redaction</span><span class="p">()</span>  <span class="c1"># Scrub user:pass from URLs</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -396,7 +396,7 @@
     <span class="o">.</span><span class="n">with_rate_limit</span><span class="p">(</span>
         <span class="n">capacity</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
         <span class="n">refill_rate</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-        <span class="n">key_field</span><span class="o">=</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span>  <span class="c1"># Separate bucket per user</span>
+        <span class="n">key_field</span><span class="o">=</span><span class="s2">"user_id"</span><span class="p">,</span>  <span class="c1"># Separate bucket per user</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -412,9 +412,9 @@
     <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span>
         <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">failure_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>      <span class="c1"># Open after 5 failures</span>
-        <span class="n">recovery_timeout</span><span class="o">=</span><span class="s2">&quot;30s&quot;</span><span class="p">,</span>   <span class="c1"># Probe after 30 seconds</span>
+        <span class="n">recovery_timeout</span><span class="o">=</span><span class="s2">"30s"</span><span class="p">,</span>   <span class="c1"># Probe after 30 seconds</span>
     <span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -426,15 +426,15 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/errors&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">&quot;logs/debug&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/errors"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">"logs/debug"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_routing</span><span class="p">(</span>
         <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">]},</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">]},</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"DEBUG"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"WARNING"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">]},</span>
         <span class="p">],</span>
-        <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
+        <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -447,16 +447,16 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_context</span><span class="p">(</span>
-        <span class="n">service</span><span class="o">=</span><span class="s2">&quot;api-gateway&quot;</span><span class="p">,</span>
-        <span class="n">environment</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-        <span class="n">version</span><span class="o">=</span><span class="s2">&quot;1.2.3&quot;</span><span class="p">,</span>
+        <span class="n">service</span><span class="o">=</span><span class="s2">"api-gateway"</span><span class="p">,</span>
+        <span class="n">environment</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
+        <span class="n">version</span><span class="o">=</span><span class="s2">"1.2.3"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
 <span class="c1"># All logs now include service, environment, version</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request received&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request received"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -465,8 +465,8 @@
 <p>Add automatic metadata to logs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_enrichers</span><span class="p">(</span><span class="s2">&quot;runtime_info&quot;</span><span class="p">,</span> <span class="s2">&quot;context_vars&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">configure_enricher</span><span class="p">(</span><span class="s2">&quot;runtime_info&quot;</span><span class="p">,</span> <span class="n">service</span><span class="o">=</span><span class="s2">&quot;my-api&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_enrichers</span><span class="p">(</span><span class="s2">"runtime_info"</span><span class="p">,</span> <span class="s2">"context_vars"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">configure_enricher</span><span class="p">(</span><span class="s2">"runtime_info"</span><span class="p">,</span> <span class="n">service</span><span class="o">=</span><span class="s2">"my-api"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -485,7 +485,7 @@
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_queue_budget</span><span class="p">(</span><span class="n">main_mb</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">protected_mb</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>  <span class="c1"># Memory ceiling</span>
     <span class="o">.</span><span class="n">with_batch_size</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>         <span class="c1"># Large batches</span>
-    <span class="o">.</span><span class="n">with_batch_timeout</span><span class="p">(</span><span class="s2">&quot;1s&quot;</span><span class="p">)</span>     <span class="c1"># Flush every second</span>
+    <span class="o">.</span><span class="n">with_batch_timeout</span><span class="p">(</span><span class="s2">"1s"</span><span class="p">)</span>     <span class="c1"># Flush every second</span>
     <span class="o">.</span><span class="n">with_workers</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>              <span class="c1"># Parallel processing</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -496,7 +496,7 @@
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_queue_budget</span><span class="p">(</span><span class="n">main_mb</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># Small buffer</span>
     <span class="o">.</span><span class="n">with_batch_size</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>           <span class="c1"># Small batches</span>
-    <span class="o">.</span><span class="n">with_batch_timeout</span><span class="p">(</span><span class="s2">&quot;100ms&quot;</span><span class="p">)</span>   <span class="c1"># Flush quickly</span>
+    <span class="o">.</span><span class="n">with_batch_timeout</span><span class="p">(</span><span class="s2">"100ms"</span><span class="p">)</span>   <span class="c1"># Flush quickly</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -548,9 +548,9 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_size_guard</span><span class="p">(</span>
-        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;256 KB&quot;</span><span class="p">,</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;truncate&quot;</span><span class="p">,</span>
-        <span class="n">preserve_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;level&quot;</span><span class="p">,</span> <span class="s2">&quot;timestamp&quot;</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">],</span>
+        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"256 KB"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"truncate"</span><span class="p">,</span>
+        <span class="n">preserve_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"level"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -568,24 +568,24 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="c1"># Start with production preset</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
 
     <span class="c1"># Override specific settings</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_app_name</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_app_name</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
 
     <span class="c1"># Add sinks</span>
-    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">&quot;logs/app&quot;</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;100 MB&quot;</span><span class="p">,</span> <span class="n">max_files</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">"logs/app"</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"100 MB"</span><span class="p">,</span> <span class="n">max_files</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">)</span>
 
     <span class="c1"># Security</span>
-    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">([</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">,</span> <span class="s2">&quot;credit_card&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">([</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">,</span> <span class="s2">"credit_card"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">with_url_credential_redaction</span><span class="p">()</span>
 
     <span class="c1"># Reliability</span>
     <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">failure_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_backpressure</span><span class="p">(</span><span class="n">drop_on_full</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># Don&#39;t lose logs</span>
-    <span class="o">.</span><span class="n">with_shutdown_timeout</span><span class="p">(</span><span class="s2">&quot;10s&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_backpressure</span><span class="p">(</span><span class="n">drop_on_full</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># Don't lose logs</span>
+    <span class="o">.</span><span class="n">with_shutdown_timeout</span><span class="p">(</span><span class="s2">"10s"</span><span class="p">)</span>
 
     <span class="c1"># Performance</span>
     <span class="o">.</span><span class="n">with_queue_budget</span><span class="p">(</span><span class="n">main_mb</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">protected_mb</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
@@ -595,9 +595,9 @@
     <span class="c1"># Routing (errors to CloudWatch, all to file)</span>
     <span class="o">.</span><span class="n">with_routing</span><span class="p">(</span>
         <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">]},</span>
         <span class="p">],</span>
-        <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">],</span>
+        <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">],</span>
     <span class="p">)</span>
 
     <span class="c1"># Observability</span>
@@ -614,8 +614,8 @@
 <h2>Presets Reference<a class="headerlink" href="#presets-reference" title="Link to this heading"></a></h2>
 <p>Presets provide pre-configured defaults for common scenarios:</p>
 <section id="dev-local-development">
-<h3><code class="docutils literal notranslate"><span class="pre">dev</span></code> - Local Development<a class="headerlink" href="#dev-local-development" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;dev&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span id="dev---local-development"></span><h3><code class="docutils literal notranslate"><span class="pre">dev</span></code> - Local Development<a class="headerlink" href="#dev-local-development" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"dev"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -627,8 +627,8 @@
 </ul>
 </section>
 <section id="production-production-deployments">
-<h3><code class="docutils literal notranslate"><span class="pre">production</span></code> - Production Deployments<a class="headerlink" href="#production-production-deployments" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span id="production---production-deployments"></span><h3><code class="docutils literal notranslate"><span class="pre">production</span></code> - Production Deployments<a class="headerlink" href="#production-production-deployments" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -640,8 +640,8 @@
 </ul>
 </section>
 <section id="minimal-backwards-compatible">
-<h3><code class="docutils literal notranslate"><span class="pre">minimal</span></code> - Backwards Compatible<a class="headerlink" href="#minimal-backwards-compatible" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;minimal&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span id="minimal---backwards-compatible"></span><h3><code class="docutils literal notranslate"><span class="pre">minimal</span></code> - Backwards Compatible<a class="headerlink" href="#minimal-backwards-compatible" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"minimal"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -728,7 +728,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

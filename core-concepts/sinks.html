@@ -276,11 +276,11 @@
 <h2>Routing by level<a class="headerlink" href="#routing-by-level" title="Link to this heading"></a></h2>
 <p>Enable <code class="docutils literal notranslate"><span class="pre">sink_routing</span></code> to send different levels to different sinks:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__ENABLED</span><span class="o">=</span><span class="nb">true</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__RULES</span><span class="o">=</span><span class="s1">&#39;[</span>
-<span class="s1">  {&quot;levels&quot;: [&quot;ERROR&quot;, &quot;CRITICAL&quot;], &quot;sinks&quot;: [&quot;postgres&quot;]},</span>
-<span class="s1">  {&quot;levels&quot;: [&quot;DEBUG&quot;, &quot;INFO&quot;], &quot;sinks&quot;: [&quot;stdout_json&quot;]}</span>
-<span class="s1">]&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__FALLBACK_SINKS</span><span class="o">=</span><span class="s1">&#39;[&quot;rotating_file&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__RULES</span><span class="o">=</span><span class="s1">'[</span>
+<span class="s1">  {"levels": ["ERROR", "CRITICAL"], "sinks": ["postgres"]},</span>
+<span class="s1">  {"levels": ["DEBUG", "INFO"], "sinks": ["stdout_json"]}</span>
+<span class="s1">]'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_ROUTING__FALLBACK_SINKS</span><span class="o">=</span><span class="s1">'["rotating_file"]'</span>
 </pre></div>
 </div>
 <p>When disabled (default), all events fan out to all configured sinks.</p>
@@ -304,7 +304,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

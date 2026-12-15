@@ -250,31 +250,31 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.core.stdlib_bridge</span><span class="w"> </span><span class="kn">import</span> <span class="n">enable_stdlib_bridge</span>
 
 <span class="c1"># Get a fapilog logger</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
 
 <span class="c1"># Enable the bridge - stdlib logs now flow to fapilog</span>
 <span class="n">enable_stdlib_bridge</span><span class="p">(</span><span class="n">logger</span><span class="p">)</span>
 
 <span class="c1"># Third-party library logs are now captured</span>
-<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;requests&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;This goes to fapilog&quot;</span><span class="p">)</span>
-<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;sqlalchemy&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;This too&quot;</span><span class="p">)</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"requests"</span><span class="p">)</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"This goes to fapilog"</span><span class="p">)</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"sqlalchemy"</span><span class="p">)</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"This too"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="api-reference">
 <h2>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h2>
 <section id="enable-stdlib-bridge">
-<h3><code class="docutils literal notranslate"><span class="pre">enable_stdlib_bridge()</span></code><a class="headerlink" href="#enable-stdlib-bridge" title="Link to this heading"></a></h3>
+<span id="enable_stdlib_bridge"></span><h3><code class="docutils literal notranslate"><span class="pre">enable_stdlib_bridge()</span></code><a class="headerlink" href="#enable-stdlib-bridge" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">enable_stdlib_bridge</span><span class="p">(</span>
     <span class="n">logger</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
     <span class="n">remove_existing_handlers</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">capture_warnings</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">logger_namespace_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;fapilog&quot;</span><span class="p">,</span>
+    <span class="n">logger_namespace_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fapilog"</span><span class="p">,</span>
     <span class="n">target_loggers</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">force_sync</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">loop_thread_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;fapilog-stdlib-bridge&quot;</span><span class="p">,</span>
+    <span class="n">loop_thread_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fapilog-stdlib-bridge"</span><span class="p">,</span>
     <span class="n">startup_timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 </pre></div>
@@ -344,8 +344,8 @@
 <span class="n">enable_stdlib_bridge</span><span class="p">(</span>
     <span class="n">logger</span><span class="p">,</span>
     <span class="n">target_loggers</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;requests&quot;</span><span class="p">),</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;sqlalchemy.engine&quot;</span><span class="p">),</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"requests"</span><span class="p">),</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"sqlalchemy.engine"</span><span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
@@ -358,7 +358,7 @@
 <span class="c1"># Include warnings.warn() output</span>
 <span class="n">enable_stdlib_bridge</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">capture_warnings</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;This will appear in fapilog output&quot;</span><span class="p">)</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"This will appear in fapilog output"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -381,13 +381,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.core.stdlib_bridge</span><span class="w"> </span><span class="kn">import</span> <span class="n">enable_stdlib_bridge</span>
 
 <span class="c1"># In AppConfig.ready() or similar startup hook</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
 <span class="n">enable_stdlib_bridge</span><span class="p">(</span>
     <span class="n">logger</span><span class="p">,</span>
     <span class="n">target_loggers</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;django&quot;</span><span class="p">),</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;django.request&quot;</span><span class="p">),</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;django.db.backends&quot;</span><span class="p">),</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"django"</span><span class="p">),</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"django.request"</span><span class="p">),</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"django.db.backends"</span><span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
@@ -407,12 +407,12 @@
 
 <span class="nd">@worker_process_init</span><span class="o">.</span><span class="n">connect</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">setup_logging</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="n">enable_stdlib_bridge</span><span class="p">(</span>
         <span class="n">logger</span><span class="p">,</span>
         <span class="n">target_loggers</span><span class="o">=</span><span class="p">[</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;celery&quot;</span><span class="p">),</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;celery.task&quot;</span><span class="p">),</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"celery"</span><span class="p">),</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"celery.task"</span><span class="p">),</span>
         <span class="p">],</span>
     <span class="p">)</span>
 </pre></div>
@@ -451,11 +451,11 @@
 <p>The bridge preserves stdlib LogRecord attributes:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># These fields are added to fapilog events:</span>
 <span class="p">{</span>
-    <span class="s2">&quot;stdlib_logger&quot;</span><span class="p">:</span> <span class="s2">&quot;requests.packages.urllib3&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;module&quot;</span><span class="p">:</span> <span class="s2">&quot;connectionpool&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;filename&quot;</span><span class="p">:</span> <span class="s2">&quot;connectionpool.py&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;lineno&quot;</span><span class="p">:</span> <span class="mi">824</span><span class="p">,</span>
-    <span class="s2">&quot;funcName&quot;</span><span class="p">:</span> <span class="s2">&quot;urlopen&quot;</span><span class="p">,</span>
+    <span class="s2">"stdlib_logger"</span><span class="p">:</span> <span class="s2">"requests.packages.urllib3"</span><span class="p">,</span>
+    <span class="s2">"module"</span><span class="p">:</span> <span class="s2">"connectionpool"</span><span class="p">,</span>
+    <span class="s2">"filename"</span><span class="p">:</span> <span class="s2">"connectionpool.py"</span><span class="p">,</span>
+    <span class="s2">"lineno"</span><span class="p">:</span> <span class="mi">824</span><span class="p">,</span>
+    <span class="s2">"funcName"</span><span class="p">:</span> <span class="s2">"urlopen"</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -464,7 +464,7 @@
 <h2>Loop Prevention<a class="headerlink" href="#loop-prevention" title="Link to this heading"></a></h2>
 <p>The bridge automatically ignores logs from fapilog’s internal loggers to prevent infinite loops. By default, any logger starting with <code class="docutils literal notranslate"><span class="pre">&quot;fapilog&quot;</span></code> is ignored.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Customize the prefix if needed</span>
-<span class="n">enable_stdlib_bridge</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">logger_namespace_prefix</span><span class="o">=</span><span class="s2">&quot;myapp.fapilog&quot;</span><span class="p">)</span>
+<span class="n">enable_stdlib_bridge</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">logger_namespace_prefix</span><span class="o">=</span><span class="s2">"myapp.fapilog"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -522,7 +522,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

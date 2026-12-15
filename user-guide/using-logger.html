@@ -239,10 +239,10 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">runtime</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Hello, world&quot;</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="s2">&quot;prod&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Hello, world"</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="s2">"prod"</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">runtime</span><span class="p">()</span> <span class="k">as</span> <span class="n">log</span><span class="p">:</span>
-    <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Something happened&quot;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Something happened"</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
     <span class="c1"># drained automatically on exit</span>
 </pre></div>
 </div>
@@ -251,13 +251,13 @@
 <h2>Async logger<a class="headerlink" href="#async-logger" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_async_logger</span><span class="p">,</span> <span class="n">runtime_async</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;service&quot;</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Processing&quot;</span><span class="p">,</span> <span class="n">item</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">&quot;Oops&quot;</span><span class="p">)</span>  <span class="c1"># includes traceback</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"service"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Processing"</span><span class="p">,</span> <span class="n">item</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"Oops"</span><span class="p">)</span>  <span class="c1"># includes traceback</span>
 <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">drain</span><span class="p">()</span>
 
 <span class="k">async</span> <span class="k">with</span> <span class="n">runtime_async</span><span class="p">()</span> <span class="k">as</span> <span class="n">log</span><span class="p">:</span>
-    <span class="k">await</span> <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Batch started&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Batch started"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -275,13 +275,13 @@
 <h2>Logger Caching<a class="headerlink" href="#logger-caching" title="Link to this heading"></a></h2>
 <p>By default, <code class="docutils literal notranslate"><span class="pre">get_logger()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_async_logger()</span></code> cache instances by name (like Python’s <code class="docutils literal notranslate"><span class="pre">logging.getLogger()</span></code>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># These return the same instance</span>
-<span class="n">logger1</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
-<span class="n">logger2</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
+<span class="n">logger1</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
+<span class="n">logger2</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">logger1</span> <span class="ow">is</span> <span class="n">logger2</span>
 
 <span class="c1"># Same for async</span>
-<span class="n">logger_a</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
-<span class="n">logger_b</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
+<span class="n">logger_a</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
+<span class="n">logger_b</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
 <span class="k">assert</span> <span class="n">logger_a</span> <span class="ow">is</span> <span class="n">logger_b</span>
 </pre></div>
 </div>
@@ -290,9 +290,9 @@
 <h3>Creating Independent Instances<a class="headerlink" href="#creating-independent-instances" title="Link to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">reuse=False</span></code> when you need a fresh instance:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a new instance even if one with this name exists</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">&quot;test-logger&quot;</span><span class="p">,</span> <span class="n">reuse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">"test-logger"</span><span class="p">,</span> <span class="n">reuse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="c1"># Don&#39;t forget to drain when done</span>
+<span class="c1"># Don't forget to drain when done</span>
 <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">stop_and_drain</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -301,9 +301,9 @@
 <h3>Cache Management<a class="headerlink" href="#cache-management" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_cached_loggers</span><span class="p">,</span> <span class="n">clear_logger_cache</span>
 
-<span class="c1"># See what&#39;s cached</span>
+<span class="c1"># See what's cached</span>
 <span class="n">cached</span> <span class="o">=</span> <span class="n">get_cached_loggers</span><span class="p">()</span>
-<span class="c1"># {&quot;my-service&quot;: &quot;sync&quot;, &quot;other-service&quot;: &quot;async&quot;}</span>
+<span class="c1"># {"my-service": "sync", "other-service": "async"}</span>
 
 <span class="c1"># Clear all cached loggers (drains them first)</span>
 <span class="k">await</span> <span class="n">clear_logger_cache</span><span class="p">()</span>
@@ -338,7 +338,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

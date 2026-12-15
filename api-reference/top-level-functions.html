@@ -235,12 +235,12 @@
 <h1>Top-Level Functions<a class="headerlink" href="#top-level-functions" title="Link to this heading"></a></h1>
 <p>Main entry points and utilities for fapilog.</p>
 <section id="get-logger-sync-get-logger">
-<h2>get_logger (sync) {#get_logger}<a class="headerlink" href="#get-logger-sync-get-logger" title="Link to this heading"></a></h2>
+<span id="get_logger-sync-get_logger"></span><h2>get_logger (sync) {#get_logger}<a class="headerlink" href="#get-logger-sync-get-logger" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_logger</span><span class="p">(</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">preset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;json&quot;</span><span class="p">,</span> <span class="s2">&quot;pretty&quot;</span><span class="p">,</span> <span class="s2">&quot;auto&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"json"</span><span class="p">,</span> <span class="s2">"pretty"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">settings</span><span class="p">:</span> <span class="n">_Settings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">reuse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_SyncLoggerFacade</span>
@@ -297,21 +297,21 @@
 
 <span class="c1"># Zero-config usage (uses environment variables)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Application started&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Application started"</span><span class="p">)</span>
 
 <span class="c1"># With custom name for better identification</span>
-<span class="n">service_logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">&quot;user_service&quot;</span><span class="p">)</span>
-<span class="n">service_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User authentication successful&quot;</span><span class="p">)</span>
+<span class="n">service_logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="s2">"user_service"</span><span class="p">)</span>
+<span class="n">service_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User authentication successful"</span><span class="p">)</span>
 
 <span class="c1"># With custom settings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core__enable_metrics</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Metrics-enabled logger ready&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Metrics-enabled logger ready"</span><span class="p">)</span>
 
 <span class="c1"># Force pretty output</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;pretty&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Readable output&quot;</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;abc-123&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"pretty"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Readable output"</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="s2">"abc-123"</span><span class="p">)</span>
 
 <span class="c1"># Manual cleanup if you are not using runtime()</span>
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">logger</span><span class="o">.</span><span class="n">stop_and_drain</span><span class="p">())</span>
@@ -340,12 +340,12 @@
 </section>
 </section>
 <section id="get-async-logger-async-get-async-logger">
-<h2>get_async_logger (async) {#get_async_logger}<a class="headerlink" href="#get-async-logger-async-get-async-logger" title="Link to this heading"></a></h2>
+<span id="get_async_logger-async-get_async_logger"></span><h2>get_async_logger (async) {#get_async_logger}<a class="headerlink" href="#get-async-logger-async-get-async-logger" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_async_logger</span><span class="p">(</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">preset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;json&quot;</span><span class="p">,</span> <span class="s2">&quot;pretty&quot;</span><span class="p">,</span> <span class="s2">&quot;auto&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"json"</span><span class="p">,</span> <span class="s2">"pretty"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">settings</span><span class="p">:</span> <span class="n">_Settings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">reuse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_AsyncLoggerFacade</span>
@@ -353,7 +353,7 @@
 </div>
 <p>Return a ready-to-use <strong>async</strong> logger facade with awaitable methods.</p>
 <section id="id1">
-<h3>Parameters<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<span id="parameters-1"></span><h3>Parameters<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -392,23 +392,23 @@
 </table>
 </section>
 <section id="id2">
-<h3>Returns<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<span id="returns-1"></span><h3>Returns<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">_AsyncLoggerFacade</span></code> - A logger instance with awaitable methods (cached by name when <code class="docutils literal notranslate"><span class="pre">reuse=True</span></code>).</p>
 </section>
 <section id="id3">
-<h3>Examples<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<span id="examples-1"></span><h3>Examples<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_async_logger</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;request&quot;</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Application started&quot;</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Detailed event&quot;</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-1&quot;</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Something went wrong&quot;</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"request"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Application started"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Detailed event"</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="s2">"req-1"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Something went wrong"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">drain</span><span class="p">()</span>  <span class="c1"># graceful shutdown</span>
 </pre></div>
 </div>
 </section>
 <section id="id4">
-<h3>Notes<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<span id="notes-1"></span><h3>Notes<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Async API surface: <code class="docutils literal notranslate"><span class="pre">debug</span></code>, <code class="docutils literal notranslate"><span class="pre">info</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">exception</span></code>, <code class="docutils literal notranslate"><span class="pre">drain</span></code>, <code class="docutils literal notranslate"><span class="pre">bind</span></code>, <code class="docutils literal notranslate"><span class="pre">unbind</span></code>, <code class="docutils literal notranslate"><span class="pre">clear_context</span></code></p></li>
 <li><p>Uses the same settings/env vars as <code class="docutils literal notranslate"><span class="pre">get_logger</span></code></p></li>
@@ -425,20 +425,20 @@
 </div>
 <p>Context manager that initializes and drains a sync logger.</p>
 <section id="id5">
-<h3>Examples<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<span id="examples-2"></span><h3>Examples<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">runtime</span>
 
 <span class="k">with</span> <span class="n">runtime</span><span class="p">()</span> <span class="k">as</span> <span class="n">logger</span><span class="p">:</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Processing started&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Processing started"</span><span class="p">)</span>
     <span class="c1"># ... do work ...</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Processing completed&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Processing completed"</span><span class="p">)</span>
 <span class="c1"># Logger automatically drained on exit</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="runtime-async-runtime-async">
-<h2>runtime_async {#runtime_async}<a class="headerlink" href="#runtime-async-runtime-async" title="Link to this heading"></a></h2>
+<span id="runtime_async-runtime_async"></span><h2>runtime_async {#runtime_async}<a class="headerlink" href="#runtime-async-runtime-async" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@asynccontextmanager</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">runtime_async</span><span class="p">(</span>
     <span class="o">*</span><span class="p">,</span>
@@ -448,19 +448,19 @@
 </div>
 <p>Async context manager that initializes and drains an async logger.</p>
 <section id="id6">
-<h3>Examples<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<span id="examples-3"></span><h3>Examples<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">runtime_async</span>
 
 <span class="k">async</span> <span class="k">with</span> <span class="n">runtime_async</span><span class="p">()</span> <span class="k">as</span> <span class="n">logger</span><span class="p">:</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Batch processing started&quot;</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Item&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Batch processing started"</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Item"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="c1"># Logger automatically drained on exit</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="register-level-register-level">
-<h2>register_level {#register_level}<a class="headerlink" href="#register-level-register-level" title="Link to this heading"></a></h2>
+<span id="register_level-register_level"></span><h2>register_level {#register_level}<a class="headerlink" href="#register-level-register-level" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">register_level</span><span class="p">(</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
@@ -478,7 +478,7 @@
 <li><p><strong>ALERT</strong> (priority 45) - Immediate attention needed, above ERROR</p></li>
 </ul>
 <section id="id7">
-<h3>Parameters<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<span id="parameters-2"></span><h3>Parameters<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
@@ -514,22 +514,22 @@
 </ul>
 </section>
 <section id="id8">
-<h3>Examples<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<span id="examples-4"></span><h3>Examples<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fapilog</span>
 
 <span class="c1"># Register custom levels BEFORE creating any loggers</span>
-<span class="n">fapilog</span><span class="o">.</span><span class="n">register_level</span><span class="p">(</span><span class="s2">&quot;TRACE&quot;</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">add_method</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">fapilog</span><span class="o">.</span><span class="n">register_level</span><span class="p">(</span><span class="s2">&quot;AUDIT&quot;</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">add_method</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fapilog</span><span class="o">.</span><span class="n">register_level</span><span class="p">(</span><span class="s2">"TRACE"</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">add_method</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fapilog</span><span class="o">.</span><span class="n">register_level</span><span class="p">(</span><span class="s2">"AUDIT"</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">add_method</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Now create your logger</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span>
 
 <span class="c1"># Use the dynamic methods</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="s2">&quot;entering function&quot;</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="s2">&quot;process_order&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">audit</span><span class="p">(</span><span class="s2">&quot;user accessed resource&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;123&quot;</span><span class="p">,</span> <span class="n">resource</span><span class="o">=</span><span class="s2">&quot;secrets&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="s2">"entering function"</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="s2">"process_order"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">audit</span><span class="p">(</span><span class="s2">"user accessed resource"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"123"</span><span class="p">,</span> <span class="n">resource</span><span class="o">=</span><span class="s2">"secrets"</span><span class="p">)</span>
 
 <span class="c1"># Standard methods still work</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;order processed&quot;</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="s2">&quot;456&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"order processed"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="s2">"456"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -539,14 +539,14 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fapilog</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 
-<span class="n">fapilog</span><span class="o">.</span><span class="n">register_level</span><span class="p">(</span><span class="s2">&quot;TRACE&quot;</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">add_method</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fapilog</span><span class="o">.</span><span class="n">register_level</span><span class="p">(</span><span class="s2">"TRACE"</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">add_method</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># With min_level=INFO (priority 20), TRACE events (priority 5) are dropped</span>
-<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;log_level&quot;</span><span class="p">:</span> <span class="s2">&quot;INFO&quot;</span><span class="p">})</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">"log_level"</span><span class="p">:</span> <span class="s2">"INFO"</span><span class="p">})</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
 
-<span class="n">logger</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="s2">&quot;this is dropped&quot;</span><span class="p">)</span>  <span class="c1"># priority 5 &lt; 20</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;this appears&quot;</span><span class="p">)</span>       <span class="c1"># priority 20 &gt;= 20</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="s2">"this is dropped"</span><span class="p">)</span>  <span class="c1"># priority 5 &lt; 20</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"this appears"</span><span class="p">)</span>       <span class="c1"># priority 20 &gt;= 20</span>
 </pre></div>
 </div>
 </section>
@@ -556,15 +556,15 @@
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># fapilog.yaml</span>
 <span class="nt">sink_routing</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">rules</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> level</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;AUDIT&quot;</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<span class="w">      </span><span class="nt">sink</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;audit_file&quot;</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> level</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ERROR&quot;</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<span class="w">      </span><span class="nt">sink</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;alerts&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> level</span><span class="p">:</span><span class="w"> </span><span class="s">"AUDIT"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">sink</span><span class="p">:</span><span class="w"> </span><span class="s">"audit_file"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> level</span><span class="p">:</span><span class="w"> </span><span class="s">"ERROR"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">sink</span><span class="p">:</span><span class="w"> </span><span class="s">"alerts"</span>
 </pre></div>
 </div>
 </section>
 <section id="id9">
-<h3>Notes<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<span id="notes-2"></span><h3>Notes<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><strong>Must be called before any logger is created</strong> - The registry freezes on first <code class="docutils literal notranslate"><span class="pre">get_logger()</span></code> or <code class="docutils literal notranslate"><span class="pre">get_async_logger()</span></code> call</p></li>
 <li><p>Level names are case-insensitive and stored uppercase</p></li>
@@ -574,36 +574,36 @@
 </section>
 </section>
 <section id="get-cached-loggers-get-cached-loggers">
-<h2>get_cached_loggers {#get_cached_loggers}<a class="headerlink" href="#get-cached-loggers-get-cached-loggers" title="Link to this heading"></a></h2>
+<span id="get_cached_loggers-get_cached_loggers"></span><h2>get_cached_loggers {#get_cached_loggers}<a class="headerlink" href="#get-cached-loggers-get-cached-loggers" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_cached_loggers</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Return a snapshot of currently cached logger names and their types.</p>
 <section id="id10">
-<h3>Returns<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<span id="returns-2"></span><h3>Returns<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">str]</span></code> - Mapping of logger names to their type (<code class="docutils literal notranslate"><span class="pre">&quot;async&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;sync&quot;</span></code>).</p>
 </section>
 <section id="id11">
-<h3>Examples<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<span id="examples-5"></span><h3>Examples<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">get_async_logger</span><span class="p">,</span> <span class="n">get_cached_loggers</span>
 
-<span class="n">get_logger</span><span class="p">(</span><span class="s2">&quot;service-a&quot;</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;service-b&quot;</span><span class="p">)</span>
+<span class="n">get_logger</span><span class="p">(</span><span class="s2">"service-a"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"service-b"</span><span class="p">)</span>
 
 <span class="n">cached</span> <span class="o">=</span> <span class="n">get_cached_loggers</span><span class="p">()</span>
-<span class="c1"># {&quot;service-a&quot;: &quot;sync&quot;, &quot;service-b&quot;: &quot;async&quot;}</span>
+<span class="c1"># {"service-a": "sync", "service-b": "async"}</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="clear-logger-cache-clear-logger-cache">
-<h2>clear_logger_cache {#clear_logger_cache}<a class="headerlink" href="#clear-logger-cache-clear-logger-cache" title="Link to this heading"></a></h2>
+<span id="clear_logger_cache-clear_logger_cache"></span><h2>clear_logger_cache {#clear_logger_cache}<a class="headerlink" href="#clear-logger-cache-clear-logger-cache" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">clear_logger_cache</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </pre></div>
 </div>
 <p>Drain all cached loggers and clear the cache. Useful for test cleanup.</p>
 <section id="id12">
-<h3>Examples<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<span id="examples-6"></span><h3>Examples<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">clear_logger_cache</span>
 
 <span class="c1"># Clear all cached loggers (drains them first)</span>
@@ -612,7 +612,7 @@
 </div>
 </section>
 <section id="id13">
-<h3>Notes<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<span id="notes-3"></span><h3>Notes<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Drains all cached loggers before removing them from the cache</p></li>
 <li><p>Thread-safe; can be called from any thread</p></li>
@@ -641,7 +641,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

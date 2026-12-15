@@ -236,12 +236,12 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">get_logger</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">sinks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;audit&quot;</span><span class="p">]</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">audit</span><span class="o">.</span><span class="n">storage_path</span> <span class="o">=</span> <span class="s2">&quot;./audit_logs&quot;</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">audit</span><span class="o">.</span><span class="n">compliance_level</span> <span class="o">=</span> <span class="s2">&quot;soc2&quot;</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">sinks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"audit"</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">audit</span><span class="o">.</span><span class="n">storage_path</span> <span class="o">=</span> <span class="s2">"./audit_logs"</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">audit</span><span class="o">.</span><span class="n">compliance_level</span> <span class="o">=</span> <span class="s2">"soc2"</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;app&quot;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;viewed record&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;u-123&quot;</span><span class="p">,</span> <span class="n">contains_pii</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"app"</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"viewed record"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"u-123"</span><span class="p">,</span> <span class="n">contains_pii</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -272,7 +272,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.core.audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuditTrail</span>
 
-<span class="n">trail</span> <span class="o">=</span> <span class="n">AuditTrail</span><span class="p">(</span><span class="n">storage_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./audit_logs&quot;</span><span class="p">))</span>
+<span class="n">trail</span> <span class="o">=</span> <span class="n">AuditTrail</span><span class="p">(</span><span class="n">storage_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"./audit_logs"</span><span class="p">))</span>
 <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">trail</span><span class="o">.</span><span class="n">verify_chain_from_storage</span><span class="p">()</span>
 <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">valid</span>
 </pre></div>
@@ -291,7 +291,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

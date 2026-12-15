@@ -242,21 +242,21 @@
 
 <span class="n">sink</span> <span class="o">=</span> <span class="n">CloudWatchSink</span><span class="p">(</span>
     <span class="n">CloudWatchSinkConfig</span><span class="p">(</span>
-        <span class="n">log_group_name</span><span class="o">=</span><span class="s2">&quot;/myapp/production&quot;</span><span class="p">,</span>
-        <span class="n">log_stream_name</span><span class="o">=</span><span class="s2">&quot;api-server&quot;</span><span class="p">,</span>
-        <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-west-2&quot;</span><span class="p">,</span>
+        <span class="n">log_group_name</span><span class="o">=</span><span class="s2">"/myapp/production"</span><span class="p">,</span>
+        <span class="n">log_stream_name</span><span class="o">=</span><span class="s2">"api-server"</span><span class="p">,</span>
+        <span class="n">region</span><span class="o">=</span><span class="s2">"us-west-2"</span><span class="p">,</span>
         <span class="n">batch_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
     <span class="p">)</span>
 <span class="p">)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">Settings</span><span class="p">(),</span> <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">sink</span><span class="p">])</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;cloudwatch ready&quot;</span><span class="p">,</span> <span class="n">service</span><span class="o">=</span><span class="s2">&quot;api&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"cloudwatch ready"</span><span class="p">,</span> <span class="n">service</span><span class="o">=</span><span class="s2">"api"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="environment-setup">
 <h2>Environment setup<a class="headerlink" href="#environment-setup" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">AWS_REGION</span><span class="o">=</span>us-west-2
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">&#39;[&quot;cloudwatch&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">'["cloudwatch"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CLOUDWATCH__LOG_GROUP_NAME</span><span class="o">=</span>/myapp/production
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CLOUDWATCH__LOG_STREAM_NAME</span><span class="o">=</span>api-server
 <span class="c1"># Use IAM role or:</span>
@@ -269,23 +269,23 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.plugins.sinks.contrib.cloudwatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">CloudWatchSink</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">CloudWatchSink</span><span class="p">()])</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;db connection failed&quot;</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;db.internal&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"db connection failed"</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">"db.internal"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="entry-point-registration">
 <h2>Entry-point registration<a class="headerlink" href="#entry-point-registration" title="Link to this heading"></a></h2>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">&quot;fapilog.sinks&quot;</span><span class="k">]</span>
-<span class="n">cloudwatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;fapilog.plugins.sinks.contrib.cloudwatch:CloudWatchSink&quot;</span>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"fapilog.sinks"</span><span class="k">]</span>
+<span class="n">cloudwatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"fapilog.plugins.sinks.contrib.cloudwatch:CloudWatchSink"</span>
 </pre></div>
 </div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">sinks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;cloudwatch&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">sinks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"cloudwatch"</span><span class="p p-Indicator">]</span>
 <span class="nt">sink_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">cloudwatch</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">log_group_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/myapp/production&quot;</span>
-<span class="w">    </span><span class="nt">log_stream_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;api-server&quot;</span>
-<span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;us-west-2&quot;</span>
+<span class="w">    </span><span class="nt">log_group_name</span><span class="p">:</span><span class="w"> </span><span class="s">"/myapp/production"</span>
+<span class="w">    </span><span class="nt">log_stream_name</span><span class="p">:</span><span class="w"> </span><span class="s">"api-server"</span>
+<span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="s">"us-west-2"</span>
 </pre></div>
 </div>
 </section>
@@ -325,7 +325,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

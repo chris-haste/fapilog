@@ -232,7 +232,7 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="logging-request-response-bodies-without-hanging-safe-patterns">
-<h1>Logging request/response bodies without hanging (safe patterns)<a class="headerlink" href="#logging-request-response-bodies-without-hanging-safe-patterns" title="Link to this heading"></a></h1>
+<span id="logging-requestresponse-bodies-without-hanging-safe-patterns"></span><h1>Logging request/response bodies without hanging (safe patterns)<a class="headerlink" href="#logging-request-response-bodies-without-hanging-safe-patterns" title="Link to this heading"></a></h1>
 <p>Want to log request bodies for debugging API issues? Here’s how to do it without breaking your app.</p>
 <section id="the-problem-why-body-logging-breaks">
 <h2>The Problem: Why Body Logging Breaks<a class="headerlink" href="#the-problem-why-body-logging-breaks" title="Link to this heading"></a></h2>
@@ -244,11 +244,11 @@
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
 
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">middleware</span><span class="p">(</span><span class="s2">&quot;http&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">middleware</span><span class="p">(</span><span class="s2">"http"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">log_body</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">call_next</span><span class="p">):</span>
     <span class="c1"># This will break your app</span>
     <span class="n">body</span> <span class="o">=</span> <span class="k">await</span> <span class="n">request</span><span class="o">.</span><span class="n">body</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Request body: </span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Request body: </span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call_next</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">response</span>
 </pre></div>
@@ -283,13 +283,13 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;fastapi&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"fastapi"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">BodyLoggingMiddleware</span><span class="p">(</span><span class="n">BaseHTTPMiddleware</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Safely log request bodies without consuming them.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Safely log request bodies without consuming them."""</span>
 
     <span class="n">MAX_BODY_LOG</span> <span class="o">=</span> <span class="mi">10_000</span>  <span class="c1"># Truncate bodies larger than 10KB</span>
 
@@ -303,13 +303,13 @@
         <span class="c1"># Log truncated body</span>
         <span class="n">body_preview</span> <span class="o">=</span> <span class="n">body</span><span class="p">[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_BODY_LOG</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_BODY_LOG</span><span class="p">:</span>
-            <span class="n">body_preview</span> <span class="o">=</span> <span class="n">body_preview</span> <span class="o">+</span> <span class="sa">b</span><span class="s2">&quot;...[truncated]&quot;</span>
+            <span class="n">body_preview</span> <span class="o">=</span> <span class="n">body_preview</span> <span class="o">+</span> <span class="sa">b</span><span class="s2">"...[truncated]"</span>
 
         <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="s2">&quot;request_body&quot;</span><span class="p">,</span>
+            <span class="s2">"request_body"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">url</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
             <span class="n">method</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
-            <span class="n">body</span><span class="o">=</span><span class="n">body_preview</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;replace&quot;</span><span class="p">),</span>
+            <span class="n">body</span><span class="o">=</span><span class="n">body_preview</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">),</span>
             <span class="n">body_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">),</span>
             <span class="n">truncated</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">body</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_BODY_LOG</span><span class="p">,</span>
         <span class="p">)</span>
@@ -338,7 +338,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ResponseBodyMiddleware</span><span class="p">(</span><span class="n">BaseHTTPMiddleware</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Log response bodies with size limits.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Log response bodies with size limits."""</span>
 
     <span class="n">MAX_RESPONSE_LOG</span> <span class="o">=</span> <span class="mi">10_000</span>
 
@@ -346,8 +346,8 @@
         <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call_next</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
         <span class="c1"># Only log for JSON responses under size limit</span>
-        <span class="n">content_type</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s2">&quot;application/json&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">content_type</span><span class="p">:</span>
+        <span class="n">content_type</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"application/json"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">content_type</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">response</span>
 
         <span class="c1"># Collect response body chunks</span>
@@ -356,8 +356,8 @@
 
         <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">receive_body</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">Message</span><span class="p">):</span>
             <span class="k">nonlocal</span> <span class="n">total_size</span>
-            <span class="k">if</span> <span class="n">message</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;http.response.body&quot;</span><span class="p">:</span>
-                <span class="n">chunk</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;body&quot;</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">message</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"http.response.body"</span><span class="p">:</span>
+                <span class="n">chunk</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"body"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">""</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">total_size</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">MAX_RESPONSE_LOG</span><span class="p">:</span>
                     <span class="n">body_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
                 <span class="n">total_size</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
@@ -378,7 +378,7 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_size_guard</span><span class="p">(</span><span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;100 KB&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;truncate&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_size_guard</span><span class="p">(</span><span class="n">max_bytes</span><span class="o">=</span><span class="s2">"100 KB"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"truncate"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -392,11 +392,11 @@
 <section id="what-truncated-output-looks-like">
 <h3>What Truncated Output Looks Like<a class="headerlink" href="#what-truncated-output-looks-like" title="Link to this heading"></a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;request_body&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;body&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{ \&quot;user\&quot;: \&quot;alice\&quot;, \&quot;data\&quot;: \&quot;...[truncated]&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;body_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">150000</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;_truncated&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/api/upload&quot;</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request_body"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{ \"user\": \"alice\", \"data\": \"...[truncated]"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"body_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">150000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"_truncated"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/api/upload"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -407,9 +407,9 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_size_guard</span><span class="p">(</span>
-        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;10 KB&quot;</span><span class="p">,</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;truncate&quot;</span><span class="p">,</span>
-        <span class="n">preserve_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;correlation_id&quot;</span><span class="p">,</span> <span class="s2">&quot;path&quot;</span><span class="p">,</span> <span class="s2">&quot;method&quot;</span><span class="p">],</span>
+        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"10 KB"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"truncate"</span><span class="p">,</span>
+        <span class="n">preserve_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"correlation_id"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
 <span class="p">)</span>
@@ -427,18 +427,18 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;credit_card&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"credit_card"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="c1"># Request body: {&quot;username&quot;: &quot;alice&quot;, &quot;password&quot;: &quot;hunter2&quot;}</span>
+<span class="c1"># Request body: {"username": "alice", "password": "hunter2"}</span>
 <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-    <span class="s2">&quot;login_request&quot;</span><span class="p">,</span>
-    <span class="n">body</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="s2">&quot;alice&quot;</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="s2">&quot;hunter2&quot;</span><span class="p">},</span>
+    <span class="s2">"login_request"</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="p">{</span><span class="s2">"username"</span><span class="p">:</span> <span class="s2">"alice"</span><span class="p">,</span> <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"hunter2"</span><span class="p">},</span>
 <span class="p">)</span>
 
 <span class="c1"># Log output: password is masked</span>
-<span class="c1"># {&quot;message&quot;: &quot;login_request&quot;, &quot;body&quot;: {&quot;username&quot;: &quot;alice&quot;, &quot;password&quot;: &quot;***&quot;}}</span>
+<span class="c1"># {"message": "login_request", "body": {"username": "alice", "password": "***"}}</span>
 </pre></div>
 </div>
 </section>
@@ -447,11 +447,11 @@
 <p>When logging parsed JSON bodies, pass them as dictionaries rather than strings to enable deep redaction:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Good: Dict enables field-level redaction</span>
 <span class="n">body_dict</span> <span class="o">=</span> <span class="k">await</span> <span class="n">request</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;request_body&quot;</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">body_dict</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"request_body"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">body_dict</span><span class="p">)</span>
 
 <span class="c1"># Less effective: String only gets pattern matching</span>
 <span class="n">body_str</span> <span class="o">=</span> <span class="p">(</span><span class="k">await</span> <span class="n">request</span><span class="o">.</span><span class="n">body</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;request_body&quot;</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">body_str</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"request_body"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">body_str</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -507,7 +507,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

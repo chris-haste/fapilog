@@ -254,9 +254,9 @@
 <span class="c1"># Production setup</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">&quot;logs/app&quot;</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;100 MB&quot;</span><span class="p">,</span> <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">"logs/app"</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"100 MB"</span><span class="p">,</span> <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -267,7 +267,7 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
     <span class="n">AsyncLoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
 <span class="p">)</span>
@@ -278,7 +278,7 @@
 <section id="core-configuration">
 <h2>Core Configuration<a class="headerlink" href="#core-configuration" title="Link to this heading"></a></h2>
 <section id="with-name-name">
-<h3>with_name(name)<a class="headerlink" href="#with-name-name" title="Link to this heading"></a></h3>
+<span id="with_namename"></span><h3>with_name(name)<a class="headerlink" href="#with-name-name" title="Link to this heading"></a></h3>
 <p>Set the logger name for identification and caching.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -286,17 +286,17 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Equivalent Settings:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"my-service"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-level-level">
-<h3>with_level(level)<a class="headerlink" href="#with-level-level" title="Link to this heading"></a></h3>
+<span id="with_levellevel"></span><h3>with_level(level)<a class="headerlink" href="#with-level-level" title="Link to this heading"></a></h3>
 <p>Set the minimum log level. Events below this level are filtered.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -304,17 +304,17 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Equivalent Settings:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-preset-preset">
-<h3>with_preset(preset)<a class="headerlink" href="#with-preset-preset" title="Link to this heading"></a></h3>
+<span id="with_presetpreset"></span><h3>with_preset(preset)<a class="headerlink" href="#with-preset-preset" title="Link to this heading"></a></h3>
 <p>Apply a preset configuration. Preset is applied first, then subsequent methods override specific values.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -326,7 +326,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: If a preset is already set</p></li>
 </ul>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Preset Summary:</strong></p>
@@ -392,7 +392,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-app-name-name">
-<h3>with_app_name(name)<a class="headerlink" href="#with-app-name-name" title="Link to this heading"></a></h3>
+<span id="with_app_namename"></span><h3>with_app_name(name)<a class="headerlink" href="#with-app-name-name" title="Link to this heading"></a></h3>
 <p>Set application name for log identification.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -400,11 +400,11 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_app_name</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_app_name</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Equivalent Settings:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">app_name</span><span class="o">=</span><span class="s2">&quot;my-service&quot;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">app_name</span><span class="o">=</span><span class="s2">"my-service"</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
@@ -413,7 +413,7 @@
 <section id="sinks">
 <h2>Sinks<a class="headerlink" href="#sinks" title="Link to this heading"></a></h2>
 <section id="add-stdout-format-json">
-<h3>add_stdout(format=“json”)<a class="headerlink" href="#add-stdout-format-json" title="Link to this heading"></a></h3>
+<span id="add_stdoutformatjson"></span><h3>add_stdout(format=“json”)<a class="headerlink" href="#add-stdout-format-json" title="Link to this heading"></a></h3>
 <p>Add stdout sink with JSON or pretty output.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -422,18 +422,18 @@
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>  <span class="c1"># JSON output</span>
-<span class="n">builder</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;pretty&quot;</span><span class="p">)</span>  <span class="c1"># Human-readable output</span>
+<span class="n">builder</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"pretty"</span><span class="p">)</span>  <span class="c1"># Human-readable output</span>
 </pre></div>
 </div>
 <p><strong>Equivalent Settings:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">]))</span>
-<span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_pretty&quot;</span><span class="p">]))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">]))</span>
+<span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_pretty"</span><span class="p">]))</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="add-stdout-pretty">
-<h3>add_stdout_pretty()<a class="headerlink" href="#add-stdout-pretty" title="Link to this heading"></a></h3>
+<span id="add_stdout_pretty"></span><h3>add_stdout_pretty()<a class="headerlink" href="#add-stdout-pretty" title="Link to this heading"></a></h3>
 <p>Convenience method for pretty-formatted stdout (equivalent to <code class="docutils literal notranslate"><span class="pre">add_stdout(format=&quot;pretty&quot;)</span></code>).</p>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
@@ -443,7 +443,7 @@
 </section>
 <hr class="docutils" />
 <section id="add-file-directory-max-bytes-10-mb-interval-none-max-files-none-compress-false">
-<h3>add_file(directory, *, max_bytes=“10 MB”, interval=None, max_files=None, compress=False)<a class="headerlink" href="#add-file-directory-max-bytes-10-mb-interval-none-max-files-none-compress-false" title="Link to this heading"></a></h3>
+<span id="add_filedirectory--max_bytes10-mb-intervalnone-max_filesnone-compressfalse"></span><h3>add_file(directory, *, max_bytes=“10 MB”, interval=None, max_files=None, compress=False)<a class="headerlink" href="#add-file-directory-max-bytes-10-mb-interval-none-max-files-none-compress-false" title="Link to this heading"></a></h3>
 <p>Add rotating file sink.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -460,8 +460,8 @@
 </ul>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">add_file</span><span class="p">(</span>
-    <span class="s2">&quot;logs/app&quot;</span><span class="p">,</span>
-    <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;50 MB&quot;</span><span class="p">,</span>
+    <span class="s2">"logs/app"</span><span class="p">,</span>
+    <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"50 MB"</span><span class="p">,</span>
     <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
     <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
@@ -469,11 +469,11 @@
 </div>
 <p><strong>Equivalent Settings:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">]),</span>
+    <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">]),</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">rotating_file</span><span class="o">=</span><span class="n">RotatingFileSinkSettings</span><span class="p">(</span>
-            <span class="n">directory</span><span class="o">=</span><span class="s2">&quot;logs/app&quot;</span><span class="p">,</span>
-            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;50 MB&quot;</span><span class="p">,</span>
+            <span class="n">directory</span><span class="o">=</span><span class="s2">"logs/app"</span><span class="p">,</span>
+            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"50 MB"</span><span class="p">,</span>
             <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
             <span class="n">compress_rotated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
@@ -484,7 +484,7 @@
 </section>
 <hr class="docutils" />
 <section id="add-http-endpoint-timeout-30s-headers-none">
-<h3>add_http(endpoint, *, timeout=“30s”, headers=None)<a class="headerlink" href="#add-http-endpoint-timeout-30s-headers-none" title="Link to this heading"></a></h3>
+<span id="add_httpendpoint--timeout30s-headersnone"></span><h3>add_http(endpoint, *, timeout=“30s”, headers=None)<a class="headerlink" href="#add-http-endpoint-timeout-30s-headers-none" title="Link to this heading"></a></h3>
 <p>Add HTTP sink for sending logs to a remote endpoint.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -499,16 +499,16 @@
 </ul>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">add_http</span><span class="p">(</span>
-    <span class="s2">&quot;https://logs.example.com/ingest&quot;</span><span class="p">,</span>
-    <span class="n">timeout</span><span class="o">=</span><span class="s2">&quot;10s&quot;</span><span class="p">,</span>
-    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="s2">&quot;Bearer token&quot;</span><span class="p">},</span>
+    <span class="s2">"https://logs.example.com/ingest"</span><span class="p">,</span>
+    <span class="n">timeout</span><span class="o">=</span><span class="s2">"10s"</span><span class="p">,</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="s2">"Bearer token"</span><span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="add-webhook-endpoint-secret-none-timeout-5s-headers-none">
-<h3>add_webhook(endpoint, *, secret=None, timeout=“5s”, headers=None)<a class="headerlink" href="#add-webhook-endpoint-secret-none-timeout-5s-headers-none" title="Link to this heading"></a></h3>
+<span id="add_webhookendpoint--secretnone-timeout5s-headersnone"></span><h3>add_webhook(endpoint, *, secret=None, timeout=“5s”, headers=None)<a class="headerlink" href="#add-webhook-endpoint-secret-none-timeout-5s-headers-none" title="Link to this heading"></a></h3>
 <p>Add webhook sink with optional HMAC signing.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -524,15 +524,15 @@
 </ul>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">add_webhook</span><span class="p">(</span>
-    <span class="s2">&quot;https://alerts.example.com/webhook&quot;</span><span class="p">,</span>
-    <span class="n">secret</span><span class="o">=</span><span class="s2">&quot;my-signing-secret&quot;</span><span class="p">,</span>
+    <span class="s2">"https://alerts.example.com/webhook"</span><span class="p">,</span>
+    <span class="n">secret</span><span class="o">=</span><span class="s2">"my-signing-secret"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="add-cloudwatch-log-group-stream-none-region-none-endpoint-url-none-batch-size-100-batch-timeout-5s-max-retries-3-retry-delay-0-5-create-group-true-create-stream-true-circuit-breaker-true-circuit-breaker-threshold-5">
-<h3>add_cloudwatch(log_group, *, stream=None, region=None, endpoint_url=None, batch_size=100, batch_timeout=“5s”, max_retries=3, retry_delay=0.5, create_group=True, create_stream=True, circuit_breaker=True, circuit_breaker_threshold=5)<a class="headerlink" href="#add-cloudwatch-log-group-stream-none-region-none-endpoint-url-none-batch-size-100-batch-timeout-5s-max-retries-3-retry-delay-0-5-create-group-true-create-stream-true-circuit-breaker-true-circuit-breaker-threshold-5" title="Link to this heading"></a></h3>
+<span id="add_cloudwatchlog_group--streamnone-regionnone-endpoint_urlnone-batch_size100-batch_timeout5s-max_retries3-retry_delay05-create_grouptrue-create_streamtrue-circuit_breakertrue-circuit_breaker_threshold5"></span><h3>add_cloudwatch(log_group, *, stream=None, region=None, endpoint_url=None, batch_size=100, batch_timeout=“5s”, max_retries=3, retry_delay=0.5, create_group=True, create_stream=True, circuit_breaker=True, circuit_breaker_threshold=5)<a class="headerlink" href="#add-cloudwatch-log-group-stream-none-region-none-endpoint-url-none-batch-size-100-batch-timeout-5s-max-retries-3-retry-delay-0-5-create-group-true-create-stream-true-circuit-breaker-true-circuit-breaker-threshold-5" title="Link to this heading"></a></h3>
 <p>Add AWS CloudWatch Logs sink.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -552,19 +552,19 @@
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span>
-    <span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span>
-    <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
+    <span class="s2">"/myapp/prod"</span><span class="p">,</span>
+    <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>
     <span class="n">batch_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Equivalent Settings:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">]),</span>
+    <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">]),</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">cloudwatch</span><span class="o">=</span><span class="n">CloudWatchSinkSettings</span><span class="p">(</span>
-            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span>
-            <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
+            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">"/myapp/prod"</span><span class="p">,</span>
+            <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>
             <span class="n">batch_size</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">),</span>
@@ -574,7 +574,7 @@
 </section>
 <hr class="docutils" />
 <section id="add-loki-url-http-localhost-3100-tenant-id-none-labels-none-label-keys-none-batch-size-100-batch-timeout-5s-timeout-10s-max-retries-3-retry-delay-0-5-auth-username-none-auth-password-none-auth-token-none-circuit-breaker-true-circuit-breaker-threshold-5">
-<h3>add_loki(url=“http://localhost:3100”, *, tenant_id=None, labels=None, label_keys=None, batch_size=100, batch_timeout=“5s”, timeout=“10s”, max_retries=3, retry_delay=0.5, auth_username=None, auth_password=None, auth_token=None, circuit_breaker=True, circuit_breaker_threshold=5)<a class="headerlink" href="#add-loki-url-http-localhost-3100-tenant-id-none-labels-none-label-keys-none-batch-size-100-batch-timeout-5s-timeout-10s-max-retries-3-retry-delay-0-5-auth-username-none-auth-password-none-auth-token-none-circuit-breaker-true-circuit-breaker-threshold-5" title="Link to this heading"></a></h3>
+<span id="add_lokiurlhttplocalhost3100--tenant_idnone-labelsnone-label_keysnone-batch_size100-batch_timeout5s-timeout10s-max_retries3-retry_delay05-auth_usernamenone-auth_passwordnone-auth_tokennone-circuit_breakertrue-circuit_breaker_threshold5"></span><h3>add_loki(url=“http://localhost:3100”, *, tenant_id=None, labels=None, label_keys=None, batch_size=100, batch_timeout=“5s”, timeout=“10s”, max_retries=3, retry_delay=0.5, auth_username=None, auth_password=None, auth_token=None, circuit_breaker=True, circuit_breaker_threshold=5)<a class="headerlink" href="#add-loki-url-http-localhost-3100-tenant-id-none-labels-none-label-keys-none-batch-size-100-batch-timeout-5s-timeout-10s-max-retries-3-retry-delay-0-5-auth-username-none-auth-password-none-auth-token-none-circuit-breaker-true-circuit-breaker-threshold-5" title="Link to this heading"></a></h3>
 <p>Add Grafana Loki sink.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -596,16 +596,16 @@
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">add_loki</span><span class="p">(</span>
-    <span class="s2">&quot;http://loki:3100&quot;</span><span class="p">,</span>
-    <span class="n">tenant_id</span><span class="o">=</span><span class="s2">&quot;myapp&quot;</span><span class="p">,</span>
-    <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;env&quot;</span><span class="p">:</span> <span class="s2">&quot;production&quot;</span><span class="p">,</span> <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;api&quot;</span><span class="p">},</span>
+    <span class="s2">"http://loki:3100"</span><span class="p">,</span>
+    <span class="n">tenant_id</span><span class="o">=</span><span class="s2">"myapp"</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"env"</span><span class="p">:</span> <span class="s2">"production"</span><span class="p">,</span> <span class="s2">"service"</span><span class="p">:</span> <span class="s2">"api"</span><span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="add-postgres-dsn-none-host-localhost-port-5432-database-fapilog-user-fapilog-password-none-table-logs-schema-public-batch-size-100-batch-timeout-5s-max-retries-3-retry-delay-0-5-min-pool-2-max-pool-10-pool-acquire-timeout-10s-create-table-true-use-jsonb-true-include-raw-json-none-extract-fields-none-circuit-breaker-true-circuit-breaker-threshold-5">
-<h3>add_postgres(dsn=None, *, host=“localhost”, port=5432, database=“fapilog”, user=“fapilog”, password=None, table=“logs”, schema=“public”, batch_size=100, batch_timeout=“5s”, max_retries=3, retry_delay=0.5, min_pool=2, max_pool=10, pool_acquire_timeout=“10s”, create_table=True, use_jsonb=True, include_raw_json=None, extract_fields=None, circuit_breaker=True, circuit_breaker_threshold=5)<a class="headerlink" href="#add-postgres-dsn-none-host-localhost-port-5432-database-fapilog-user-fapilog-password-none-table-logs-schema-public-batch-size-100-batch-timeout-5s-max-retries-3-retry-delay-0-5-min-pool-2-max-pool-10-pool-acquire-timeout-10s-create-table-true-use-jsonb-true-include-raw-json-none-extract-fields-none-circuit-breaker-true-circuit-breaker-threshold-5" title="Link to this heading"></a></h3>
+<span id="add_postgresdsnnone--hostlocalhost-port5432-databasefapilog-userfapilog-passwordnone-tablelogs-schemapublic-batch_size100-batch_timeout5s-max_retries3-retry_delay05-min_pool2-max_pool10-pool_acquire_timeout10s-create_tabletrue-use_jsonbtrue-include_raw_jsonnone-extract_fieldsnone-circuit_breakertrue-circuit_breaker_threshold5"></span><h3>add_postgres(dsn=None, *, host=“localhost”, port=5432, database=“fapilog”, user=“fapilog”, password=None, table=“logs”, schema=“public”, batch_size=100, batch_timeout=“5s”, max_retries=3, retry_delay=0.5, min_pool=2, max_pool=10, pool_acquire_timeout=“10s”, create_table=True, use_jsonb=True, include_raw_json=None, extract_fields=None, circuit_breaker=True, circuit_breaker_threshold=5)<a class="headerlink" href="#add-postgres-dsn-none-host-localhost-port-5432-database-fapilog-user-fapilog-password-none-table-logs-schema-public-batch-size-100-batch-timeout-5s-max-retries-3-retry-delay-0-5-min-pool-2-max-pool-10-pool-acquire-timeout-10s-create-table-true-use-jsonb-true-include-raw-json-none-extract-fields-none-circuit-breaker-true-circuit-breaker-threshold-5" title="Link to this heading"></a></h3>
 <p>Add PostgreSQL sink for structured log storage.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -634,14 +634,14 @@
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">add_postgres</span><span class="p">(</span>
-    <span class="n">dsn</span><span class="o">=</span><span class="s2">&quot;postgresql://user:pass@db.example.com/logs&quot;</span><span class="p">,</span>
+    <span class="n">dsn</span><span class="o">=</span><span class="s2">"postgresql://user:pass@db.example.com/logs"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="c1"># Or with individual parameters:</span>
 <span class="n">builder</span><span class="o">.</span><span class="n">add_postgres</span><span class="p">(</span>
-    <span class="n">host</span><span class="o">=</span><span class="s2">&quot;db.example.com&quot;</span><span class="p">,</span>
-    <span class="n">database</span><span class="o">=</span><span class="s2">&quot;logs&quot;</span><span class="p">,</span>
-    <span class="n">user</span><span class="o">=</span><span class="s2">&quot;fapilog&quot;</span><span class="p">,</span>
-    <span class="n">password</span><span class="o">=</span><span class="s2">&quot;secret&quot;</span><span class="p">,</span>
+    <span class="n">host</span><span class="o">=</span><span class="s2">"db.example.com"</span><span class="p">,</span>
+    <span class="n">database</span><span class="o">=</span><span class="s2">"logs"</span><span class="p">,</span>
+    <span class="n">user</span><span class="o">=</span><span class="s2">"fapilog"</span><span class="p">,</span>
+    <span class="n">password</span><span class="o">=</span><span class="s2">"secret"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -651,7 +651,7 @@
 <section id="filters">
 <h2>Filters<a class="headerlink" href="#filters" title="Link to this heading"></a></h2>
 <section id="with-filters-filters">
-<h3>with_filters(*filters)<a class="headerlink" href="#with-filters-filters" title="Link to this heading"></a></h3>
+<span id="with_filtersfilters"></span><h3>with_filters(*filters)<a class="headerlink" href="#with-filters-filters" title="Link to this heading"></a></h3>
 <p>Enable filters by name.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -659,13 +659,13 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_filters</span><span class="p">(</span><span class="s2">&quot;level&quot;</span><span class="p">,</span> <span class="s2">&quot;sampling&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_filters</span><span class="p">(</span><span class="s2">"level"</span><span class="p">,</span> <span class="s2">"sampling"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-sampling-rate-1-0-seed-none">
-<h3>with_sampling(rate=1.0, *, seed=None)<a class="headerlink" href="#with-sampling-rate-1-0-seed-none" title="Link to this heading"></a></h3>
+<span id="with_samplingrate10--seednone"></span><h3>with_sampling(rate=1.0, *, seed=None)<a class="headerlink" href="#with-sampling-rate-1-0-seed-none" title="Link to this heading"></a></h3>
 <p>Configure probabilistic sampling filter.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -679,7 +679,7 @@
 </div>
 <p><strong>Equivalent Settings:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sampling&quot;</span><span class="p">]),</span>
+    <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"sampling"</span><span class="p">]),</span>
     <span class="n">filter_config</span><span class="o">=</span><span class="n">FilterConfig</span><span class="p">(</span>
         <span class="n">sampling</span><span class="o">=</span><span class="n">SamplingFilterSettings</span><span class="p">(</span><span class="n">sample_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
     <span class="p">),</span>
@@ -689,7 +689,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-adaptive-sampling-min-rate-0-01-max-rate-1-0-target-events-per-sec-1000-0-window-seconds-60-0">
-<h3>with_adaptive_sampling(min_rate=0.01, max_rate=1.0, *, target_events_per_sec=1000.0, window_seconds=60.0)<a class="headerlink" href="#with-adaptive-sampling-min-rate-0-01-max-rate-1-0-target-events-per-sec-1000-0-window-seconds-60-0" title="Link to this heading"></a></h3>
+<span id="with_adaptive_samplingmin_rate001-max_rate10--target_events_per_sec10000-window_seconds600"></span><h3>with_adaptive_sampling(min_rate=0.01, max_rate=1.0, *, target_events_per_sec=1000.0, window_seconds=60.0)<a class="headerlink" href="#with-adaptive-sampling-min-rate-0-01-max-rate-1-0-target-events-per-sec-1000-0-window-seconds-60-0" title="Link to this heading"></a></h3>
 <p>Configure adaptive sampling that adjusts rate based on event volume.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -706,7 +706,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-trace-sampling-default-rate-1-0-honor-upstream-true">
-<h3>with_trace_sampling(default_rate=1.0, *, honor_upstream=True)<a class="headerlink" href="#with-trace-sampling-default-rate-1-0-honor-upstream-true" title="Link to this heading"></a></h3>
+<span id="with_trace_samplingdefault_rate10--honor_upstreamtrue"></span><h3>with_trace_sampling(default_rate=1.0, *, honor_upstream=True)<a class="headerlink" href="#with-trace-sampling-default-rate-1-0-honor-upstream-true" title="Link to this heading"></a></h3>
 <p>Configure distributed trace-aware sampling.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -721,7 +721,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-rate-limit-capacity-10-refill-rate-5-0-key-field-none-max-keys-10000-overflow-action-drop">
-<h3>with_rate_limit(capacity=10, *, refill_rate=5.0, key_field=None, max_keys=10000, overflow_action=“drop”)<a class="headerlink" href="#with-rate-limit-capacity-10-refill-rate-5-0-key-field-none-max-keys-10000-overflow-action-drop" title="Link to this heading"></a></h3>
+<span id="with_rate_limitcapacity10--refill_rate50-key_fieldnone-max_keys10000-overflow_actiondrop"></span><h3>with_rate_limit(capacity=10, *, refill_rate=5.0, key_field=None, max_keys=10000, overflow_action=“drop”)<a class="headerlink" href="#with-rate-limit-capacity-10-refill-rate-5-0-key-field-none-max-keys-10000-overflow-action-drop" title="Link to this heading"></a></h3>
 <p>Configure token bucket rate limiting filter.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -739,7 +739,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-first-occurrence-window-seconds-300-0-max-entries-10000-key-fields-none">
-<h3>with_first_occurrence(window_seconds=300.0, *, max_entries=10000, key_fields=None)<a class="headerlink" href="#with-first-occurrence-window-seconds-300-0-max-entries-10000-key-fields-none" title="Link to this heading"></a></h3>
+<span id="with_first_occurrencewindow_seconds3000--max_entries10000-key_fieldsnone"></span><h3>with_first_occurrence(window_seconds=300.0, *, max_entries=10000, key_fields=None)<a class="headerlink" href="#with-first-occurrence-window-seconds-300-0-max-entries-10000-key-fields-none" title="Link to this heading"></a></h3>
 <p>Configure first-occurrence deduplication filter.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -758,7 +758,7 @@
 <section id="processors">
 <h2>Processors<a class="headerlink" href="#processors" title="Link to this heading"></a></h2>
 <section id="with-size-guard-max-bytes-256-kb-action-truncate-preserve-fields-none">
-<h3>with_size_guard(max_bytes=“256 KB”, *, action=“truncate”, preserve_fields=None)<a class="headerlink" href="#with-size-guard-max-bytes-256-kb-action-truncate-preserve-fields-none" title="Link to this heading"></a></h3>
+<span id="with_size_guardmax_bytes256-kb--actiontruncate-preserve_fieldsnone"></span><h3>with_size_guard(max_bytes=“256 KB”, *, action=“truncate”, preserve_fields=None)<a class="headerlink" href="#with-size-guard-max-bytes-256-kb-action-truncate-preserve-fields-none" title="Link to this heading"></a></h3>
 <p>Configure payload size limiting processor.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -768,7 +768,7 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_size_guard</span><span class="p">(</span><span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;1 MB&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;truncate&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_size_guard</span><span class="p">(</span><span class="n">max_bytes</span><span class="o">=</span><span class="s2">"1 MB"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"truncate"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -777,7 +777,7 @@
 <section id="redaction">
 <h2>Redaction<a class="headerlink" href="#redaction" title="Link to this heading"></a></h2>
 <section id="with-redaction-fields-none-patterns-none">
-<h3>with_redaction(*, fields=None, patterns=None)<a class="headerlink" href="#with-redaction-fields-none-patterns-none" title="Link to this heading"></a></h3>
+<span id="with_redaction-fieldsnone-patternsnone"></span><h3>with_redaction(*, fields=None, patterns=None)<a class="headerlink" href="#with-redaction-fields-none-patterns-none" title="Link to this heading"></a></h3>
 <p>Configure redaction with field names and/or regex patterns.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -787,15 +787,15 @@
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span>
-    <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">],</span>
-    <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;(?i)secret.*&quot;</span><span class="p">],</span>
+    <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">],</span>
+    <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="s2">"(?i)secret.*"</span><span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-field-mask-fields-mask-block-on-failure-false-max-depth-16-max-keys-1000">
-<h3>with_field_mask(fields, <em>, mask=”</em>**”, block_on_failure=False, max_depth=16, max_keys=1000)<a class="headerlink" href="#with-field-mask-fields-mask-block-on-failure-false-max-depth-16-max-keys-1000" title="Link to this heading"></a></h3>
+<span id="with_field_maskfields--mask-block_on_failurefalse-max_depth16-max_keys1000"></span><h3>with_field_mask(fields, <em>, mask=”</em>**”, block_on_failure=False, max_depth=16, max_keys=1000)<a class="headerlink" href="#with-field-mask-fields-mask-block-on-failure-false-max-depth-16-max-keys-1000" title="Link to this heading"></a></h3>
 <p>Configure field-based redaction with full control.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -808,15 +808,15 @@
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_field_mask</span><span class="p">(</span>
-    <span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">],</span>
-    <span class="n">mask</span><span class="o">=</span><span class="s2">&quot;[REDACTED]&quot;</span><span class="p">,</span>
+    <span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">],</span>
+    <span class="n">mask</span><span class="o">=</span><span class="s2">"[REDACTED]"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-regex-mask-patterns-mask-block-on-failure-false-max-depth-16-max-keys-1000">
-<h3>with_regex_mask(patterns, <em>, mask=”</em>**”, block_on_failure=False, max_depth=16, max_keys=1000)<a class="headerlink" href="#with-regex-mask-patterns-mask-block-on-failure-false-max-depth-16-max-keys-1000" title="Link to this heading"></a></h3>
+<span id="with_regex_maskpatterns--mask-block_on_failurefalse-max_depth16-max_keys1000"></span><h3>with_regex_mask(patterns, <em>, mask=”</em>**”, block_on_failure=False, max_depth=16, max_keys=1000)<a class="headerlink" href="#with-regex-mask-patterns-mask-block-on-failure-false-max-depth-16-max-keys-1000" title="Link to this heading"></a></h3>
 <p>Configure regex-based field path redaction.</p>
 <p><strong>Note:</strong> Patterns match field <strong>paths</strong> (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;context.password&quot;</span></code>), not field content.</p>
 <p><strong>Parameters:</strong></p>
@@ -829,13 +829,13 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_regex_mask</span><span class="p">([</span><span class="s2">&quot;(?i).*password.*&quot;</span><span class="p">,</span> <span class="s2">&quot;(?i).*secret.*&quot;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_regex_mask</span><span class="p">([</span><span class="s2">"(?i).*password.*"</span><span class="p">,</span> <span class="s2">"(?i).*secret.*"</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-url-credential-redaction-enabled-true-max-string-length-4096">
-<h3>with_url_credential_redaction(*, enabled=True, max_string_length=4096)<a class="headerlink" href="#with-url-credential-redaction-enabled-true-max-string-length-4096" title="Link to this heading"></a></h3>
+<span id="with_url_credential_redaction-enabledtrue-max_string_length4096"></span><h3>with_url_credential_redaction(*, enabled=True, max_string_length=4096)<a class="headerlink" href="#with-url-credential-redaction-enabled-true-max-string-length-4096" title="Link to this heading"></a></h3>
 <p>Configure URL credential redaction.</p>
 <p>Scrubs credentials from URLs like <code class="docutils literal notranslate"><span class="pre">https://user:pass&#64;host/...</span></code></p>
 <p><strong>Parameters:</strong></p>
@@ -851,7 +851,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-redaction-guardrails-max-depth-6-max-keys-5000">
-<h3>with_redaction_guardrails(*, max_depth=6, max_keys=5000)<a class="headerlink" href="#with-redaction-guardrails-max-depth-6-max-keys-5000" title="Link to this heading"></a></h3>
+<span id="with_redaction_guardrails-max_depth6-max_keys5000"></span><h3>with_redaction_guardrails(*, max_depth=6, max_keys=5000)<a class="headerlink" href="#with-redaction-guardrails-max-depth-6-max-keys-5000" title="Link to this heading"></a></h3>
 <p>Configure global redaction guardrails.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -867,9 +867,9 @@
 </section>
 <hr class="docutils" />
 <section id="performance-reliability">
-<h2>Performance &amp; Reliability<a class="headerlink" href="#performance-reliability" title="Link to this heading"></a></h2>
+<span id="performance--reliability"></span><h2>Performance &amp; Reliability<a class="headerlink" href="#performance-reliability" title="Link to this heading"></a></h2>
 <section id="with-queue-size-size-protected-entries-none">
-<h3>with_queue_size(size, *, protected_entries=None)<a class="headerlink" href="#with-queue-size-size-protected-entries-none" title="Link to this heading"></a></h3>
+<span id="with_queue_sizesize--protected_entriesnone"></span><h3>with_queue_size(size, *, protected_entries=None)<a class="headerlink" href="#with-queue-size-size-protected-entries-none" title="Link to this heading"></a></h3>
 <p>Set queue size in entries.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -888,7 +888,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-queue-budget-main-mb-20-0-protected-mb-5-0">
-<h3>with_queue_budget(*, main_mb=20.0, protected_mb=5.0)<a class="headerlink" href="#with-queue-budget-main-mb-20-0-protected-mb-5-0" title="Link to this heading"></a></h3>
+<span id="with_queue_budget-main_mb200-protected_mb50"></span><h3>with_queue_budget(*, main_mb=20.0, protected_mb=5.0)<a class="headerlink" href="#with-queue-budget-main-mb-20-0-protected-mb-5-0" title="Link to this heading"></a></h3>
 <p>Set queue memory budget. Computes entry counts from an average event size estimate (~2KB per event). For precise control, use <code class="docutils literal notranslate"><span class="pre">with_queue_size()</span></code> instead.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -908,7 +908,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-batch-size-size">
-<h3>with_batch_size(size)<a class="headerlink" href="#with-batch-size-size" title="Link to this heading"></a></h3>
+<span id="with_batch_sizesize"></span><h3>with_batch_size(size)<a class="headerlink" href="#with-batch-size-size" title="Link to this heading"></a></h3>
 <p>Set batch max size for sink writes.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -922,7 +922,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-batch-timeout-timeout">
-<h3>with_batch_timeout(timeout)<a class="headerlink" href="#with-batch-timeout-timeout" title="Link to this heading"></a></h3>
+<span id="with_batch_timeouttimeout"></span><h3>with_batch_timeout(timeout)<a class="headerlink" href="#with-batch-timeout-timeout" title="Link to this heading"></a></h3>
 <p>Set batch timeout for sink writes.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -930,13 +930,13 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_batch_timeout</span><span class="p">(</span><span class="s2">&quot;500ms&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_batch_timeout</span><span class="p">(</span><span class="s2">"500ms"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-workers-count-1">
-<h3>with_workers(count=1)<a class="headerlink" href="#with-workers-count-1" title="Link to this heading"></a></h3>
+<span id="with_workerscount1"></span><h3>with_workers(count=1)<a class="headerlink" href="#with-workers-count-1" title="Link to this heading"></a></h3>
 <p>Set number of worker tasks for flush processing.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -971,7 +971,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-circuit-breaker-enabled-true-failure-threshold-5-recovery-timeout-30s-fallback-sink-none">
-<h3>with_circuit_breaker(*, enabled=True, failure_threshold=5, recovery_timeout=“30s”, fallback_sink=None)<a class="headerlink" href="#with-circuit-breaker-enabled-true-failure-threshold-5-recovery-timeout-30s-fallback-sink-none" title="Link to this heading"></a></h3>
+<span id="with_circuit_breaker-enabledtrue-failure_threshold5-recovery_timeout30s-fallback_sinknone"></span><h3>with_circuit_breaker(*, enabled=True, failure_threshold=5, recovery_timeout=“30s”, fallback_sink=None)<a class="headerlink" href="#with-circuit-breaker-enabled-true-failure-threshold-5-recovery-timeout-30s-fallback-sink-none" title="Link to this heading"></a></h3>
 <p>Configure sink circuit breaker for fault isolation.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -989,7 +989,7 @@
 <span class="n">builder</span><span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span>
     <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">failure_threshold</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-    <span class="n">fallback_sink</span><span class="o">=</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">,</span>
+    <span class="n">fallback_sink</span><span class="o">=</span><span class="s2">"rotating_file"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -999,7 +999,7 @@
         <span class="n">sink_circuit_breaker_enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">sink_circuit_breaker_failure_threshold</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
         <span class="n">sink_circuit_breaker_recovery_timeout_seconds</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span>
-        <span class="n">sink_circuit_breaker_fallback_sink</span><span class="o">=</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">,</span>
+        <span class="n">sink_circuit_breaker_fallback_sink</span><span class="o">=</span><span class="s2">"rotating_file"</span><span class="p">,</span>
     <span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
@@ -1008,7 +1008,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-adaptive-enabled-true-max-workers-none-batch-sizing-none-check-interval-seconds-none-cooldown-seconds-none-circuit-pressure-boost-none-filter-tightening-none-worker-scaling-none">
-<h3>with_adaptive(*, enabled=True, max_workers=None, batch_sizing=None, check_interval_seconds=None, cooldown_seconds=None, circuit_pressure_boost=None, filter_tightening=None, worker_scaling=None)<a class="headerlink" href="#with-adaptive-enabled-true-max-workers-none-batch-sizing-none-check-interval-seconds-none-cooldown-seconds-none-circuit-pressure-boost-none-filter-tightening-none-worker-scaling-none" title="Link to this heading"></a></h3>
+<span id="with_adaptive-enabledtrue-max_workersnone-batch_sizingnone-check_interval_secondsnone-cooldown_secondsnone-circuit_pressure_boostnone-filter_tighteningnone-worker_scalingnone"></span><h3>with_adaptive(*, enabled=True, max_workers=None, batch_sizing=None, check_interval_seconds=None, cooldown_seconds=None, circuit_pressure_boost=None, filter_tightening=None, worker_scaling=None)<a class="headerlink" href="#with-adaptive-enabled-true-max-workers-none-batch-sizing-none-check-interval-seconds-none-cooldown-seconds-none-circuit-pressure-boost-none-filter-tightening-none-worker-scaling-none" title="Link to this heading"></a></h3>
 <p>Configure adaptive pipeline behavior. Enables pressure monitoring, dynamic worker scaling, adaptive batch sizing, and filter tightening based on queue fill ratio. Queue capacity is fixed at startup — use <code class="docutils literal notranslate"><span class="pre">with_queue_budget()</span></code> or <code class="docutils literal notranslate"><span class="pre">with_queue_size()</span></code> to set queue sizes.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1035,20 +1035,20 @@
 <span class="c1"># Enable batch sizing for batch-aware sinks (CloudWatch, Loki, PostgreSQL)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_adaptive</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">batch_sizing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fallback_sink</span><span class="o">=</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fallback_sink</span><span class="o">=</span><span class="s2">"rotating_file"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Equivalent Settings:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">adaptive</span><span class="o">=</span><span class="p">{</span>
-    <span class="s2">&quot;enabled&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="s2">&quot;max_workers&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-    <span class="s2">&quot;batch_sizing&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="s2">&quot;check_interval_seconds&quot;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+    <span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"max_workers"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"batch_sizing"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"check_interval_seconds"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
 <span class="p">})</span>
 </pre></div>
 </div>
@@ -1062,7 +1062,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-backpressure-wait-ms-50-drop-on-full-true">
-<h3>with_backpressure(*, wait_ms=50, drop_on_full=True)<a class="headerlink" href="#with-backpressure-wait-ms-50-drop-on-full-true" title="Link to this heading"></a></h3>
+<span id="with_backpressure-wait_ms50-drop_on_fulltrue"></span><h3>with_backpressure(*, wait_ms=50, drop_on_full=True)<a class="headerlink" href="#with-backpressure-wait-ms-50-drop-on-full-true" title="Link to this heading"></a></h3>
 <p>Configure queue backpressure behavior.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1077,7 +1077,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-shutdown-timeout-timeout-3s">
-<h3>with_shutdown_timeout(timeout=“3s”)<a class="headerlink" href="#with-shutdown-timeout-timeout-3s" title="Link to this heading"></a></h3>
+<span id="with_shutdown_timeouttimeout3s"></span><h3>with_shutdown_timeout(timeout=“3s”)<a class="headerlink" href="#with-shutdown-timeout-timeout-3s" title="Link to this heading"></a></h3>
 <p>Set maximum time to flush on shutdown.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1085,13 +1085,13 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_shutdown_timeout</span><span class="p">(</span><span class="s2">&quot;5s&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_shutdown_timeout</span><span class="p">(</span><span class="s2">"5s"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-parallel-sink-writes-enabled-true">
-<h3>with_parallel_sink_writes(enabled=True)<a class="headerlink" href="#with-parallel-sink-writes-enabled-true" title="Link to this heading"></a></h3>
+<span id="with_parallel_sink_writesenabledtrue"></span><h3>with_parallel_sink_writes(enabled=True)<a class="headerlink" href="#with-parallel-sink-writes-enabled-true" title="Link to this heading"></a></h3>
 <p>Enable parallel writes to multiple sinks.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1108,7 +1108,7 @@
 <section id="routing">
 <h2>Routing<a class="headerlink" href="#routing" title="Link to this heading"></a></h2>
 <section id="with-routing-rules-fallback-none-overlap-true">
-<h3>with_routing(rules, *, fallback=None, overlap=True)<a class="headerlink" href="#with-routing-rules-fallback-none-overlap-true" title="Link to this heading"></a></h3>
+<span id="with_routingrules--fallbacknone-overlaptrue"></span><h3>with_routing(rules, *, fallback=None, overlap=True)<a class="headerlink" href="#with-routing-rules-fallback-none-overlap-true" title="Link to this heading"></a></h3>
 <p>Configure level-based sink routing.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1120,10 +1120,10 @@
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_routing</span><span class="p">(</span>
     <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
-        <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">]},</span>
-        <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;DEBUG&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;file&quot;</span><span class="p">]},</span>
+        <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">]},</span>
+        <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"DEBUG"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"file"</span><span class="p">]},</span>
     <span class="p">],</span>
-    <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
+    <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -1133,7 +1133,7 @@
 <section id="enrichers">
 <h2>Enrichers<a class="headerlink" href="#enrichers" title="Link to this heading"></a></h2>
 <section id="with-enrichers-enrichers">
-<h3>with_enrichers(*enrichers)<a class="headerlink" href="#with-enrichers-enrichers" title="Link to this heading"></a></h3>
+<span id="with_enrichersenrichers"></span><h3>with_enrichers(*enrichers)<a class="headerlink" href="#with-enrichers-enrichers" title="Link to this heading"></a></h3>
 <p>Enable enrichers by name.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1141,13 +1141,13 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_enrichers</span><span class="p">(</span><span class="s2">&quot;runtime_info&quot;</span><span class="p">,</span> <span class="s2">&quot;context_vars&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_enrichers</span><span class="p">(</span><span class="s2">"runtime_info"</span><span class="p">,</span> <span class="s2">"context_vars"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="configure-enricher-name-config">
-<h3>configure_enricher(name, **config)<a class="headerlink" href="#configure-enricher-name-config" title="Link to this heading"></a></h3>
+<span id="configure_enrichername-config"></span><h3>configure_enricher(name, **config)<a class="headerlink" href="#configure-enricher-name-config" title="Link to this heading"></a></h3>
 <p>Configure a specific enricher.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1156,13 +1156,13 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">configure_enricher</span><span class="p">(</span><span class="s2">&quot;runtime_info&quot;</span><span class="p">,</span> <span class="n">service</span><span class="o">=</span><span class="s2">&quot;my-api&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">configure_enricher</span><span class="p">(</span><span class="s2">"runtime_info"</span><span class="p">,</span> <span class="n">service</span><span class="o">=</span><span class="s2">"my-api"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-context-kwargs">
-<h3>with_context(**kwargs)<a class="headerlink" href="#with-context-kwargs" title="Link to this heading"></a></h3>
+<span id="with_contextkwargs"></span><h3>with_context(**kwargs)<a class="headerlink" href="#with-context-kwargs" title="Link to this heading"></a></h3>
 <p>Set default bound context for all log entries.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1170,7 +1170,7 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_context</span><span class="p">(</span><span class="n">service</span><span class="o">=</span><span class="s2">&quot;api&quot;</span><span class="p">,</span> <span class="n">environment</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_context</span><span class="p">(</span><span class="n">service</span><span class="o">=</span><span class="s2">"api"</span><span class="p">,</span> <span class="n">environment</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -1179,7 +1179,7 @@
 <section id="advanced-configuration">
 <h2>Advanced Configuration<a class="headerlink" href="#advanced-configuration" title="Link to this heading"></a></h2>
 <section id="with-exceptions-enabled-true-max-frames-10-max-stack-chars-20000">
-<h3>with_exceptions(*, enabled=True, max_frames=10, max_stack_chars=20000)<a class="headerlink" href="#with-exceptions-enabled-true-max-frames-10-max-stack-chars-20000" title="Link to this heading"></a></h3>
+<span id="with_exceptions-enabledtrue-max_frames10-max_stack_chars20000"></span><h3>with_exceptions(*, enabled=True, max_frames=10, max_stack_chars=20000)<a class="headerlink" href="#with-exceptions-enabled-true-max-frames-10-max-stack-chars-20000" title="Link to this heading"></a></h3>
 <p>Configure exception serialization.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1195,7 +1195,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-metrics-enabled-true">
-<h3>with_metrics(enabled=True)<a class="headerlink" href="#with-metrics-enabled-true" title="Link to this heading"></a></h3>
+<span id="with_metricsenabledtrue"></span><h3>with_metrics(enabled=True)<a class="headerlink" href="#with-metrics-enabled-true" title="Link to this heading"></a></h3>
 <p>Enable Prometheus-compatible metrics.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1209,7 +1209,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-error-deduplication-window-seconds-5-0">
-<h3>with_error_deduplication(window_seconds=5.0)<a class="headerlink" href="#with-error-deduplication-window-seconds-5-0" title="Link to this heading"></a></h3>
+<span id="with_error_deduplicationwindow_seconds50"></span><h3>with_error_deduplication(window_seconds=5.0)<a class="headerlink" href="#with-error-deduplication-window-seconds-5-0" title="Link to this heading"></a></h3>
 <p>Configure error log deduplication.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1223,7 +1223,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-diagnostics-enabled-true-output-stderr">
-<h3>with_diagnostics(*, enabled=True, output=“stderr”)<a class="headerlink" href="#with-diagnostics-enabled-true-output-stderr" title="Link to this heading"></a></h3>
+<span id="with_diagnostics-enabledtrue-outputstderr"></span><h3>with_diagnostics(*, enabled=True, output=“stderr”)<a class="headerlink" href="#with-diagnostics-enabled-true-output-stderr" title="Link to this heading"></a></h3>
 <p>Configure internal diagnostics output.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1232,13 +1232,13 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_diagnostics</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">&quot;stderr&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_diagnostics</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">"stderr"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="with-strict-mode-enabled-true">
-<h3>with_strict_mode(enabled=True)<a class="headerlink" href="#with-strict-mode-enabled-true" title="Link to this heading"></a></h3>
+<span id="with_strict_modeenabledtrue"></span><h3>with_strict_mode(enabled=True)<a class="headerlink" href="#with-strict-mode-enabled-true" title="Link to this heading"></a></h3>
 <p>Enable strict envelope mode (drop on serialization failure).</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1252,7 +1252,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-unhandled-exception-capture-enabled-true">
-<h3>with_unhandled_exception_capture(enabled=True)<a class="headerlink" href="#with-unhandled-exception-capture-enabled-true" title="Link to this heading"></a></h3>
+<span id="with_unhandled_exception_captureenabledtrue"></span><h3>with_unhandled_exception_capture(enabled=True)<a class="headerlink" href="#with-unhandled-exception-capture-enabled-true" title="Link to this heading"></a></h3>
 <p>Enable automatic capture of unhandled exceptions.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1266,7 +1266,7 @@
 </section>
 <hr class="docutils" />
 <section id="with-plugins-enabled-true-allow-external-false-allowlist-none-denylist-none-validation-mode-disabled">
-<h3>with_plugins(*, enabled=True, allow_external=False, allowlist=None, denylist=None, validation_mode=“disabled”)<a class="headerlink" href="#with-plugins-enabled-true-allow-external-false-allowlist-none-denylist-none-validation-mode-disabled" title="Link to this heading"></a></h3>
+<span id="with_plugins-enabledtrue-allow_externalfalse-allowlistnone-denylistnone-validation_modedisabled"></span><h3>with_plugins(*, enabled=True, allow_external=False, allowlist=None, denylist=None, validation_mode=“disabled”)<a class="headerlink" href="#with-plugins-enabled-true-allow-external-false-allowlist-none-denylist-none-validation-mode-disabled" title="Link to this heading"></a></h3>
 <p>Configure plugin loading behavior.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
@@ -1278,7 +1278,7 @@
 </ul>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">Self</span></code></p>
 <p><strong>Example:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_plugins</span><span class="p">(</span><span class="n">allowlist</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">,</span> <span class="s2">&quot;stdout_json&quot;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_plugins</span><span class="p">(</span><span class="n">allowlist</span><span class="o">=</span><span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">,</span> <span class="s2">"stdout_json"</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
@@ -1301,7 +1301,7 @@
 </section>
 <hr class="docutils" />
 <section id="build-async-asyncloggerbuilder-only">
-<h3>build_async() (AsyncLoggerBuilder only)<a class="headerlink" href="#build-async-asyncloggerbuilder-only" title="Link to this heading"></a></h3>
+<span id="build_async-asyncloggerbuilder-only"></span><h3>build_async() (AsyncLoggerBuilder only)<a class="headerlink" href="#build-async-asyncloggerbuilder-only" title="Link to this heading"></a></h3>
 <p>Build and return an asynchronous logger.</p>
 <p><strong>Returns:</strong> <code class="docutils literal notranslate"><span class="pre">AsyncLoggerFacade</span></code></p>
 <p><strong>Raises:</strong></p>
@@ -1535,7 +1535,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

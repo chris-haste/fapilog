@@ -246,12 +246,12 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;open&quot;</span></code> (debugging only): Pass event through silently without warning</p></li>
 </ul>
 <p>Configure via builder:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_fallback_redaction</span><span class="p">(</span><span class="n">fail_mode</span><span class="o">=</span><span class="s2">&quot;closed&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_fallback_redaction</span><span class="p">(</span><span class="n">fail_mode</span><span class="o">=</span><span class="s2">"closed"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <p>Or via settings:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">redaction_fail_mode</span><span class="o">=</span><span class="s2">&quot;closed&quot;</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">redaction_fail_mode</span><span class="o">=</span><span class="s2">"closed"</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>See <a class="reference internal" href="../user-guide/reliability-defaults.html"><span class="std std-doc">Reliability Defaults</span></a> for related production settings.</p>
@@ -276,10 +276,10 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 **Example:**
 ```python
 # Input
-{&quot;data&quot;: {&quot;password&quot;: &quot;hunter2&quot;, &quot;user&quot;: &quot;alice&quot;}}
+{"data": {"password": "hunter2", "user": "alice"}}
 
 # Output
-{&quot;data&quot;: {&quot;password&quot;: &quot;***&quot;, &quot;user&quot;: &quot;alice&quot;}}
+{"data": {"password": "***", "user": "alice"}}
 </pre></div>
 </div>
 <section id="regex-mask-redactor">
@@ -321,10 +321,10 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <p>All patterns are case-insensitive.</p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input (field path: request.body.user_password)</span>
-<span class="p">{</span><span class="s2">&quot;request&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;body&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;user_password&quot;</span><span class="p">:</span> <span class="s2">&quot;secret123&quot;</span><span class="p">}}}</span>
+<span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"user_password"</span><span class="p">:</span> <span class="s2">"secret123"</span><span class="p">}}}</span>
 
 <span class="c1"># Output</span>
-<span class="p">{</span><span class="s2">&quot;request&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;body&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;user_password&quot;</span><span class="p">:</span> <span class="s2">&quot;***&quot;</span><span class="p">}}}</span>
+<span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"body"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"user_password"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">}}}</span>
 </pre></div>
 </div>
 </section>
@@ -333,10 +333,10 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <p>Strips userinfo (username:password) from URLs in string values:</p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input</span>
-<span class="p">{</span><span class="s2">&quot;endpoint&quot;</span><span class="p">:</span> <span class="s2">&quot;https://user:pass@api.example.com/v1&quot;</span><span class="p">}</span>
+<span class="p">{</span><span class="s2">"endpoint"</span><span class="p">:</span> <span class="s2">"https://user:pass@api.example.com/v1"</span><span class="p">}</span>
 
 <span class="c1"># Output</span>
-<span class="p">{</span><span class="s2">&quot;endpoint&quot;</span><span class="p">:</span> <span class="s2">&quot;https://***:***@api.example.com/v1&quot;</span><span class="p">}</span>
+<span class="p">{</span><span class="s2">"endpoint"</span><span class="p">:</span> <span class="s2">"https://***:***@api.example.com/v1"</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -346,16 +346,16 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <p>Default blocked fields: <code class="docutils literal notranslate"><span class="pre">body</span></code>, <code class="docutils literal notranslate"><span class="pre">request_body</span></code>, <code class="docutils literal notranslate"><span class="pre">response_body</span></code>, <code class="docutils literal notranslate"><span class="pre">payload</span></code>, <code class="docutils literal notranslate"><span class="pre">raw</span></code>, <code class="docutils literal notranslate"><span class="pre">dump</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_body</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_request</span></code>, <code class="docutils literal notranslate"><span class="pre">raw_response</span></code>.</p>
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Input</span>
-<span class="p">{</span><span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;payload&quot;</span><span class="p">:</span> <span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">ssn</span><span class="se">\&quot;</span><span class="s2">: </span><span class="se">\&quot;</span><span class="s2">123-45-6789</span><span class="se">\&quot;</span><span class="s2">}&quot;</span><span class="p">,</span> <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">}}</span>
+<span class="p">{</span><span class="s2">"data"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"payload"</span><span class="p">:</span> <span class="s2">"{</span><span class="se">\"</span><span class="s2">ssn</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">123-45-6789</span><span class="se">\"</span><span class="s2">}"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">}}</span>
 
 <span class="c1"># Output</span>
-<span class="p">{</span><span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;payload&quot;</span><span class="p">:</span> <span class="s2">&quot;[REDACTED:HIGH_RISK_FIELD]&quot;</span><span class="p">,</span> <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">}}</span>
+<span class="p">{</span><span class="s2">"data"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"payload"</span><span class="p">:</span> <span class="s2">"[REDACTED:HIGH_RISK_FIELD]"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">}}</span>
 </pre></div>
 </div>
 <p>Each blocked field emits a policy-violation diagnostic. Use <code class="docutils literal notranslate"><span class="pre">allowed_fields</span></code> to exempt specific fields:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">block_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;body&quot;</span><span class="p">,</span> <span class="s2">&quot;payload&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">block_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"body"</span><span class="p">,</span> <span class="s2">"payload"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -367,10 +367,10 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <p><strong>Example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># With max_string_length=50</span>
 <span class="c1"># Input</span>
-<span class="p">{</span><span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;trace&quot;</span><span class="p">:</span> <span class="s2">&quot;a]&quot;</span> <span class="o">*</span> <span class="mi">100</span><span class="p">}}</span>
+<span class="p">{</span><span class="s2">"data"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"trace"</span><span class="p">:</span> <span class="s2">"a]"</span> <span class="o">*</span> <span class="mi">100</span><span class="p">}}</span>
 
 <span class="c1"># Output</span>
-<span class="p">{</span><span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;trace&quot;</span><span class="p">:</span> <span class="s2">&quot;a]a]a]...a]a][truncated]&quot;</span><span class="p">}}</span>  <span class="c1"># truncated to 50 chars + marker</span>
+<span class="p">{</span><span class="s2">"data"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"trace"</span><span class="p">:</span> <span class="s2">"a]a]a]...a]a][truncated]"</span><span class="p">}}</span>  <span class="c1"># truncated to 50 chars + marker</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
@@ -386,37 +386,37 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <section id="pii-in-message-strings">
 <h3>PII in Message Strings<a class="headerlink" href="#pii-in-message-strings" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ NOT redacted - PII in message</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;User email: </span><span class="si">{</span><span class="n">email</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;message&quot;: &quot;User email: john@example.com&quot;}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"User email: </span><span class="si">{</span><span class="n">email</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># Output: {"message": "User email: john@example.com"}</span>
 
 <span class="c1"># ✅ Redacted - PII in named field</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;}}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"email": "***"}}</span>
 </pre></div>
 </div>
 </section>
 <section id="arbitrarily-named-fields">
 <h3>Arbitrarily-Named Fields<a class="headerlink" href="#arbitrarily-named-fields" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ NOT redacted - field name doesn&#39;t match</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Contact&quot;</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">&quot;john@example.com&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;customer_contact&quot;: &quot;john@example.com&quot;}}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ NOT redacted - field name doesn't match</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Contact"</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">"john@example.com"</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"customer_contact": "john@example.com"}}</span>
 
 <span class="c1"># ✅ Redacted - recognized field name</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Contact&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;john@example.com&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;}}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Contact"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"john@example.com"</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"email": "***"}}</span>
 </pre></div>
 </div>
 </section>
 <section id="serialized-json-strings">
 <h3>Serialized JSON Strings<a class="headerlink" href="#serialized-json-strings" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ NOT redacted - JSON as string</span>
-<span class="n">payload</span> <span class="o">=</span> <span class="s1">&#39;{&quot;email&quot;: &quot;john@example.com&quot;}&#39;</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Data&quot;</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;payload&quot;: &quot;{\&quot;email\&quot;: \&quot;john@example.com\&quot;}&quot;}}</span>
+<span class="n">payload</span> <span class="o">=</span> <span class="s1">'{"email": "john@example.com"}'</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Data"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"payload": "{\"email\": \"john@example.com\"}"}}</span>
 
 <span class="c1"># ✅ Redacted - pass as dict</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Data&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;john@example.com&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;}}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Data"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"john@example.com"</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"email": "***"}}</span>
 </pre></div>
 </div>
 </section>
@@ -498,7 +498,7 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <p>Configure via builder:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">],</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">max_keys</span><span class="o">=</span><span class="mi">5000</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">],</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">max_keys</span><span class="o">=</span><span class="mi">5000</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -532,7 +532,7 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <p>This ensures that core guardrails act as hard limits that cannot be exceeded by individual redactor configurations.</p>
 </section>
 <section id="guardrail-behavior-on-guardrail-exceeded">
-<h3>Guardrail Behavior (<code class="docutils literal notranslate"><span class="pre">on_guardrail_exceeded</span></code>)<a class="headerlink" href="#guardrail-behavior-on-guardrail-exceeded" title="Link to this heading"></a></h3>
+<span id="guardrail-behavior-on_guardrail_exceeded"></span><h3>Guardrail Behavior (<code class="docutils literal notranslate"><span class="pre">on_guardrail_exceeded</span></code>)<a class="headerlink" href="#guardrail-behavior-on-guardrail-exceeded" title="Link to this heading"></a></h3>
 <p>All tree-traversing redactors support configurable behavior when guardrails are exceeded via the <code class="docutils literal notranslate"><span class="pre">on_guardrail_exceeded</span></code> option:</p>
 <table class="docutils align-default">
 <thead>
@@ -565,9 +565,9 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <span class="n">Settings</span><span class="p">(</span>
     <span class="n">redactor_config</span><span class="o">=</span><span class="n">RedactorConfig</span><span class="p">(</span>
         <span class="n">field_mask</span><span class="o">=</span><span class="n">FieldMaskConfig</span><span class="p">(</span>
-            <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">],</span>
+            <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">],</span>
             <span class="n">max_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-            <span class="n">on_guardrail_exceeded</span><span class="o">=</span><span class="s2">&quot;warn&quot;</span><span class="p">,</span>  <span class="c1"># Fail-open for debugging</span>
+            <span class="n">on_guardrail_exceeded</span><span class="o">=</span><span class="s2">"warn"</span><span class="p">,</span>  <span class="c1"># Fail-open for debugging</span>
         <span class="p">)</span>
     <span class="p">)</span>
 <span class="p">)</span>
@@ -602,10 +602,10 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </table>
 <p><strong>Example with <code class="docutils literal notranslate"><span class="pre">replace_subtree</span></code>:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Event with depth exceeding max_depth=2</span>
-<span class="n">event</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;level1&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;level2&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;level3&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="s2">&quot;secret&quot;</span><span class="p">}}}}</span>
+<span class="n">event</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"level1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"level2"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"level3"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"password"</span><span class="p">:</span> <span class="s2">"secret"</span><span class="p">}}}}</span>
 
 <span class="c1"># Result: unscanned subtree replaced with mask</span>
-<span class="p">{</span><span class="s2">&quot;level1&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;level2&quot;</span><span class="p">:</span> <span class="s2">&quot;***&quot;</span><span class="p">}}</span>
+<span class="p">{</span><span class="s2">"level1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"level2"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">}}</span>
 </pre></div>
 </div>
 </section>
@@ -654,9 +654,9 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </ul>
 </section>
 <section id="per-redactor-behavior-block-on-unredactable">
-<h3>Per-Redactor Behavior (<code class="docutils literal notranslate"><span class="pre">block_on_unredactable</span></code>)<a class="headerlink" href="#per-redactor-behavior-block-on-unredactable" title="Link to this heading"></a></h3>
+<span id="per-redactor-behavior-block_on_unredactable"></span><h3>Per-Redactor Behavior (<code class="docutils literal notranslate"><span class="pre">block_on_unredactable</span></code>)<a class="headerlink" href="#per-redactor-behavior-block-on-unredactable" title="Link to this heading"></a></h3>
 <p>Individual redactors can block on unparseable values:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">],</span> <span class="n">block_on_unredactable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">],</span> <span class="n">block_on_unredactable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When a redactor encounters a value it cannot process:</p>
@@ -666,13 +666,13 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </ul>
 </section>
 <section id="global-pipeline-behavior-redaction-fail-mode">
-<h3>Global Pipeline Behavior (<code class="docutils literal notranslate"><span class="pre">redaction_fail_mode</span></code>)<a class="headerlink" href="#global-pipeline-behavior-redaction-fail-mode" title="Link to this heading"></a></h3>
+<span id="global-pipeline-behavior-redaction_fail_mode"></span><h3>Global Pipeline Behavior (<code class="docutils literal notranslate"><span class="pre">redaction_fail_mode</span></code>)<a class="headerlink" href="#global-pipeline-behavior-redaction-fail-mode" title="Link to this heading"></a></h3>
 <p>Controls what happens when the entire redaction pipeline fails unexpectedly:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Production/FastAPI/Serverless presets default to &quot;warn&quot;</span>
-<span class="n">Settings</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>  <span class="c1"># redaction_fail_mode=&quot;warn&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Production/FastAPI/Serverless presets default to "warn"</span>
+<span class="n">Settings</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>  <span class="c1"># redaction_fail_mode="warn"</span>
 
 <span class="c1"># Explicit configuration</span>
-<span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">redaction_fail_mode</span><span class="o">=</span><span class="s2">&quot;closed&quot;</span><span class="p">))</span>
+<span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span><span class="n">redaction_fail_mode</span><span class="o">=</span><span class="s2">"closed"</span><span class="p">))</span>
 </pre></div>
 </div>
 <table class="docutils align-default">
@@ -699,7 +699,7 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </table>
 </section>
 <section id="fallback-redaction-fallback-redact-mode">
-<h3>Fallback Redaction (<code class="docutils literal notranslate"><span class="pre">fallback_redact_mode</span></code>)<a class="headerlink" href="#fallback-redaction-fallback-redact-mode" title="Link to this heading"></a></h3>
+<span id="fallback-redaction-fallback_redact_mode"></span><h3>Fallback Redaction (<code class="docutils literal notranslate"><span class="pre">fallback_redact_mode</span></code>)<a class="headerlink" href="#fallback-redaction-fallback-redact-mode" title="Link to this heading"></a></h3>
 <p>When a sink fails and falls back to stderr, this controls redaction:</p>
 <table class="docutils align-default">
 <thead>
@@ -726,17 +726,17 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 <h2>Nested Objects and Arrays<a class="headerlink" href="#nested-objects-and-arrays" title="Link to this heading"></a></h2>
 <p>Redaction traverses nested structures:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Nested objects - redacted</span>
-<span class="p">{</span><span class="s2">&quot;user&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;profile&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;x@y.com&quot;</span><span class="p">}}}</span>
-<span class="c1"># → {&quot;user&quot;: {&quot;profile&quot;: {&quot;email&quot;: &quot;***&quot;}}}</span>
+<span class="p">{</span><span class="s2">"user"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"profile"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"email"</span><span class="p">:</span> <span class="s2">"x@y.com"</span><span class="p">}}}</span>
+<span class="c1"># → {"user": {"profile": {"email": "***"}}}</span>
 
 <span class="c1"># Arrays - each element checked</span>
-<span class="p">{</span><span class="s2">&quot;users&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;a@b.com&quot;</span><span class="p">},</span> <span class="p">{</span><span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;c@d.com&quot;</span><span class="p">}]}</span>
-<span class="c1"># → {&quot;users&quot;: [{&quot;email&quot;: &quot;***&quot;}, {&quot;email&quot;: &quot;***&quot;}]}</span>
+<span class="p">{</span><span class="s2">"users"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"email"</span><span class="p">:</span> <span class="s2">"a@b.com"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"email"</span><span class="p">:</span> <span class="s2">"c@d.com"</span><span class="p">}]}</span>
+<span class="c1"># → {"users": [{"email": "***"}, {"email": "***"}]}</span>
 </pre></div>
 </div>
 <p>Wildcard patterns in field paths:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;users[*].email&quot;</span><span class="p">])</span>  <span class="c1"># All emails in users array</span>
-<span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;data.*.secret&quot;</span><span class="p">])</span>   <span class="c1"># Any secret under data</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"users[*].email"</span><span class="p">])</span>  <span class="c1"># All emails in users array</span>
+<span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"data.*.secret"</span><span class="p">])</span>   <span class="c1"># Any secret under data</span>
 </pre></div>
 </div>
 </section>
@@ -750,14 +750,14 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </ul>
 <p>This ensures logs are predictable and testable.</p>
 </section>
-<section id="bypass-unsafe-debug">
-<span id="unsafe-debug-escape-hatch"></span><h2>Bypass: unsafe_debug()<a class="headerlink" href="#bypass-unsafe-debug" title="Link to this heading"></a></h2>
+<section id="unsafe-debug-escape-hatch">
+<span id="bypass-unsafe-debug"></span><span id="bypass-unsafe_debug"></span><h2>Bypass: unsafe_debug()<a class="headerlink" href="#unsafe-debug-escape-hatch" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">unsafe_debug()</span></code> method emits a DEBUG-level event that <strong>skips the entire redaction pipeline</strong>. It exists for cases where developers need to inspect raw data during local debugging.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sync</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">unsafe_debug</span><span class="p">(</span><span class="s2">&quot;raw request&quot;</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">request_body</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">unsafe_debug</span><span class="p">(</span><span class="s2">"raw request"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">request_body</span><span class="p">)</span>
 
 <span class="c1"># Async</span>
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">unsafe_debug</span><span class="p">(</span><span class="s2">&quot;raw request&quot;</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">request_body</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">unsafe_debug</span><span class="p">(</span><span class="s2">"raw request"</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">request_body</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition danger">
@@ -806,7 +806,7 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

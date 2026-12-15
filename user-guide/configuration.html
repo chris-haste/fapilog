@@ -270,10 +270,10 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Start here
     │
     ├── Want sensible defaults with minimal code?
-    │   └── Use presets: get_logger(preset=&quot;production&quot;)
+    │   └── Use presets: get_logger(preset="production")
     │
     ├── Want IDE autocomplete and type checking?
-    │   └── Use Builder: LoggerBuilder().with_preset(&quot;production&quot;).build()
+    │   └── Use Builder: LoggerBuilder().with_preset("production").build()
     │
     └── Config comes from environment or external files?
         └── Use Settings + env vars: FAPILOG_CORE__LOG_LEVEL=INFO
@@ -284,8 +284,8 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>           <span class="c1"># Start with production defaults</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>  <span class="c1"># Add HIPAA compliance</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>           <span class="c1"># Start with production defaults</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>  <span class="c1"># Add HIPAA compliance</span>
     <span class="o">.</span><span class="n">with_sampling</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>             <span class="c1"># Sample 10% of debug logs</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -297,10 +297,10 @@
 <p>Fapilog’s three configuration methods form a layered hierarchy:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────────────────────┐
 │  Builder Methods           (highest priority)           │
-│  .with_level(&quot;DEBUG&quot;)                                   │
+│  .with_level("DEBUG")                                   │
 ├─────────────────────────────────────────────────────────┤
 │  Settings Object                                        │
-│  Settings(core__log_level=&quot;INFO&quot;)                       │
+│  Settings(core__log_level="INFO")                       │
 ├─────────────────────────────────────────────────────────┤
 │  Environment Variables     (lowest priority)            │
 │  FAPILOG_CORE__LOG_LEVEL=WARNING                        │
@@ -318,10 +318,10 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># Builder method overrides env var (DEBUG)</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"DEBUG"</span><span class="p">)</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># Explicit Settings parameter overrides env var (ERROR)</span>
-<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core__log_level</span><span class="o">=</span><span class="s2">&quot;ERROR&quot;</span><span class="p">)</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core__log_level</span><span class="o">=</span><span class="s2">"ERROR"</span><span class="p">)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -333,12 +333,12 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span><span class="p">,</span> <span class="n">get_async_logger</span>
 
 <span class="c1"># Choose the preset that matches your use case</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;dev&quot;</span><span class="p">)</span>                <span class="c1"># Local development</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>         <span class="c1"># Durable production (never drops logs)</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>           <span class="c1"># Auto-scaling under load</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>         <span class="c1"># Lambda, Cloud Run, Azure Functions</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;hardened&quot;</span><span class="p">)</span>           <span class="c1"># Regulated environments (HIPAA, PCI)</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;minimal&quot;</span><span class="p">)</span>            <span class="c1"># Backwards compatible default</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"dev"</span><span class="p">)</span>                <span class="c1"># Local development</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>         <span class="c1"># Durable production (never drops logs)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"adaptive"</span><span class="p">)</span>           <span class="c1"># Auto-scaling under load</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"serverless"</span><span class="p">)</span>         <span class="c1"># Lambda, Cloud Run, Azure Functions</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"hardened"</span><span class="p">)</span>           <span class="c1"># Regulated environments (HIPAA, PCI)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"minimal"</span><span class="p">)</span>            <span class="c1"># Backwards compatible default</span>
 </pre></div>
 </div>
 <p><strong>See <a class="reference internal" href="presets.html"><span class="std std-doc">Presets Guide</span></a></strong> for complete documentation including:</p>
@@ -406,14 +406,14 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/users/</span><span class="si">{user_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/users/</span><span class="si">{user_id}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">Depends</span><span class="p">(</span><span class="n">get_request_logger</span><span class="p">)):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Fetching user&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">user_id</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Fetching user"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"user_id"</span><span class="p">:</span> <span class="n">user_id</span><span class="p">}</span>
 </pre></div>
 </div>
 <p>See the <a class="reference internal" href="fastapi.html"><span class="std std-doc">FastAPI Integration Guide</span></a> for full configuration options including <code class="docutils literal notranslate"><span class="pre">skip_paths()</span></code>, <code class="docutils literal notranslate"><span class="pre">include_headers()</span></code>, and <code class="docutils literal notranslate"><span class="pre">sample_rate()</span></code>.</p>
@@ -422,13 +422,13 @@
 <h3>Preset vs Settings<a class="headerlink" href="#preset-vs-settings" title="Link to this heading"></a></h3>
 <p>Presets and <code class="docutils literal notranslate"><span class="pre">Settings</span></code> are mutually exclusive. Choose one approach:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Option 1: Use a preset (simple)</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
 
 <span class="c1"># Option 2: Use Settings (full control)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">Settings</span><span class="p">(</span><span class="o">...</span><span class="p">))</span>
 
 <span class="c1"># NOT allowed - raises ValueError</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">Settings</span><span class="p">(</span><span class="o">...</span><span class="p">))</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">Settings</span><span class="p">(</span><span class="o">...</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>If you need customization beyond what presets offer, use the <code class="docutils literal notranslate"><span class="pre">Settings</span></code> class directly or customize via the Builder API.</p>
@@ -439,9 +439,9 @@
 <p>Use <code class="docutils literal notranslate"><span class="pre">format</span></code> to control stdout output without building a full <code class="docutils literal notranslate"><span class="pre">Settings</span></code> object:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">)</span>   <span class="c1"># Default: pretty in TTY, JSON when piped</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;pretty&quot;</span><span class="p">)</span> <span class="c1"># Force human-readable output</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>   <span class="c1"># Force structured JSON</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>   <span class="c1"># Default: pretty in TTY, JSON when piped</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"pretty"</span><span class="p">)</span> <span class="c1"># Force human-readable output</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>   <span class="c1"># Force structured JSON</span>
 </pre></div>
 </div>
 <p>Notes:</p>
@@ -502,13 +502,13 @@ fapilog selects a sensible default log level:</p>
 </ul>
 <p>If you need full preset behavior (especially redaction) in cloud environments, use explicit presets:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Full preset with redaction enabled</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"serverless"</span><span class="p">)</span>
 
 <span class="c1"># Auto-detect only (applies tweaks but no redaction beyond url_credentials default)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
 
 <span class="c1"># Explicit environment without full preset</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">environment</span><span class="o">=</span><span class="s2">&quot;lambda&quot;</span><span class="p">)</span>  <span class="c1"># Same as auto-detect for Lambda</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">environment</span><span class="o">=</span><span class="s2">"lambda"</span><span class="p">)</span>  <span class="c1"># Same as auto-detect for Lambda</span>
 </pre></div>
 </div>
 <p>To disable auto-detection entirely:</p>
@@ -529,8 +529,8 @@ internal diagnostics are enabled:</p>
 
 <span class="c1"># Rotating file sink (optional)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_CONFIG__ROTATING_FILE__DIRECTORY</span><span class="o">=</span>/var/log/myapp
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_CONFIG__ROTATING_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_CONFIG__ROTATING_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">&quot;daily&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_CONFIG__ROTATING_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">"10 MB"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_SINK_CONFIG__ROTATING_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">"daily"</span>
 
 <span class="c1"># Performance tuning</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__BATCH_MAX_SIZE</span><span class="o">=</span><span class="m">128</span>
@@ -543,13 +543,13 @@ internal diagnostics are enabled:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">get_logger</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
+    <span class="n">core__log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
     <span class="n">core__enable_metrics</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">http__endpoint</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># default stdout/file selection applies</span>
 <span class="p">)</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;configured&quot;</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">max_queue_size</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"configured"</span><span class="p">,</span> <span class="n">queue</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">max_queue_size</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Size and duration fields accept human-readable strings (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;10</span> <span class="pre">MB&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;5s&quot;</span></code>) as well as
@@ -601,7 +601,7 @@ interval settings and represent fixed intervals (not wall-clock boundaries).</p>
 <h2>Deprecated setting: legacy sampling<a class="headerlink" href="#deprecated-setting-legacy-sampling" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">observability.logging.sampling_rate</span></code> is deprecated and now raises a <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>. Move to filter-based sampling to avoid double-sampling and to unlock sampling metrics:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;sampling&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"sampling"</span><span class="p p-Indicator">]</span>
 <span class="nt">filter_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">sampling</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
@@ -618,16 +618,16 @@ interval settings and represent fixed intervals (not wall-clock boundaries).</p>
 <p><strong>Recommended: Allowlist specific plugins</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">get_logger</span>
 
-<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;allowlist&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;my-trusted-sink&quot;</span><span class="p">,</span> <span class="s2">&quot;approved-enricher&quot;</span><span class="p">]})</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="p">{</span><span class="s2">"allowlist"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"my-trusted-sink"</span><span class="p">,</span> <span class="s2">"approved-enricher"</span><span class="p">]})</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Via environment variable</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_PLUGINS__ALLOWLIST</span><span class="o">=</span><span class="s1">&#39;[&quot;my-trusted-sink&quot;, &quot;approved-enricher&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_PLUGINS__ALLOWLIST</span><span class="o">=</span><span class="s1">'["my-trusted-sink", "approved-enricher"]'</span>
 </pre></div>
 </div>
 <p><strong>Less secure: Allow all external plugins</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;allow_external&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="p">{</span><span class="s2">"allow_external"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_PLUGINS__ALLOW_EXTERNAL</span><span class="o">=</span><span class="nb">true</span>
@@ -647,12 +647,12 @@ interval settings and represent fixed intervals (not wall-clock boundaries).</p>
 <h3>Migration from Previous Versions<a class="headerlink" href="#migration-from-previous-versions" title="Link to this heading"></a></h3>
 <p>If you were using external plugins that now fail to load, add them to the allowlist:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before (external plugins loaded automatically)</span>
-<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;external-sink&quot;</span><span class="p">]})</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"external-sink"</span><span class="p">]})</span>
 
 <span class="c1"># After (explicit opt-in required)</span>
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;external-sink&quot;</span><span class="p">]},</span>
-    <span class="n">plugins</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;allowlist&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;external-sink&quot;</span><span class="p">]},</span>
+    <span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"external-sink"</span><span class="p">]},</span>
+    <span class="n">plugins</span><span class="o">=</span><span class="p">{</span><span class="s2">"allowlist"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"external-sink"</span><span class="p">]},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -709,8 +709,8 @@ interval settings and represent fixed intervals (not wall-clock boundaries).</p>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;signal_handler_enabled&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s2">&quot;atexit_drain_enabled&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"signal_handler_enabled"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"atexit_drain_enabled"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
@@ -722,7 +722,7 @@ interval settings and represent fixed intervals (not wall-clock boundaries).</p>
 <p>When using fapilog with frameworks that manage their own shutdown:</p>
 <p><strong>FastAPI/Uvicorn</strong>: The lazy installation works well because FastAPI’s lifespan handlers run after fapilog handlers are installed. Use the <code class="docutils literal notranslate"><span class="pre">setup_logging()</span></code> lifespan for proper integration.</p>
 <p><strong>Gunicorn</strong>: If you need to ensure fapilog handlers don’t conflict, disable them and rely on Gunicorn’s worker lifecycle:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;signal_handler_enabled&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">"signal_handler_enabled"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -756,7 +756,7 @@ interval settings and represent fixed intervals (not wall-clock boundaries).</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

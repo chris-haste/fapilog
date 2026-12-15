@@ -465,10 +465,10 @@
     <span class="n">plugins__enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     
     <span class="c1"># Allow only specific plugins</span>
-    <span class="n">plugins__allowlist</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;my-sink&quot;</span><span class="p">,</span> <span class="s2">&quot;my-enricher&quot;</span><span class="p">],</span>
+    <span class="n">plugins__allowlist</span><span class="o">=</span><span class="p">[</span><span class="s2">"my-sink"</span><span class="p">,</span> <span class="s2">"my-enricher"</span><span class="p">],</span>
     
     <span class="c1"># Block specific plugins</span>
-    <span class="n">plugins__denylist</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;untrusted-plugin&quot;</span><span class="p">],</span>
+    <span class="n">plugins__denylist</span><span class="o">=</span><span class="p">[</span><span class="s2">"untrusted-plugin"</span><span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -485,20 +485,20 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">connection</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the sink.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialize the sink."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">connection</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Write a log entry.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Write a log entry."""</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Clean up resources.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Clean up resources."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection</span><span class="p">:</span>
             <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check sink health.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check sink health."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">connection</span><span class="o">.</span><span class="n">is_connected</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -512,9 +512,9 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">enrich</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add business context to the entry.&quot;&quot;&quot;</span>
-        <span class="n">entry</span><span class="p">[</span><span class="s2">&quot;business_unit&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;business_unit&quot;</span><span class="p">,</span> <span class="s2">&quot;unknown&quot;</span><span class="p">)</span>
-        <span class="n">entry</span><span class="p">[</span><span class="s2">&quot;environment&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;environment&quot;</span><span class="p">,</span> <span class="s2">&quot;development&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Add business context to the entry."""</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"business_unit"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"business_unit"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">)</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"environment"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"environment"</span><span class="p">,</span> <span class="s2">"development"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">entry</span>
 </pre></div>
 </div>
@@ -525,16 +525,16 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CustomRedactor</span><span class="p">(</span><span class="n">BaseRedactor</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">patterns</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;patterns&quot;</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">patterns</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"patterns"</span><span class="p">,</span> <span class="p">[])</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">redact</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply custom redaction rules.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Apply custom redaction rules."""</span>
         <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">patterns</span><span class="p">:</span>
             <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">apply_pattern</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">entry</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">apply_pattern</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply a specific redaction pattern.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Apply a specific redaction pattern."""</span>
         <span class="c1"># Custom redaction logic here</span>
         <span class="k">return</span> <span class="n">entry</span>
 </pre></div>
@@ -558,15 +558,15 @@
 <p>Plugins implement async lifecycle hooks:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BasePlugin</span><span class="p">:</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the plugin. Called once on startup.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Initialize the plugin. Called once on startup."""</span>
         <span class="k">pass</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Clean up plugin resources. Called on shutdown.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Clean up plugin resources. Called on shutdown."""</span>
         <span class="k">pass</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check plugin health for monitoring.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Check plugin health for monitoring."""</span>
         <span class="k">return</span> <span class="kc">True</span>
 </pre></div>
 </div>
@@ -579,12 +579,12 @@ and configure it via standard plugin settings:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__enrichers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;runtime_info&quot;</span><span class="p">,</span> <span class="s2">&quot;integrity&quot;</span><span class="p">],</span>
-    <span class="n">core__sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sealed&quot;</span><span class="p">],</span>
+    <span class="n">core__enrichers</span><span class="o">=</span><span class="p">[</span><span class="s2">"runtime_info"</span><span class="p">,</span> <span class="s2">"integrity"</span><span class="p">],</span>
+    <span class="n">core__sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"sealed"</span><span class="p">],</span>
     <span class="n">enricher_config__integrity</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;algorithm&quot;</span><span class="p">:</span> <span class="s2">&quot;HMAC-SHA256&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;key_provider&quot;</span><span class="p">:</span> <span class="s2">&quot;env&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;key_id&quot;</span><span class="p">:</span> <span class="s2">&quot;audit-key&quot;</span><span class="p">,</span>
+        <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"HMAC-SHA256"</span><span class="p">,</span>
+        <span class="s2">"key_provider"</span><span class="p">:</span> <span class="s2">"env"</span><span class="p">,</span>
+        <span class="s2">"key_id"</span><span class="p">:</span> <span class="s2">"audit-key"</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
@@ -622,7 +622,7 @@ and configure it via standard plugin settings:</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

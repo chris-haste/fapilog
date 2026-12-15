@@ -242,8 +242,8 @@ to the new <code class="docutils literal notranslate"><span class="pre">fapilog.
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">RotatingFileSinkConfig</span><span class="p">(</span>
-    <span class="n">directory</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;logs&quot;</span><span class="p">),</span>
-    <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">&quot;app&quot;</span><span class="p">,</span>
+    <span class="n">directory</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"logs"</span><span class="p">),</span>
+    <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">"app"</span><span class="p">,</span>
     <span class="n">max_bytes</span><span class="o">=</span><span class="mi">10485760</span><span class="p">,</span>
     <span class="n">max_files</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
     <span class="n">compress_rotated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -259,7 +259,7 @@ to the new <code class="docutils literal notranslate"><span class="pre">fapilog.
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.sinks</span><span class="w"> </span><span class="kn">import</span> <span class="n">rotating_file</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span>
-    <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">rotating_file</span><span class="p">(</span><span class="s2">&quot;logs/app.log&quot;</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span><span class="p">,</span> <span class="n">retention</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">rotating_file</span><span class="p">(</span><span class="s2">"logs/app.log"</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="s2">"10 MB"</span><span class="p">,</span> <span class="n">retention</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -280,9 +280,9 @@ to the new <code class="docutils literal notranslate"><span class="pre">fapilog.
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">Settings</span><span class="o">.</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">rotating_file</span><span class="o">=</span><span class="n">RotatingFileSettings</span><span class="p">(</span>
-            <span class="n">directory</span><span class="o">=</span><span class="s2">&quot;logs&quot;</span><span class="p">,</span>
-            <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">&quot;app&quot;</span><span class="p">,</span>
-            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span><span class="p">,</span>
+            <span class="n">directory</span><span class="o">=</span><span class="s2">"logs"</span><span class="p">,</span>
+            <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">"app"</span><span class="p">,</span>
+            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"10 MB"</span><span class="p">,</span>
             <span class="n">max_files</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
             <span class="n">compress_rotated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
@@ -311,7 +311,7 @@ to the new <code class="docutils literal notranslate"><span class="pre">fapilog.
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

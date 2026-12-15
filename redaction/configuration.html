@@ -243,13 +243,13 @@
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span>
         <span class="c1"># Compliance presets</span>
-        <span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">,</span>
+        <span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">,</span>
         <span class="c1"># Custom fields (auto-prefixed with data.)</span>
-        <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">],</span>
+        <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">],</span>
         <span class="c1"># Regex patterns for field paths</span>
-        <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">&quot;(?i).*secret.*&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;(?i).*token.*&quot;</span><span class="p">],</span>
+        <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">"(?i).*secret.*"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"(?i).*token.*"</span><span class="p">],</span>
         <span class="c1"># Custom mask string</span>
-        <span class="n">mask</span><span class="o">=</span><span class="s2">&quot;[REDACTED]&quot;</span><span class="p">,</span>
+        <span class="n">mask</span><span class="o">=</span><span class="s2">"[REDACTED]"</span><span class="p">,</span>
         <span class="c1"># URL credential redaction</span>
         <span class="n">url_credentials</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="c1"># Performance guardrails</span>
@@ -343,16 +343,16 @@
 <h3>Auto-Prefix Behavior<a class="headerlink" href="#auto-prefix-behavior" title="Link to this heading"></a></h3>
 <p>By default, simple field names (without dots) are automatically prefixed with <code class="docutils literal notranslate"><span class="pre">data.</span></code> to match the log envelope:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># These are equivalent:</span>
-<span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">])</span>                        <span class="c1"># → data.password</span>
-<span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;data.password&quot;</span><span class="p">],</span> <span class="n">auto_prefix</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">])</span>                        <span class="c1"># → data.password</span>
+<span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"data.password"</span><span class="p">],</span> <span class="n">auto_prefix</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Fields with dots are not prefixed:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;context.user.token&quot;</span><span class="p">])</span>  <span class="c1"># Not prefixed (has dots)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"context.user.token"</span><span class="p">])</span>  <span class="c1"># Not prefixed (has dots)</span>
 </pre></div>
 </div>
 <p>Disable auto-prefix when you need explicit paths:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;context.auth.token&quot;</span><span class="p">],</span> <span class="n">auto_prefix</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"context.auth.token"</span><span class="p">],</span> <span class="n">auto_prefix</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -361,15 +361,15 @@
 <p>Multiple <code class="docutils literal notranslate"><span class="pre">with_redaction()</span></code> calls are additive by default:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;internal_id&quot;</span><span class="p">])</span>  <span class="c1"># Added to GDPR fields</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">&quot;(?i).*custom.*&quot;</span><span class="p">])</span>  <span class="c1"># Added to patterns</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"internal_id"</span><span class="p">])</span>  <span class="c1"># Added to GDPR fields</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">"(?i).*custom.*"</span><span class="p">])</span>  <span class="c1"># Added to patterns</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>Use <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> to overwrite:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;only_this&quot;</span><span class="p">],</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"only_this"</span><span class="p">],</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -381,33 +381,33 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;redactors&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;field_mask&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;regex_mask&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;url_credentials&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;field_blocker&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;string_truncate&quot;</span><span class="p">,</span>
+        <span class="s2">"redactors"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"field_mask"</span><span class="p">,</span>
+            <span class="s2">"regex_mask"</span><span class="p">,</span>
+            <span class="s2">"url_credentials"</span><span class="p">,</span>
+            <span class="s2">"field_blocker"</span><span class="p">,</span>
+            <span class="s2">"string_truncate"</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">},</span>
     <span class="n">redactor_config</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;field_mask&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;fields_to_mask&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;data.password&quot;</span><span class="p">,</span> <span class="s2">&quot;data.api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;data.secret&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;mask_string&quot;</span><span class="p">:</span> <span class="s2">&quot;***&quot;</span><span class="p">,</span>
+        <span class="s2">"field_mask"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"fields_to_mask"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"data.password"</span><span class="p">,</span> <span class="s2">"data.api_key"</span><span class="p">,</span> <span class="s2">"data.secret"</span><span class="p">],</span>
+            <span class="s2">"mask_string"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="s2">&quot;regex_mask&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;patterns&quot;</span><span class="p">:</span> <span class="p">[</span>
-                <span class="sa">r</span><span class="s2">&quot;(?i).*password.*&quot;</span><span class="p">,</span>
-                <span class="sa">r</span><span class="s2">&quot;(?i).*secret.*&quot;</span><span class="p">,</span>
-                <span class="sa">r</span><span class="s2">&quot;(?i).*token.*&quot;</span><span class="p">,</span>
+        <span class="s2">"regex_mask"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"patterns"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="sa">r</span><span class="s2">"(?i).*password.*"</span><span class="p">,</span>
+                <span class="sa">r</span><span class="s2">"(?i).*secret.*"</span><span class="p">,</span>
+                <span class="sa">r</span><span class="s2">"(?i).*token.*"</span><span class="p">,</span>
             <span class="p">],</span>
-            <span class="s2">&quot;mask_string&quot;</span><span class="p">:</span> <span class="s2">&quot;***&quot;</span><span class="p">,</span>
+            <span class="s2">"mask_string"</span><span class="p">:</span> <span class="s2">"***"</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="s2">&quot;field_blocker&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;blocked_fields&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;body&quot;</span><span class="p">,</span> <span class="s2">&quot;request_body&quot;</span><span class="p">,</span> <span class="s2">&quot;payload&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;allowed_fields&quot;</span><span class="p">:</span> <span class="p">[],</span>
+        <span class="s2">"field_blocker"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"blocked_fields"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"body"</span><span class="p">,</span> <span class="s2">"request_body"</span><span class="p">,</span> <span class="s2">"payload"</span><span class="p">],</span>
+            <span class="s2">"allowed_fields"</span><span class="p">:</span> <span class="p">[],</span>
         <span class="p">},</span>
-        <span class="s2">&quot;string_truncate&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;max_string_length&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+        <span class="s2">"string_truncate"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"max_string_length"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
         <span class="p">},</span>
     <span class="p">},</span>
 <span class="p">)</span>
@@ -420,12 +420,12 @@
 <p>Control the order redactors are applied:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;redactors&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;field_mask&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;regex_mask&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;url_credentials&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;field_blocker&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;string_truncate&quot;</span><span class="p">,</span>
+        <span class="s2">"redactors"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"field_mask"</span><span class="p">,</span>
+            <span class="s2">"regex_mask"</span><span class="p">,</span>
+            <span class="s2">"url_credentials"</span><span class="p">,</span>
+            <span class="s2">"field_blocker"</span><span class="p">,</span>
+            <span class="s2">"string_truncate"</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">}</span>
 <span class="p">)</span>
@@ -445,8 +445,8 @@
 <p>Set limits to prevent performance issues:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;redaction_max_depth&quot;</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
-        <span class="s2">&quot;redaction_max_keys_scanned&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+        <span class="s2">"redaction_max_depth"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+        <span class="s2">"redaction_max_keys_scanned"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
@@ -457,18 +457,18 @@
 <h2>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
 <p>Configure redaction via environment:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable specific redactors</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__REDACTORS</span><span class="o">=</span><span class="s1">&#39;[&quot;field_mask&quot;, &quot;regex_mask&quot;, &quot;url_credentials&quot;, &quot;field_blocker&quot;, &quot;string_truncate&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__REDACTORS</span><span class="o">=</span><span class="s1">'["field_mask", "regex_mask", "url_credentials", "field_blocker", "string_truncate"]'</span>
 
 <span class="c1"># Configure field mask</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_MASK__FIELDS_TO_MASK</span><span class="o">=</span><span class="s1">&#39;[&quot;password&quot;, &quot;api_key&quot;]&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_MASK__MASK_STRING</span><span class="o">=</span><span class="s1">&#39;[REDACTED]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_MASK__FIELDS_TO_MASK</span><span class="o">=</span><span class="s1">'["password", "api_key"]'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_MASK__MASK_STRING</span><span class="o">=</span><span class="s1">'[REDACTED]'</span>
 
 <span class="c1"># Configure regex mask</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__REGEX_MASK__PATTERNS</span><span class="o">=</span><span class="s1">&#39;[&quot;(?i).*secret.*&quot;, &quot;(?i).*token.*&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__REGEX_MASK__PATTERNS</span><span class="o">=</span><span class="s1">'["(?i).*secret.*", "(?i).*token.*"]'</span>
 
 <span class="c1"># Configure field blocker</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_BLOCKER__BLOCKED_FIELDS</span><span class="o">=</span><span class="s1">&#39;[&quot;body&quot;, &quot;request_body&quot;, &quot;payload&quot;]&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_BLOCKER__REPLACEMENT</span><span class="o">=</span><span class="s1">&#39;[BLOCKED]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_BLOCKER__BLOCKED_FIELDS</span><span class="o">=</span><span class="s1">'["body", "request_body", "payload"]'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__FIELD_BLOCKER__REPLACEMENT</span><span class="o">=</span><span class="s1">'[BLOCKED]'</span>
 
 <span class="c1"># Configure string truncate</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_REDACTOR_CONFIG__STRING_TRUNCATE__MAX_STRING_LENGTH</span><span class="o">=</span><span class="m">1000</span>
@@ -543,12 +543,12 @@
 <p>URL credential redaction is enabled by default. To disable all redaction:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Via Settings</span>
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;redactors&quot;</span><span class="p">:</span> <span class="p">[]},</span>  <span class="c1"># Empty list disables all</span>
+    <span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">"redactors"</span><span class="p">:</span> <span class="p">[]},</span>  <span class="c1"># Empty list disables all</span>
 <span class="p">)</span>
 
 <span class="c1"># Or disable the redactors stage entirely</span>
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;enable_redactors&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="n">core</span><span class="o">=</span><span class="p">{</span><span class="s2">"enable_redactors"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -563,9 +563,9 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>  <span class="c1"># Includes CREDENTIALS</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>  <span class="c1"># Add HIPAA protection</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;internal_id&quot;</span><span class="p">])</span>  <span class="c1"># Add custom fields</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>  <span class="c1"># Includes CREDENTIALS</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>  <span class="c1"># Add HIPAA protection</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"internal_id"</span><span class="p">])</span>  <span class="c1"># Add custom fields</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -583,10 +583,10 @@
 <h3>Safe Patterns<a class="headerlink" href="#safe-patterns" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># These are safe and accepted</span>
 <span class="n">patterns</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="sa">r</span><span class="s2">&quot;user\.email&quot;</span><span class="p">,</span>              <span class="c1"># Literal path</span>
-    <span class="sa">r</span><span class="s2">&quot;user\..*\.secret&quot;</span><span class="p">,</span>         <span class="c1"># Simple wildcard</span>
-    <span class="sa">r</span><span class="s2">&quot;request\.headers\.[^.]+&quot;</span><span class="p">,</span>  <span class="c1"># Character class</span>
-    <span class="sa">r</span><span class="s2">&quot;(password|secret|token)&quot;</span><span class="p">,</span>  <span class="c1"># Alternation without quantifier</span>
+    <span class="sa">r</span><span class="s2">"user\.email"</span><span class="p">,</span>              <span class="c1"># Literal path</span>
+    <span class="sa">r</span><span class="s2">"user\..*\.secret"</span><span class="p">,</span>         <span class="c1"># Simple wildcard</span>
+    <span class="sa">r</span><span class="s2">"request\.headers\.[^.]+"</span><span class="p">,</span>  <span class="c1"># Character class</span>
+    <span class="sa">r</span><span class="s2">"(password|secret|token)"</span><span class="p">,</span>  <span class="c1"># Alternation without quantifier</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -595,9 +595,9 @@
 <h3>Patterns to Avoid<a class="headerlink" href="#patterns-to-avoid" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># These are rejected by default</span>
 <span class="n">patterns</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="sa">r</span><span class="s2">&quot;(a+)+&quot;</span><span class="p">,</span>           <span class="c1"># Nested quantifiers - exponential backtracking</span>
-    <span class="sa">r</span><span class="s2">&quot;(a|aa)+&quot;</span><span class="p">,</span>         <span class="c1"># Overlapping alternation - exponential backtracking</span>
-    <span class="sa">r</span><span class="s2">&quot;(.*a){10,}&quot;</span><span class="p">,</span>      <span class="c1"># Wildcard in repetition - exponential backtracking</span>
+    <span class="sa">r</span><span class="s2">"(a+)+"</span><span class="p">,</span>           <span class="c1"># Nested quantifiers - exponential backtracking</span>
+    <span class="sa">r</span><span class="s2">"(a|aa)+"</span><span class="p">,</span>         <span class="c1"># Overlapping alternation - exponential backtracking</span>
+    <span class="sa">r</span><span class="s2">"(.*a){10,}"</span><span class="p">,</span>      <span class="c1"># Wildcard in repetition - exponential backtracking</span>
 <span class="p">]</span>
 </pre></div>
 </div>
@@ -608,7 +608,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegexMaskConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">RegexMaskConfig</span><span class="p">(</span>
-    <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">&quot;(complex|pattern)+&quot;</span><span class="p">],</span>
+    <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="sa">r</span><span class="s2">"(complex|pattern)+"</span><span class="p">],</span>
     <span class="n">allow_unsafe_patterns</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Bypasses ReDoS validation</span>
 <span class="p">)</span>
 </pre></div>
@@ -645,7 +645,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

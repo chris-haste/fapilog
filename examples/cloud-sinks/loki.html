@@ -238,17 +238,17 @@
 <section id="quick-start">
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">3100</span>:3100<span class="w"> </span>grafana/loki:latest
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">&#39;[&quot;loki&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">'["loki"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_LOKI__URL</span><span class="o">=</span>http://localhost:3100
-python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;&#39;PY&#39;</span>
+python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
 <span class="s">from fapilog import get_logger</span>
 <span class="s">logger = get_logger()</span>
-<span class="s">logger.info(&quot;hello loki&quot;, component=&quot;demo&quot;)</span>
+<span class="s">logger.info("hello loki", component="demo")</span>
 <span class="s">PY</span>
 </pre></div>
 </div>
 <p>Query:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-G<span class="w"> </span>http://localhost:3100/loki/api/v1/query<span class="w"> </span>--data-urlencode<span class="w"> </span><span class="s1">&#39;query={service=&quot;fapilog&quot;}&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-G<span class="w"> </span>http://localhost:3100/loki/api/v1/query<span class="w"> </span>--data-urlencode<span class="w"> </span><span class="s1">'query={service="fapilog"}'</span>
 </pre></div>
 </div>
 <p>See <code class="docutils literal notranslate"><span class="pre">docs/plugins/sinks/loki.md</span></code> for full configuration and <code class="docutils literal notranslate"><span class="pre">examples/loki_logging</span></code> for a complete FastAPI + Docker Compose setup.</p>
@@ -272,7 +272,7 @@ python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;&
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

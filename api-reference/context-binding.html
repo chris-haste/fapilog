@@ -244,8 +244,8 @@
 <section id="example-sync">
 <h3>Example (sync)<a class="headerlink" href="#example-sync" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-123&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;user-456&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request started&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-123"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"user-456"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request started"</span><span class="p">)</span>
 <span class="c1"># Output will include request_id and user_id</span>
 </pre></div>
 </div>
@@ -253,8 +253,8 @@
 <section id="example-async">
 <h3>Example (async)<a class="headerlink" href="#example-async" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">runtime_async</span><span class="p">()</span> <span class="k">as</span> <span class="n">logger</span><span class="p">:</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">job_id</span><span class="o">=</span><span class="s2">&quot;job-9&quot;</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Job queued&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">job_id</span><span class="o">=</span><span class="s2">"job-9"</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Job queued"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -267,25 +267,25 @@
 <p>Remove specific keys from the bound context for the current task/thread. Returns the logger instance for method chaining.</p>
 <section id="example">
 <h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-123&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;user-456&quot;</span><span class="p">,</span> <span class="n">temp_flag</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">unbind</span><span class="p">(</span><span class="s2">&quot;temp_flag&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Context now only has request_id&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-123"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"user-456"</span><span class="p">,</span> <span class="n">temp_flag</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">unbind</span><span class="p">(</span><span class="s2">"temp_flag"</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Context now only has request_id"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="clear-context-clear-context">
-<h2>clear_context {#clear_context}<a class="headerlink" href="#clear-context-clear-context" title="Link to this heading"></a></h2>
+<span id="clear_context-clear_context"></span><h2>clear_context {#clear_context}<a class="headerlink" href="#clear-context-clear-context" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">clear_context</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </pre></div>
 </div>
 <p>Remove all bound context values for the current task/thread.</p>
 <section id="id1">
-<h3>Example<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-123&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;With context&quot;</span><span class="p">)</span>
+<span id="example-1"></span><h3>Example<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-123"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"With context"</span><span class="p">)</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">clear_context</span><span class="p">()</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Context cleared&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Context cleared"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -297,12 +297,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">runtime_async</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">child</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">logger</span><span class="p">):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> started&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> started"</span><span class="p">)</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">runtime_async</span><span class="p">()</span> <span class="k">as</span> <span class="n">logger</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-123&quot;</span><span class="p">)</span>
-        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">child</span><span class="p">(</span><span class="s2">&quot;task1&quot;</span><span class="p">,</span> <span class="n">logger</span><span class="p">),</span> <span class="n">child</span><span class="p">(</span><span class="s2">&quot;task2&quot;</span><span class="p">,</span> <span class="n">logger</span><span class="p">))</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-123"</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">child</span><span class="p">(</span><span class="s2">"task1"</span><span class="p">,</span> <span class="n">logger</span><span class="p">),</span> <span class="n">child</span><span class="p">(</span><span class="s2">"task2"</span><span class="p">,</span> <span class="n">logger</span><span class="p">))</span>
 
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </pre></div>
@@ -329,7 +329,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

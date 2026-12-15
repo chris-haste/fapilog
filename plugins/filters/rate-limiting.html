@@ -238,7 +238,7 @@
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;rate_limit&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"rate_limit"</span><span class="p p-Indicator">]</span>
 <span class="nt">filter_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">rate_limit</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
@@ -257,7 +257,7 @@
 </ul>
 </section>
 <section id="health-diagnostics">
-<h2>Health &amp; diagnostics<a class="headerlink" href="#health-diagnostics" title="Link to this heading"></a></h2>
+<span id="health--diagnostics"></span><h2>Health &amp; diagnostics<a class="headerlink" href="#health-diagnostics" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">health_check()</span></code> returns <code class="docutils literal notranslate"><span class="pre">False</span></code> when tracked keys exceed 90% of <code class="docutils literal notranslate"><span class="pre">max_keys</span></code> and emits a diagnostic warning.</p></li>
 <li><p>Gauge <code class="docutils literal notranslate"><span class="pre">fapilog_rate_limit_keys_tracked</span></code> reports current bucket count when metrics are enabled.</p></li>
@@ -283,7 +283,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

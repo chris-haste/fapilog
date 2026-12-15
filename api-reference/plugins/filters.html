@@ -246,7 +246,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.plugins.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseFilter</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyFilter</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my-filter&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my-filter"</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">pass</span>
@@ -255,7 +255,7 @@
         <span class="k">pass</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;level&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;DEBUG&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"level"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"DEBUG"</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># Drop DEBUG events</span>
         <span class="k">return</span> <span class="n">event</span>
 
@@ -313,8 +313,8 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;level&quot;</span><span class="p">],</span>
-    <span class="n">filter_config__level</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min_level&quot;</span><span class="p">:</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">}},</span>
+    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"level"</span><span class="p">],</span>
+    <span class="n">filter_config__level</span><span class="o">=</span><span class="p">{</span><span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min_level"</span><span class="p">:</span> <span class="s2">"WARNING"</span><span class="p">}},</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -323,13 +323,13 @@
 <h3>Sampling Filter<a class="headerlink" href="#sampling-filter" title="Link to this heading"></a></h3>
 <p>Keep a percentage of events randomly:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sampling&quot;</span><span class="p">],</span>
-    <span class="n">filter_config__sampling</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">}},</span>  <span class="c1"># Keep 25%</span>
+    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"sampling"</span><span class="p">],</span>
+    <span class="n">filter_config__sampling</span><span class="o">=</span><span class="p">{</span><span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sample_rate"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">}},</span>  <span class="c1"># Keep 25%</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>Environment variable:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">&#39;[&quot;sampling&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">'["sampling"]'</span>
 </pre></div>
 </div>
 </section>
@@ -337,12 +337,12 @@
 <h3>Rate Limit Filter<a class="headerlink" href="#rate-limit-filter" title="Link to this heading"></a></h3>
 <p>Token bucket rate limiting:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;rate_limit&quot;</span><span class="p">],</span>
+    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"rate_limit"</span><span class="p">],</span>
     <span class="n">filter_config__rate_limit</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;rate&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>           <span class="c1"># tokens per second</span>
-            <span class="s2">&quot;burst&quot;</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>          <span class="c1"># max burst capacity</span>
-            <span class="s2">&quot;key_field&quot;</span><span class="p">:</span> <span class="s2">&quot;user_id&quot;</span> <span class="c1"># optional per-key limiting</span>
+        <span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"rate"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>           <span class="c1"># tokens per second</span>
+            <span class="s2">"burst"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>          <span class="c1"># max burst capacity</span>
+            <span class="s2">"key_field"</span><span class="p">:</span> <span class="s2">"user_id"</span> <span class="c1"># optional per-key limiting</span>
         <span class="p">}</span>
     <span class="p">},</span>
 <span class="p">)</span>
@@ -353,11 +353,11 @@
 <h3>Adaptive Sampling Filter<a class="headerlink" href="#adaptive-sampling-filter" title="Link to this heading"></a></h3>
 <p>Dynamically adjusts sample rate based on event volume:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;adaptive_sampling&quot;</span><span class="p">],</span>
+    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"adaptive_sampling"</span><span class="p">],</span>
     <span class="n">filter_config__adaptive_sampling</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;target_rate&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>    <span class="c1"># target events/second</span>
-            <span class="s2">&quot;window_seconds&quot;</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>  <span class="c1"># measurement window</span>
+        <span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"target_rate"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>    <span class="c1"># target events/second</span>
+            <span class="s2">"window_seconds"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>  <span class="c1"># measurement window</span>
         <span class="p">}</span>
     <span class="p">},</span>
 <span class="p">)</span>
@@ -368,11 +368,11 @@
 <h3>Trace Sampling Filter<a class="headerlink" href="#trace-sampling-filter" title="Link to this heading"></a></h3>
 <p>Sample events based on trace context (for distributed tracing integration):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;trace_sampling&quot;</span><span class="p">],</span>
+    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"trace_sampling"</span><span class="p">],</span>
     <span class="n">filter_config__trace_sampling</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>         <span class="c1"># base sample rate</span>
-            <span class="s2">&quot;honor_parent_decision&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># respect upstream sampling</span>
+        <span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"sample_rate"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>         <span class="c1"># base sample rate</span>
+            <span class="s2">"honor_parent_decision"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># respect upstream sampling</span>
         <span class="p">}</span>
     <span class="p">},</span>
 <span class="p">)</span>
@@ -383,11 +383,11 @@
 <h3>First Occurrence Filter<a class="headerlink" href="#first-occurrence-filter" title="Link to this heading"></a></h3>
 <p>Track unique message patterns, optionally limiting repeats:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;first_occurrence&quot;</span><span class="p">],</span>
+    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"first_occurrence"</span><span class="p">],</span>
     <span class="n">filter_config__first_occurrence</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;max_occurrences&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>      <span class="c1"># only log first occurrence</span>
-            <span class="s2">&quot;window_seconds&quot;</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>     <span class="c1"># reset tracking after 5 minutes</span>
+        <span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"max_occurrences"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>      <span class="c1"># only log first occurrence</span>
+            <span class="s2">"window_seconds"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>     <span class="c1"># reset tracking after 5 minutes</span>
         <span class="p">}</span>
     <span class="p">},</span>
 <span class="p">)</span>
@@ -399,7 +399,7 @@
 <h2>Filter Order<a class="headerlink" href="#filter-order" title="Link to this heading"></a></h2>
 <p>Filters run in the order specified in <code class="docutils literal notranslate"><span class="pre">core.filters</span></code>. Earlier filters can drop events before later filters see them:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;level&quot;</span><span class="p">,</span> <span class="s2">&quot;rate_limit&quot;</span><span class="p">,</span> <span class="s2">&quot;sampling&quot;</span><span class="p">],</span>
+    <span class="n">core__filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"level"</span><span class="p">,</span> <span class="s2">"rate_limit"</span><span class="p">,</span> <span class="s2">"sampling"</span><span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -439,7 +439,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

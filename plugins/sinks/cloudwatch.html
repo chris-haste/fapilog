@@ -237,7 +237,7 @@
 <p>Send structured logs to AWS CloudWatch Logs using the built-in <code class="docutils literal notranslate"><span class="pre">cloudwatch</span></code> sink.</p>
 <section id="installation">
 <h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;fapilog[aws]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"fapilog[aws]"</span>
 </pre></div>
 </div>
 </section>
@@ -246,10 +246,10 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">sinks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">]</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">log_group_name</span> <span class="o">=</span> <span class="s2">&quot;/myapp/prod&quot;</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">log_stream_name</span> <span class="o">=</span> <span class="s2">&quot;web-1&quot;</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="s2">&quot;us-east-1&quot;</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">sinks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">log_group_name</span> <span class="o">=</span> <span class="s2">"/myapp/prod"</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">log_stream_name</span> <span class="o">=</span> <span class="s2">"web-1"</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">region</span> <span class="o">=</span> <span class="s2">"us-east-1"</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">batch_timeout_seconds</span> <span class="o">=</span> <span class="mf">5.0</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">sink_config</span><span class="o">.</span><span class="n">cloudwatch</span><span class="o">.</span><span class="n">max_retries</span> <span class="o">=</span> <span class="mi">3</span>
@@ -257,7 +257,7 @@
 </pre></div>
 </div>
 <p>Environment shortcuts (<code class="docutils literal notranslate"><span class="pre">FAPILOG_CLOUDWATCH__*</span></code>) are supported:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">&#39;[&quot;cloudwatch&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">'["cloudwatch"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CLOUDWATCH__LOG_GROUP_NAME</span><span class="o">=</span>/myapp/prod
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CLOUDWATCH__LOG_STREAM_NAME</span><span class="o">=</span>web-1
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CLOUDWATCH__REGION</span><span class="o">=</span>us-east-1
@@ -280,17 +280,17 @@
 <h2>IAM permissions<a class="headerlink" href="#iam-permissions" title="Link to this heading"></a></h2>
 <p>Minimum permissions for a single log group:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;Version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2012-10-17&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;Statement&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;Effect&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Allow&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;Action&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;logs:CreateLogGroup&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;logs:CreateLogStream&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;logs:PutLogEvents&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;logs:DescribeLogStreams&quot;</span>
+<span class="w">      </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"logs:CreateLogGroup"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"logs:CreateLogStream"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"logs:PutLogEvents"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"logs:DescribeLogStreams"</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">&quot;Resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arn:aws:logs:*:*:log-group:/myapp/*&quot;</span>
+<span class="w">      </span><span class="nt">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:logs:*:*:log-group:/myapp/*"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
@@ -338,7 +338,7 @@ uvicorn<span class="w"> </span>main:app<span class="w"> </span>--reload
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

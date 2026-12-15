@@ -239,7 +239,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSink</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MySink</span><span class="p">(</span><span class="n">BaseSink</span><span class="p">):</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my_sink&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my_sink"</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="o">...</span>
@@ -329,7 +329,7 @@
 
 <span class="n">sink</span> <span class="o">=</span> <span class="n">HttpSink</span><span class="p">(</span>
     <span class="n">HttpSinkConfig</span><span class="p">(</span>
-        <span class="n">endpoint</span><span class="o">=</span><span class="s2">&quot;https://logs.example.com/ingest&quot;</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="o">=</span><span class="s2">"https://logs.example.com/ingest"</span><span class="p">,</span>
         <span class="n">batch_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
         <span class="n">batch_timeout_seconds</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
         <span class="n">batch_format</span><span class="o">=</span><span class="n">BatchFormat</span><span class="o">.</span><span class="n">NDJSON</span><span class="p">,</span>
@@ -348,12 +348,12 @@
 <p>Sinks are discovered via entry points when plugin discovery is enabled. You can also wire custom sinks programmatically by passing them into the container/settings before creating a logger.</p>
 </section>
 <section id="optional-write-serialized-fast-path">
-<h2>Optional: write_serialized fast path<a class="headerlink" href="#optional-write-serialized-fast-path" title="Link to this heading"></a></h2>
+<span id="optional-write_serialized-fast-path"></span><h2>Optional: write_serialized fast path<a class="headerlink" href="#optional-write-serialized-fast-path" title="Link to this heading"></a></h2>
 <p>For sinks that operate on bytes (files, sockets, HTTP), implement <code class="docutils literal notranslate"><span class="pre">write_serialized()</span></code> to accept a pre-serialized payload and avoid redundant JSON encoding when <code class="docutils literal notranslate"><span class="pre">Settings.core.serialize_in_flush=True</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.core.serialization</span><span class="w"> </span><span class="kn">import</span> <span class="n">SerializedView</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyFastSink</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my_fast_sink&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my_fast_sink"</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># Fallback path: serialize yourself</span>
@@ -373,7 +373,7 @@
 </ul>
 <p>If <code class="docutils literal notranslate"><span class="pre">write_serialized</span></code> is absent, fapilog automatically calls <code class="docutils literal notranslate"><span class="pre">write()</span></code> instead. The <code class="docutils literal notranslate"><span class="pre">SerializedView</span></code> wrapper exposes a memoryview via <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">__bytes__</span></code> for convenience; treat it as read-only.</p>
 <section id="error-handling-in-write-serialized">
-<h3>Error handling in write_serialized<a class="headerlink" href="#error-handling-in-write-serialized" title="Link to this heading"></a></h3>
+<span id="error-handling-in-write_serialized"></span><h3>Error handling in write_serialized<a class="headerlink" href="#error-handling-in-write-serialized" title="Link to this heading"></a></h3>
 <p><strong>Important:</strong> <code class="docutils literal notranslate"><span class="pre">write_serialized</span></code> must handle deserialization errors correctly to avoid silent data loss. Never replace invalid data with placeholder values like <code class="docutils literal notranslate"><span class="pre">{&quot;message&quot;:</span> <span class="pre">&quot;fallback&quot;}</span></code>.</p>
 <p><strong>Required pattern:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -382,19 +382,19 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.core.serialization</span><span class="w"> </span><span class="kn">import</span> <span class="n">SerializedView</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">write_serialized</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">:</span> <span class="n">SerializedView</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fast path for pre-serialized payloads.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Fast path for pre-serialized payloads."""</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
     <span class="k">except</span> <span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">,</span> <span class="ne">UnicodeDecodeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
         <span class="n">warn</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">-sink&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;write_serialized deserialization failed&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">-sink"</span><span class="p">,</span>
+            <span class="s2">"write_serialized deserialization failed"</span><span class="p">,</span>
             <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">),</span>
             <span class="n">data_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">data</span><span class="p">),</span>
-            <span class="n">_rate_limit_key</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">-sink-deserialize&quot;</span><span class="p">,</span>
+            <span class="n">_rate_limit_key</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">-sink-deserialize"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">raise</span> <span class="n">SinkWriteError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Failed to deserialize payload in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.write_serialized&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Failed to deserialize payload in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.write_serialized"</span><span class="p">,</span>
             <span class="n">sink_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
             <span class="n">cause</span><span class="o">=</span><span class="n">exc</span><span class="p">,</span>
         <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
@@ -430,7 +430,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

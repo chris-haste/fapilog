@@ -247,10 +247,10 @@
 <section id="example">
 <h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># sync</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Processing user&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;123&quot;</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;preflight&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Processing user"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"123"</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">"preflight"</span><span class="p">)</span>
 
 <span class="c1"># async</span>
-<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Processing user&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;123&quot;</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;preflight&quot;</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Processing user"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"123"</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">"preflight"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -263,9 +263,9 @@
 </div>
 <p>Log application or business events.</p>
 <section id="id1">
-<h3>Example<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User logged in&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;abc-123&quot;</span><span class="p">,</span> <span class="n">ip</span><span class="o">=</span><span class="s2">&quot;192.168.1.100&quot;</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Job completed&quot;</span><span class="p">,</span> <span class="n">job_id</span><span class="o">=</span><span class="s2">&quot;job-42&quot;</span><span class="p">,</span> <span class="n">duration_ms</span><span class="o">=</span><span class="mi">87</span><span class="p">)</span>
+<span id="example-1"></span><h3>Example<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User logged in"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"abc-123"</span><span class="p">,</span> <span class="n">ip</span><span class="o">=</span><span class="s2">"192.168.1.100"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Job completed"</span><span class="p">,</span> <span class="n">job_id</span><span class="o">=</span><span class="s2">"job-42"</span><span class="p">,</span> <span class="n">duration_ms</span><span class="o">=</span><span class="mi">87</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -278,8 +278,8 @@
 </div>
 <p>Log potentially problematic situations.</p>
 <section id="id2">
-<h3>Example<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Slow dependency&quot;</span><span class="p">,</span> <span class="n">dependency</span><span class="o">=</span><span class="s2">&quot;postgres&quot;</span><span class="p">,</span> <span class="n">latency_ms</span><span class="o">=</span><span class="mi">1200</span><span class="p">)</span>
+<span id="example-2"></span><h3>Example<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Slow dependency"</span><span class="p">,</span> <span class="n">dependency</span><span class="o">=</span><span class="s2">"postgres"</span><span class="p">,</span> <span class="n">latency_ms</span><span class="o">=</span><span class="mi">1200</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -292,11 +292,11 @@
 </div>
 <p>Log errors. Pass <code class="docutils literal notranslate"><span class="pre">exc_info=True</span></code> to include the current exception or <code class="docutils literal notranslate"><span class="pre">exc=&lt;exception&gt;</span></code> to serialize a specific one.</p>
 <section id="id3">
-<h3>Example<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<span id="example-3"></span><h3>Example<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="n">do_work</span><span class="p">()</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Work failed&quot;</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Work failed"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -309,26 +309,26 @@
 </div>
 <p>Log critical errors. CRITICAL indicates a severe error that may cause the application to abort. Use for unrecoverable failures requiring immediate attention.</p>
 <section id="id4">
-<h3>Example<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">critical</span><span class="p">(</span><span class="s2">&quot;Database connection lost&quot;</span><span class="p">,</span> <span class="n">db_host</span><span class="o">=</span><span class="s2">&quot;prod-db&quot;</span><span class="p">,</span> <span class="n">retry_count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">critical</span><span class="p">(</span><span class="s2">&quot;System failure&quot;</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">&quot;auth&quot;</span><span class="p">,</span> <span class="n">error_code</span><span class="o">=</span><span class="s2">&quot;AUTH_001&quot;</span><span class="p">)</span>
+<span id="example-4"></span><h3>Example<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">critical</span><span class="p">(</span><span class="s2">"Database connection lost"</span><span class="p">,</span> <span class="n">db_host</span><span class="o">=</span><span class="s2">"prod-db"</span><span class="p">,</span> <span class="n">retry_count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">critical</span><span class="p">(</span><span class="s2">"System failure"</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"auth"</span><span class="p">,</span> <span class="n">error_code</span><span class="o">=</span><span class="s2">"AUTH_001"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="exception-exception">
 <h2>exception {#exception}<a class="headerlink" href="#exception-exception" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">metadata</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
-<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">metadata</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="o">**</span><span class="n">metadata</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="o">**</span><span class="n">metadata</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </pre></div>
 </div>
 <p>Convenience for <code class="docutils literal notranslate"><span class="pre">error(...,</span> <span class="pre">exc_info=True)</span></code> inside an exception handler.</p>
 <section id="id5">
-<h3>Example<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<span id="example-5"></span><h3>Example<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="k">await</span> <span class="n">process</span><span class="p">()</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">&quot;Process crashed&quot;</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-1&quot;</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">async_logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"Process crashed"</span><span class="p">,</span> <span class="n">request_id</span><span class="o">=</span><span class="s2">"req-1"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -342,11 +342,11 @@
 </div>
 <p>Context is stored per task/thread and merged into every log call until cleared.</p>
 <section id="id6">
-<h3>Example<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-123&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;user-7&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request started&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">unbind</span><span class="p">(</span><span class="s2">&quot;user_id&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Still has request_id&quot;</span><span class="p">)</span>
+<span id="example-6"></span><h3>Example<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-123"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"user-7"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request started"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">unbind</span><span class="p">(</span><span class="s2">"user_id"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Still has request_id"</span><span class="p">)</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">clear_context</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -380,7 +380,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

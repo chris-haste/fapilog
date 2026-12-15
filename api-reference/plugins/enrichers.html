@@ -246,7 +246,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.plugins.enrichers</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseEnricher</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyEnricher</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my-enricher&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my-enricher"</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">pass</span>
@@ -255,7 +255,7 @@
         <span class="k">pass</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">enrich</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;custom_field&quot;</span><span class="p">:</span> <span class="s2">&quot;value&quot;</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"custom_field"</span><span class="p">:</span> <span class="s2">"value"</span><span class="p">}</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">True</span>
@@ -328,12 +328,12 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
-    <span class="n">core__enrichers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;runtime_info&quot;</span><span class="p">,</span> <span class="s2">&quot;context_vars&quot;</span><span class="p">],</span>
+    <span class="n">core__enrichers</span><span class="o">=</span><span class="p">[</span><span class="s2">"runtime_info"</span><span class="p">,</span> <span class="s2">"context_vars"</span><span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>Or via environment variable:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__ENRICHERS</span><span class="o">=</span><span class="s1">&#39;[&quot;runtime_info&quot;, &quot;context_vars&quot;, &quot;kubernetes&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__ENRICHERS</span><span class="o">=</span><span class="s1">'["runtime_info", "context_vars", "kubernetes"]'</span>
 </pre></div>
 </div>
 </section>
@@ -343,7 +343,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.plugins.enrichers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeInfoEnricher</span>
 
 <span class="c1"># Disable an enricher by name</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">disable_enricher</span><span class="p">(</span><span class="s2">&quot;context_vars&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">disable_enricher</span><span class="p">(</span><span class="s2">"context_vars"</span><span class="p">)</span>
 
 <span class="c1"># Enable an enricher instance</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">enable_enricher</span><span class="p">(</span><span class="n">RuntimeInfoEnricher</span><span class="p">())</span>
@@ -370,7 +370,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

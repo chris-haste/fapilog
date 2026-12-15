@@ -232,7 +232,7 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="fastapi-asgi-integration">
-<h1>FastAPI / ASGI Integration<a class="headerlink" href="#fastapi-asgi-integration" title="Link to this heading"></a></h1>
+<span id="fastapi--asgi-integration"></span><h1>FastAPI / ASGI Integration<a class="headerlink" href="#fastapi-asgi-integration" title="Link to this heading"></a></h1>
 <p>For a complete, production-ready example with health checks, metrics, and graceful shutdown, see the <a class="reference external" href="https://github.com/chris-haste/fapilog/tree/main/examples/fastapi_production">FastAPI Production Template</a>.</p>
 <section id="fastapibuilder-recommended">
 <h2>FastAPIBuilder (Recommended)<a class="headerlink" href="#fastapibuilder-recommended" title="Link to this heading"></a></h2>
@@ -242,17 +242,17 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;fastapi&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;user-agent&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"fastapi"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"user-agent"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">sample_rate</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">root</span><span class="p">(</span><span class="n">logger</span><span class="o">=</span><span class="n">Depends</span><span class="p">(</span><span class="n">get_request_logger</span><span class="p">)):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request handled&quot;</span><span class="p">)</span>  <span class="c1"># request_id auto-included</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Hello World&quot;</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request handled"</span><span class="p">)</span>  <span class="c1"># request_id auto-included</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Hello World"</span><span class="p">}</span>
 </pre></div>
 </div>
 <section id="full-configuration-access">
@@ -260,17 +260,17 @@
 <p><code class="docutils literal notranslate"><span class="pre">FastAPIBuilder</span></code> extends <code class="docutils literal notranslate"><span class="pre">AsyncLoggerBuilder</span></code>, giving you access to all core configuration options:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;fastapi&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"fastapi"</span><span class="p">)</span>
         <span class="c1"># FastAPI-specific options</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">,</span> <span class="s2">&quot;/ready&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;user-agent&quot;</span><span class="p">,</span> <span class="s2">&quot;accept&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">,</span> <span class="s2">"/ready"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"user-agent"</span><span class="p">,</span> <span class="s2">"accept"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">sample_rate</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># Log 10% of requests</span>
         <span class="o">.</span><span class="n">log_errors_on_skip</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># Still log errors on skipped paths</span>
         <span class="c1"># Core fapilog options (inherited from AsyncLoggerBuilder)</span>
-        <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;DEBUG&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"DEBUG"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_backpressure</span><span class="p">(</span><span class="n">drop_on_full</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_sampling</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># Log-level sampling</span>
-        <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_queue_size</span><span class="p">(</span><span class="mi">50000</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -327,30 +327,30 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">setup_logging</span><span class="p">(</span>
-        <span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-        <span class="n">skip_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;/health&quot;</span><span class="p">],</span>
+        <span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
+        <span class="n">skip_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">"/health"</span><span class="p">],</span>
         <span class="n">sample_rate</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
         <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Sensitive headers redacted by default</span>
     <span class="p">)</span>
 <span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">root</span><span class="p">(</span><span class="n">logger</span><span class="o">=</span><span class="n">Depends</span><span class="p">(</span><span class="n">get_request_logger</span><span class="p">)):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request handled&quot;</span><span class="p">)</span>  <span class="c1"># request_id auto-included</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Hello World&quot;</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request handled"</span><span class="p">)</span>  <span class="c1"># request_id auto-included</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Hello World"</span><span class="p">}</span>
 </pre></div>
 </div>
 <section id="header-logging-with-setup-logging-deprecated">
-<h3>Header logging with setup_logging (Deprecated)<a class="headerlink" href="#header-logging-with-setup-logging-deprecated" title="Link to this heading"></a></h3>
+<span id="header-logging-with-setup_logging-deprecated"></span><h3>Header logging with setup_logging (Deprecated)<a class="headerlink" href="#header-logging-with-setup-logging-deprecated" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p><strong>Note:</strong> This section documents deprecated <code class="docutils literal notranslate"><span class="pre">setup_logging()</span></code> options. Use <code class="docutils literal notranslate"><span class="pre">FastAPIBuilder</span></code> with <code class="docutils literal notranslate"><span class="pre">.include_headers()</span></code> instead.</p>
 </div></blockquote>
 <p>The <code class="docutils literal notranslate"><span class="pre">setup_logging</span></code> one-liner supports the same header options as <code class="docutils literal notranslate"><span class="pre">LoggingMiddleware</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">setup_logging</span><span class="p">(</span>
-        <span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
+        <span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
         <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Enable header logging</span>
-        <span class="n">additional_redact_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;X-Internal-Token&quot;</span><span class="p">],</span>  <span class="c1"># Add to default redactions</span>
+        <span class="n">additional_redact_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"X-Internal-Token"</span><span class="p">],</span>  <span class="c1"># Add to default redactions</span>
     <span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
@@ -358,9 +358,9 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 <p>Or use allowlist mode to log only specific headers:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">setup_logging</span><span class="p">(</span>
-        <span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
+        <span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
         <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Content-Type&quot;</span><span class="p">,</span> <span class="s2">&quot;Accept&quot;</span><span class="p">,</span> <span class="s2">&quot;User-Agent&quot;</span><span class="p">],</span>  <span class="c1"># Only these headers</span>
+        <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="s2">"Accept"</span><span class="p">,</span> <span class="s2">"User-Agent"</span><span class="p">],</span>  <span class="c1"># Only these headers</span>
     <span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
@@ -370,7 +370,7 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.fastapi.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">RequestContextMiddleware</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.fastapi.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggingMiddleware</span>
 
-<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span><span class="n">lifespan</span><span class="o">=</span><span class="n">setup_logging</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span> <span class="n">auto_middleware</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span><span class="n">lifespan</span><span class="o">=</span><span class="n">setup_logging</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span> <span class="n">auto_middleware</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span><span class="n">RequestContextMiddleware</span><span class="p">)</span>
 <span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span><span class="n">LoggingMiddleware</span><span class="p">)</span>
 </pre></div>
@@ -378,7 +378,7 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 </section>
 </section>
 <section id="request-response-logging-middleware">
-<h2>Request/response logging middleware<a class="headerlink" href="#request-response-logging-middleware" title="Link to this heading"></a></h2>
+<span id="requestresponse-logging-middleware"></span><h2>Request/response logging middleware<a class="headerlink" href="#request-response-logging-middleware" title="Link to this heading"></a></h2>
 <p>Add the built-in middleware for automatic request/response logs with latency and status codes:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.fastapi.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">RequestContextMiddleware</span>
@@ -411,7 +411,7 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
     <span class="n">LoggingMiddleware</span><span class="p">,</span>
     <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">additional_redact_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;x-internal-token&quot;</span><span class="p">,</span> <span class="s2">&quot;x-secret-key&quot;</span><span class="p">],</span>
+    <span class="n">additional_redact_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"x-internal-token"</span><span class="p">,</span> <span class="s2">"x-secret-key"</span><span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -419,7 +419,7 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
     <span class="n">LoggingMiddleware</span><span class="p">,</span>
     <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;accept&quot;</span><span class="p">,</span> <span class="s2">&quot;user-agent&quot;</span><span class="p">],</span>
+    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"accept"</span><span class="p">,</span> <span class="s2">"user-agent"</span><span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -436,8 +436,8 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
     <span class="n">LoggingMiddleware</span><span class="p">,</span>
     <span class="n">sample_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
     <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">additional_redact_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;x-custom-secret&quot;</span><span class="p">],</span>
-    <span class="n">skip_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;/healthz&quot;</span><span class="p">],</span>
+    <span class="n">additional_redact_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"x-custom-secret"</span><span class="p">],</span>
+    <span class="n">skip_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">"/healthz"</span><span class="p">],</span>
     <span class="n">log_errors_on_skip</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Still log crashes on health endpoints</span>
 <span class="p">)</span>
 </pre></div>
@@ -453,10 +453,10 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/users/</span><span class="si">{user_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/users/</span><span class="si">{user_id}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">Depends</span><span class="p">(</span><span class="n">get_request_logger</span><span class="p">)):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User lookup&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">user_id</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User lookup"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"user_id"</span><span class="p">:</span> <span class="n">user_id</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -471,13 +471,13 @@ See the <a class="reference internal" href="../guides/fastapi-builder-migration.
 <section id="http-context-correlation">
 <h2>HTTP Context Correlation<a class="headerlink" href="#http-context-correlation" title="Link to this heading"></a></h2>
 <section id="how-request-id-works">
-<h3>How request_id Works<a class="headerlink" href="#how-request-id-works" title="Link to this heading"></a></h3>
+<span id="how-request_id-works"></span><h3>How request_id Works<a class="headerlink" href="#how-request-id-works" title="Link to this heading"></a></h3>
 <p>When using <code class="docutils literal notranslate"><span class="pre">RequestContextMiddleware</span></code>, every request gets a <code class="docutils literal notranslate"><span class="pre">request_id</span></code> that automatically flows through to all logs:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Request starts → RequestContextMiddleware sets request_id=&quot;abc-123&quot;
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Request starts → RequestContextMiddleware sets request_id="abc-123"
   ↓
-Your code logs: {&quot;message&quot;: &quot;Fetching user&quot;, &quot;request_id&quot;: &quot;abc-123&quot;, &quot;user_id&quot;: 42}
+Your code logs: {"message": "Fetching user", "request_id": "abc-123", "user_id": 42}
   ↓
-Request ends → LoggingMiddleware logs: {&quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/users/42&quot;, &quot;status&quot;: 200, &quot;request_id&quot;: &quot;abc-123&quot;}
+Request ends → LoggingMiddleware logs: {"method": "GET", "path": "/users/42", "status": 200, "request_id": "abc-123"}
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">request_id</span></code> correlates all logs to the request. Use it to:</p>
@@ -494,19 +494,19 @@ Request ends → LoggingMiddleware logs: {&quot;method&quot;: &quot;GET&quot;, &
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_async_logger</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;api&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"api"</span><span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">middleware</span><span class="p">(</span><span class="s2">&quot;http&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">middleware</span><span class="p">(</span><span class="s2">"http"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">bind_http_context</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">,</span> <span class="n">call_next</span><span class="p">):</span>
     <span class="c1"># Bind HTTP context for all logs during this request</span>
     <span class="k">with</span> <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">http_method</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">http_path</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">url</span><span class="o">.</span><span class="n">path</span><span class="p">):</span>
         <span class="k">return</span> <span class="k">await</span> <span class="n">call_next</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/users/</span><span class="si">{user_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/users/</span><span class="si">{user_id}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Fetching user&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
-    <span class="c1"># Log includes: http_method=&quot;GET&quot;, http_path=&quot;/users/42&quot;</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">user_id</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Fetching user"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
+    <span class="c1"># Log includes: http_method="GET", http_path="/users/42"</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"user_id"</span><span class="p">:</span> <span class="n">user_id</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -514,13 +514,13 @@ Request ends → LoggingMiddleware logs: {&quot;method&quot;: &quot;GET&quot;, &
 <h3>Querying Correlated Logs<a class="headerlink" href="#querying-correlated-logs" title="Link to this heading"></a></h3>
 <p>In your log aggregator (Loki, Elasticsearch, CloudWatch):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Find all logs for a specific request</span>
-<span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;abc-123&quot;</span>
+<span class="n">request_id</span><span class="o">=</span><span class="s2">"abc-123"</span>
 
 <span class="c1"># Find requests to a specific endpoint (completion logs)</span>
-<span class="n">message</span><span class="o">=</span><span class="s2">&quot;request_completed&quot;</span> <span class="n">AND</span> <span class="n">path</span><span class="o">=</span><span class="s2">&quot;/api/users/*&quot;</span>
+<span class="n">message</span><span class="o">=</span><span class="s2">"request_completed"</span> <span class="n">AND</span> <span class="n">path</span><span class="o">=</span><span class="s2">"/api/users/*"</span>
 
 <span class="c1"># Then drill into a specific request</span>
-<span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;&lt;id from above&gt;&quot;</span>
+<span class="n">request_id</span><span class="o">=</span><span class="s2">"&lt;id from above&gt;"</span>
 </pre></div>
 </div>
 </section>
@@ -565,30 +565,30 @@ Request ends → LoggingMiddleware logs: {&quot;method&quot;: &quot;GET&quot;, &
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;fastapi&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"fastapi"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">on_event</span><span class="p">(</span><span class="s2">&quot;startup&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">on_event</span><span class="p">(</span><span class="s2">"startup"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">capture_uvicorn_logs</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Route uvicorn logs through fapilog&#39;s pipeline.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Route uvicorn logs through fapilog's pipeline."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">fapilog</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span>
     <span class="n">enable_stdlib_bridge</span><span class="p">(</span>
         <span class="n">logger</span><span class="p">,</span>
         <span class="n">target_loggers</span><span class="o">=</span><span class="p">[</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;uvicorn&quot;</span><span class="p">),</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;uvicorn.access&quot;</span><span class="p">),</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;uvicorn.error&quot;</span><span class="p">),</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"uvicorn"</span><span class="p">),</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"uvicorn.access"</span><span class="p">),</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"uvicorn.error"</span><span class="p">),</span>
         <span class="p">],</span>
         <span class="n">remove_existing_handlers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Avoid duplicate output</span>
     <span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">root</span><span class="p">(</span><span class="n">logger</span><span class="o">=</span><span class="n">Depends</span><span class="p">(</span><span class="n">get_request_logger</span><span class="p">)):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request handled&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Hello&quot;</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request handled"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Hello"</span><span class="p">}</span>
 </pre></div>
 </div>
 <section id="what-gets-captured">
@@ -616,12 +616,12 @@ Request ends → LoggingMiddleware logs: {&quot;method&quot;: &quot;GET&quot;, &
 <h3>Captured Log Format<a class="headerlink" href="#captured-log-format" title="Link to this heading"></a></h3>
 <p>Uvicorn logs are enriched with origin metadata:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;127.0.0.1:52436 - \&quot;GET / HTTP/1.1\&quot; 200&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;stdlib_logger&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;uvicorn.access&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;h11_impl&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;h11_impl.py&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;_origin&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stdlib&quot;</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1:52436 - \"GET / HTTP/1.1\" 200"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INFO"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"stdlib_logger"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uvicorn.access"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"h11_impl"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"h11_impl.py"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"_origin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stdlib"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -632,16 +632,16 @@ Request ends → LoggingMiddleware logs: {&quot;method&quot;: &quot;GET&quot;, &
 <p>The same pattern works for other servers that use stdlib logging:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Hypercorn</span>
 <span class="n">enable_stdlib_bridge</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">target_loggers</span><span class="o">=</span><span class="p">[</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;hypercorn.access&quot;</span><span class="p">),</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;hypercorn.error&quot;</span><span class="p">),</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"hypercorn.access"</span><span class="p">),</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"hypercorn.error"</span><span class="p">),</span>
 <span class="p">])</span>
 
 <span class="c1"># Gunicorn (with uvicorn workers)</span>
 <span class="n">enable_stdlib_bridge</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">target_loggers</span><span class="o">=</span><span class="p">[</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;gunicorn&quot;</span><span class="p">),</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;gunicorn.access&quot;</span><span class="p">),</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;gunicorn.error&quot;</span><span class="p">),</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;uvicorn&quot;</span><span class="p">),</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"gunicorn"</span><span class="p">),</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"gunicorn.access"</span><span class="p">),</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"gunicorn.error"</span><span class="p">),</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"uvicorn"</span><span class="p">),</span>
 <span class="p">])</span>
 </pre></div>
 </div>
@@ -691,7 +691,7 @@ Request ends → LoggingMiddleware logs: {&quot;method&quot;: &quot;GET&quot;, &
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

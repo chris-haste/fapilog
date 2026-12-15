@@ -232,7 +232,7 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="schema-migration-guide-v1-0-to-v1-1">
-<h1>Schema Migration Guide: v1.0 to v1.1<a class="headerlink" href="#schema-migration-guide-v1-0-to-v1-1" title="Link to this heading"></a></h1>
+<span id="schema-migration-guide-v10-to-v11"></span><h1>Schema Migration Guide: v1.0 to v1.1<a class="headerlink" href="#schema-migration-guide-v1-0-to-v1-1" title="Link to this heading"></a></h1>
 <p>This guide documents the breaking changes in log schema v1.1 and how to update your code.</p>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
@@ -273,23 +273,23 @@
 <h3>New Semantic Groupings<a class="headerlink" href="#new-semantic-groupings" title="Link to this heading"></a></h3>
 <p>v1.1 organizes fields into three semantic groups:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="s2">&quot;timestamp&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>      <span class="c1"># RFC3339 UTC with Z suffix (e.g., &quot;2024-01-15T10:30:00.123Z&quot;)</span>
-    <span class="s2">&quot;level&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>          <span class="c1"># DEBUG, INFO, WARNING, ERROR, CRITICAL</span>
-    <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>        <span class="c1"># Human-readable log message</span>
-    <span class="s2">&quot;logger&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>         <span class="c1"># Logger name</span>
-    <span class="s2">&quot;context&quot;</span><span class="p">:</span> <span class="p">{</span>           <span class="c1"># Request/trace identifiers (WHO/WHAT)</span>
-        <span class="s2">&quot;message_id&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>             <span class="c1"># Always present - unique per log entry</span>
-        <span class="s2">&quot;correlation_id&quot;</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># Always present; None when unset</span>
-        <span class="s2">&quot;request_id&quot;</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s2">&quot;tenant_id&quot;</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s2">&quot;trace_id&quot;</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s2">&quot;span_id&quot;</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="s2">"timestamp"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>      <span class="c1"># RFC3339 UTC with Z suffix (e.g., "2024-01-15T10:30:00.123Z")</span>
+    <span class="s2">"level"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>          <span class="c1"># DEBUG, INFO, WARNING, ERROR, CRITICAL</span>
+    <span class="s2">"message"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>        <span class="c1"># Human-readable log message</span>
+    <span class="s2">"logger"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>         <span class="c1"># Logger name</span>
+    <span class="s2">"context"</span><span class="p">:</span> <span class="p">{</span>           <span class="c1"># Request/trace identifiers (WHO/WHAT)</span>
+        <span class="s2">"message_id"</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>             <span class="c1"># Always present - unique per log entry</span>
+        <span class="s2">"correlation_id"</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># Always present; None when unset</span>
+        <span class="s2">"request_id"</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"user_id"</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"tenant_id"</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"trace_id"</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"span_id"</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">},</span>
-    <span class="s2">&quot;diagnostics&quot;</span><span class="p">:</span> <span class="p">{</span>       <span class="c1"># Runtime/operational context (WHERE/system state)</span>
-        <span class="s2">&quot;exception&quot;</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="s2">"diagnostics"</span><span class="p">:</span> <span class="p">{</span>       <span class="c1"># Runtime/operational context (WHERE/system state)</span>
+        <span class="s2">"exception"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">}</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">},</span>
-    <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>         <span class="c1"># User-provided structured data</span>
+    <span class="s2">"data"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>         <span class="c1"># User-provided structured data</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -323,24 +323,24 @@
 <h3>Accessing Fields<a class="headerlink" href="#accessing-fields" title="Link to this heading"></a></h3>
 <p><strong>Before (v1.0):</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Access correlation_id</span>
-<span class="n">corr_id</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">&quot;correlation_id&quot;</span><span class="p">]</span>
+<span class="n">corr_id</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">"correlation_id"</span><span class="p">]</span>
 
 <span class="c1"># Access user data</span>
-<span class="n">user_data</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">&quot;metadata&quot;</span><span class="p">]</span>
+<span class="n">user_data</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span>
 
 <span class="c1"># Access exception info</span>
-<span class="n">error_type</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">&quot;metadata&quot;</span><span class="p">][</span><span class="s2">&quot;error.type&quot;</span><span class="p">]</span>
+<span class="n">error_type</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">][</span><span class="s2">"error.type"</span><span class="p">]</span>
 </pre></div>
 </div>
 <p><strong>After (v1.1):</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Access correlation_id</span>
-<span class="n">corr_id</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">&quot;context&quot;</span><span class="p">][</span><span class="s2">&quot;correlation_id&quot;</span><span class="p">]</span>
+<span class="n">corr_id</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">"context"</span><span class="p">][</span><span class="s2">"correlation_id"</span><span class="p">]</span>
 
 <span class="c1"># Access user data</span>
-<span class="n">user_data</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">&quot;data&quot;</span><span class="p">]</span>
+<span class="n">user_data</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span>
 
 <span class="c1"># Access exception info</span>
-<span class="n">error_type</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">&quot;diagnostics&quot;</span><span class="p">][</span><span class="s2">&quot;exception&quot;</span><span class="p">][</span><span class="s2">&quot;error.type&quot;</span><span class="p">]</span>
+<span class="n">error_type</span> <span class="o">=</span> <span class="n">event</span><span class="p">[</span><span class="s2">"diagnostics"</span><span class="p">][</span><span class="s2">"exception"</span><span class="p">][</span><span class="s2">"error.type"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -348,11 +348,11 @@
 <h3>Redactor Path Changes<a class="headerlink" href="#redactor-path-changes" title="Link to this heading"></a></h3>
 <p>Update redactor configurations to use new paths:</p>
 <p><strong>Before (v1.0):</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FieldMaskRedactor</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fields_to_mask&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;metadata.password&quot;</span><span class="p">]})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FieldMaskRedactor</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">"fields_to_mask"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"metadata.password"</span><span class="p">]})</span>
 </pre></div>
 </div>
 <p><strong>After (v1.1):</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FieldMaskRedactor</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fields_to_mask&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;data.password&quot;</span><span class="p">]})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FieldMaskRedactor</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">"fields_to_mask"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"data.password"</span><span class="p">]})</span>
 </pre></div>
 </div>
 </section>
@@ -419,7 +419,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

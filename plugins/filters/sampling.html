@@ -240,18 +240,18 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">get_logger</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sampling&quot;</span><span class="p">]</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">filter_config</span><span class="o">.</span><span class="n">sampling</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}}</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sampling"</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">filter_config</span><span class="o">.</span><span class="n">sampling</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"config"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sample_rate"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}}</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;kept with 20% probability&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"kept with 20% probability"</span><span class="p">)</span>
 </pre></div>
 </div>
 <section id="adaptive-sampling-adaptive-sampling">
-<h3>Adaptive sampling (<code class="docutils literal notranslate"><span class="pre">adaptive_sampling</span></code>)<a class="headerlink" href="#adaptive-sampling-adaptive-sampling" title="Link to this heading"></a></h3>
+<span id="adaptive-sampling-adaptive_sampling"></span><h3>Adaptive sampling (<code class="docutils literal notranslate"><span class="pre">adaptive_sampling</span></code>)<a class="headerlink" href="#adaptive-sampling-adaptive-sampling" title="Link to this heading"></a></h3>
 <p>Target a steady events-per-second rate and let the filter adjust up or down inside configured bounds.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;adaptive_sampling&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"adaptive_sampling"</span><span class="p p-Indicator">]</span>
 <span class="nt">filter_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">adaptive_sampling</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
@@ -260,33 +260,33 @@
 <span class="w">      </span><span class="nt">max_sample_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span><span class="w">   </span><span class="c1"># never oversample</span>
 <span class="w">      </span><span class="nt">window_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 <span class="w">      </span><span class="nt">smoothing_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span><span class="w">  </span><span class="c1"># how quickly to react</span>
-<span class="w">      </span><span class="nt">always_pass_levels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;ERROR&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;CRITICAL&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">always_pass_levels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"ERROR"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"CRITICAL"</span><span class="p p-Indicator">]</span>
 </pre></div>
 </div>
 </section>
 <section id="trace-aware-sampling-trace-sampling">
-<h3>Trace-aware sampling (<code class="docutils literal notranslate"><span class="pre">trace_sampling</span></code>)<a class="headerlink" href="#trace-aware-sampling-trace-sampling" title="Link to this heading"></a></h3>
+<span id="trace-aware-sampling-trace_sampling"></span><h3>Trace-aware sampling (<code class="docutils literal notranslate"><span class="pre">trace_sampling</span></code>)<a class="headerlink" href="#trace-aware-sampling-trace-sampling" title="Link to this heading"></a></h3>
 <p>Deterministically include or drop entire traces based on <code class="docutils literal notranslate"><span class="pre">trace_id</span></code>, with a random fallback when no trace context is present.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;trace_sampling&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"trace_sampling"</span><span class="p p-Indicator">]</span>
 <span class="nt">filter_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">trace_sampling</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">sample_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.15</span>
 <span class="w">      </span><span class="nt">trace_id_field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trace_id</span>
-<span class="w">      </span><span class="nt">always_pass_levels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;ERROR&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;CRITICAL&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">always_pass_levels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"ERROR"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"CRITICAL"</span><span class="p p-Indicator">]</span>
 </pre></div>
 </div>
 </section>
 <section id="first-occurrence-sampling-first-occurrence">
-<h3>First-occurrence sampling (<code class="docutils literal notranslate"><span class="pre">first_occurrence</span></code>)<a class="headerlink" href="#first-occurrence-sampling-first-occurrence" title="Link to this heading"></a></h3>
+<span id="first-occurrence-sampling-first_occurrence"></span><h3>First-occurrence sampling (<code class="docutils literal notranslate"><span class="pre">first_occurrence</span></code>)<a class="headerlink" href="#first-occurrence-sampling-first-occurrence" title="Link to this heading"></a></h3>
 <p>Ensure the first occurrence of a message (or custom key) always lands, then sample subsequent duplicates.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;first_occurrence&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"first_occurrence"</span><span class="p p-Indicator">]</span>
 <span class="nt">filter_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">first_occurrence</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">key_fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;message&quot;</span><span class="p p-Indicator">]</span><span class="w">    </span><span class="c1"># fields that define uniqueness</span>
+<span class="w">      </span><span class="nt">key_fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"message"</span><span class="p p-Indicator">]</span><span class="w">    </span><span class="c1"># fields that define uniqueness</span>
 <span class="w">      </span><span class="nt">window_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span><span class="w">         </span><span class="c1"># eviction window</span>
 <span class="w">      </span><span class="nt">max_keys</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span><span class="w">            </span><span class="c1"># bounded memory (LRU)</span>
 <span class="w">      </span><span class="nt">subsequent_sample_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">  </span><span class="c1"># drop later duplicates; &gt;0 to sample</span>
@@ -312,7 +312,7 @@
 </div>
 <p><strong>After (recommended):</strong></p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;sampling&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"sampling"</span><span class="p p-Indicator">]</span>
 <span class="nt">filter_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">sampling</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
@@ -321,7 +321,7 @@
 </div>
 <p>If you need adaptive behavior, swap the filter name and config:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;adaptive_sampling&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">filters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"adaptive_sampling"</span><span class="p p-Indicator">]</span>
 <span class="nt">filter_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">adaptive_sampling</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">config</span><span class="p">:</span>
@@ -350,7 +350,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

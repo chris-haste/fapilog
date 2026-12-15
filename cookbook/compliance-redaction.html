@@ -242,15 +242,15 @@
 <p><strong>Redaction works on structured data with predictable field names.</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># ✅ WORKS: Named fields are redacted</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User signup&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;john@example.com&quot;</span><span class="p">,</span> <span class="n">phone</span><span class="o">=</span><span class="s2">&quot;+1-555-1234&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;, &quot;phone&quot;: &quot;***&quot;}}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User signup"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"john@example.com"</span><span class="p">,</span> <span class="n">phone</span><span class="o">=</span><span class="s2">"+1-555-1234"</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"email": "***", "phone": "***"}}</span>
 
 <span class="c1"># ❌ FAILS: PII buried in a string is NOT redacted</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;User signed up: john@example.com, phone: +1-555-1234&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;message&quot;: &quot;User signed up: john@example.com, phone: +1-555-1234&quot;}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"User signed up: john@example.com, phone: +1-555-1234"</span><span class="p">)</span>
+<span class="c1"># Output: {"message": "User signed up: john@example.com, phone: +1-555-1234"}</span>
 </pre></div>
 </div>
 </section>
@@ -295,66 +295,66 @@
 <section id="what-does-not-get-redacted">
 <h2>What Does NOT Get Redacted<a class="headerlink" href="#what-does-not-get-redacted" title="Link to this heading"></a></h2>
 <section id="pii-in-message-strings">
-<h3>1. PII in Message Strings<a class="headerlink" href="#pii-in-message-strings" title="Link to this heading"></a></h3>
+<span id="1-pii-in-message-strings"></span><h3>1. PII in Message Strings<a class="headerlink" href="#pii-in-message-strings" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ BAD: PII in the message string</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Processing order for </span><span class="si">{</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;message&quot;: &quot;Processing order for john@example.com&quot;}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Processing order for </span><span class="si">{</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># Output: {"message": "Processing order for john@example.com"}</span>
 
 <span class="c1"># ✅ GOOD: PII in named fields</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Processing order&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;message&quot;: &quot;Processing order&quot;, &quot;data&quot;: {&quot;email&quot;: &quot;***&quot;}}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Processing order"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
+<span class="c1"># Output: {"message": "Processing order", "data": {"email": "***"}}</span>
 </pre></div>
 </div>
 </section>
 <section id="pii-in-arbitrarily-named-fields">
-<h3>2. PII in Arbitrarily-Named Fields<a class="headerlink" href="#pii-in-arbitrarily-named-fields" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ BAD: Field name doesn&#39;t match any preset pattern</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Support ticket&quot;</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">&quot;john@example.com&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;customer_contact&quot;: &quot;john@example.com&quot;}}</span>
+<span id="2-pii-in-arbitrarily-named-fields"></span><h3>2. PII in Arbitrarily-Named Fields<a class="headerlink" href="#pii-in-arbitrarily-named-fields" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ BAD: Field name doesn't match any preset pattern</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Support ticket"</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">"john@example.com"</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"customer_contact": "john@example.com"}}</span>
 
 <span class="c1"># ✅ GOOD: Use recognized field names</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Support ticket&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;john@example.com&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;}}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Support ticket"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"john@example.com"</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"email": "***"}}</span>
 
 <span class="c1"># ✅ ALSO GOOD: Add custom fields to cover your domain</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;customer_contact&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"customer_contact"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="pii-in-serialized-objects">
-<h3>3. PII in Serialized Objects<a class="headerlink" href="#pii-in-serialized-objects" title="Link to this heading"></a></h3>
+<span id="3-pii-in-serialized-objects"></span><h3>3. PII in Serialized Objects<a class="headerlink" href="#pii-in-serialized-objects" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ BAD: Serialized JSON string</span>
-<span class="n">user_json</span> <span class="o">=</span> <span class="s1">&#39;{&quot;email&quot;: &quot;john@example.com&quot;, &quot;ssn&quot;: &quot;123-45-6789&quot;}&#39;</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User data&quot;</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">user_json</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;payload&quot;: &quot;{\&quot;email\&quot;: \&quot;john@example.com\&quot;, ...}&quot;}}</span>
+<span class="n">user_json</span> <span class="o">=</span> <span class="s1">'{"email": "john@example.com", "ssn": "123-45-6789"}'</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User data"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">user_json</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"payload": "{\"email\": \"john@example.com\", ...}"}}</span>
 
 <span class="c1"># ✅ GOOD: Pass as dict, not string</span>
-<span class="n">user_data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;john@example.com&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">:</span> <span class="s2">&quot;123-45-6789&quot;</span><span class="p">}</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User data&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">user_data</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;, &quot;ssn&quot;: &quot;***&quot;}}</span>
+<span class="n">user_data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"email"</span><span class="p">:</span> <span class="s2">"john@example.com"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">:</span> <span class="s2">"123-45-6789"</span><span class="p">}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User data"</span><span class="p">,</span> <span class="o">**</span><span class="n">user_data</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"email": "***", "ssn": "***"}}</span>
 </pre></div>
 </div>
 </section>
 <section id="pii-in-exception-messages">
-<h3>4. PII in Exception Messages<a class="headerlink" href="#pii-in-exception-messages" title="Link to this heading"></a></h3>
+<span id="4-pii-in-exception-messages"></span><h3>4. PII in Exception Messages<a class="headerlink" href="#pii-in-exception-messages" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ BAD: PII in exception message</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">process_user</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed for user </span><span class="si">{</span><span class="n">email</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;message&quot;: &quot;Failed for user john@example.com: ...&quot;}</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed for user </span><span class="si">{</span><span class="n">email</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># Output: {"message": "Failed for user john@example.com: ..."}</span>
 
 <span class="c1"># ✅ GOOD: PII in structured field</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="n">process_user</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;User processing failed&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;, &quot;error&quot;: &quot;...&quot;}}</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"User processing failed"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+<span class="c1"># Output: {"data": {"email": "***", "error": "..."}}</span>
 </pre></div>
 </div>
 </section>
@@ -364,10 +364,10 @@
 <section id="use-named-fields-for-all-pii">
 <h3>Use Named Fields for All PII<a class="headerlink" href="#use-named-fields-for-all-pii" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Instead of this:</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;User </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">email</span><span class="si">}</span><span class="s2">) logged in from </span><span class="si">{</span><span class="n">ip</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"User </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">email</span><span class="si">}</span><span class="s2">) logged in from </span><span class="si">{</span><span class="n">ip</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Do this:</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User logged in&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span> <span class="n">ip_address</span><span class="o">=</span><span class="n">ip</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User logged in"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span> <span class="n">ip_address</span><span class="o">=</span><span class="n">ip</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -375,7 +375,7 @@
 <h3>Use Context for Request-Scoped PII<a class="headerlink" href="#use-context-for-request-scoped-pii" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># Bind user context once</span>
 <span class="n">request_logger</span> <span class="o">=</span> <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span>
@@ -384,22 +384,22 @@
 <span class="p">)</span>
 
 <span class="c1"># All subsequent logs have PII in named fields (and redacted)</span>
-<span class="n">request_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Viewing dashboard&quot;</span><span class="p">)</span>
-<span class="n">request_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Updated settings&quot;</span><span class="p">,</span> <span class="n">setting</span><span class="o">=</span><span class="s2">&quot;theme&quot;</span><span class="p">)</span>
-<span class="n">request_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Rate limit approaching&quot;</span><span class="p">)</span>
+<span class="n">request_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Viewing dashboard"</span><span class="p">)</span>
+<span class="n">request_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Updated settings"</span><span class="p">,</span> <span class="n">setting</span><span class="o">=</span><span class="s2">"theme"</span><span class="p">)</span>
+<span class="n">request_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Rate limit approaching"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="pass-objects-not-strings">
 <h3>Pass Objects, Not Strings<a class="headerlink" href="#pass-objects-not-strings" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ Avoid string interpolation</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Order </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">customer_email</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Order </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">order</span><span class="o">.</span><span class="n">customer_email</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># ✅ Pass structured data</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Order placed&quot;</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="n">order</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">order</span><span class="o">.</span><span class="n">customer_email</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Order placed"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="n">order</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">order</span><span class="o">.</span><span class="n">customer_email</span><span class="p">)</span>
 
 <span class="c1"># ✅ Or unpack relevant fields</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Order placed&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">order</span><span class="o">.</span><span class="n">to_log_dict</span><span class="p">())</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Order placed"</span><span class="p">,</span> <span class="o">**</span><span class="n">order</span><span class="o">.</span><span class="n">to_log_dict</span><span class="p">())</span>
 </pre></div>
 </div>
 </section>
@@ -414,48 +414,48 @@
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_email_redacted_in_named_field</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Email in named field should be redacted.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Email in named field should be redacted."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;signup&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;test@example.com&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"signup"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"test@example.com"</span><span class="p">)</span>
 
-    <span class="k">assert</span> <span class="s2">&quot;test@example.com&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
-    <span class="k">assert</span> <span class="s2">&quot;***&quot;</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"test@example.com"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"***"</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_email_in_message_NOT_redacted</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Email in message string is NOT redacted - this is expected behavior.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Email in message string is NOT redacted - this is expected behavior."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
         <span class="c1"># This is the WRONG way to log PII</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User email: test@example.com&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User email: test@example.com"</span><span class="p">)</span>
 
     <span class="c1"># PII IS exposed - this test documents the limitation</span>
-    <span class="k">assert</span> <span class="s2">&quot;test@example.com&quot;</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"test@example.com"</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_custom_field_requires_explicit_config</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Custom field names need explicit configuration.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Custom field names need explicit configuration."""</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">capture_logs</span><span class="p">()</span> <span class="k">as</span> <span class="n">logs</span><span class="p">:</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="p">(</span>
             <span class="n">LoggerBuilder</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
-            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;customer_contact&quot;</span><span class="p">])</span>  <span class="c1"># Add custom field</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"customer_contact"</span><span class="p">])</span>  <span class="c1"># Add custom field</span>
             <span class="o">.</span><span class="n">build_async</span><span class="p">()</span>
         <span class="p">)</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;ticket&quot;</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">&quot;test@example.com&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"ticket"</span><span class="p">,</span> <span class="n">customer_contact</span><span class="o">=</span><span class="s2">"test@example.com"</span><span class="p">)</span>
 
-    <span class="k">assert</span> <span class="s2">&quot;test@example.com&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="s2">"test@example.com"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">logs</span><span class="o">.</span><span class="n">text</span>
 </pre></div>
 </div>
 </section>
@@ -463,12 +463,12 @@
 <h2>Compliance Checklist<a class="headerlink" href="#compliance-checklist" title="Link to this heading"></a></h2>
 <p>Before going to production with compliance redaction:</p>
 <ul class="contains-task-list simple">
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <strong>Audit your logging calls</strong> - Search codebase for f-strings and <code class="docutils literal notranslate"><span class="pre">.format()</span></code> in log calls</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <strong>Use structured fields</strong> - All PII should be in named fields, not message strings</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <strong>Add domain-specific fields</strong> - Extend presets with your custom field names</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <strong>Test redaction</strong> - Write tests that verify PII is masked</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <strong>Review preset coverage</strong> - Check <a class="reference internal" href="../redaction/presets.html"><span class="std std-doc">Presets Reference</span></a> for what’s covered</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> <strong>Document gaps</strong> - Note any PII that can’t be redacted (e.g., user-generated content)</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"><strong>Audit your logging calls</strong> - Search codebase for f-strings and <code class="docutils literal notranslate"><span class="pre">.format()</span></code> in log calls</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"><strong>Use structured fields</strong> - All PII should be in named fields, not message strings</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"><strong>Add domain-specific fields</strong> - Extend presets with your custom field names</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"><strong>Test redaction</strong> - Write tests that verify PII is masked</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"><strong>Review preset coverage</strong> - Check <a class="reference internal" href="../redaction/presets.html"><span class="std std-doc">Presets Reference</span></a> for what’s covered</p></li>
+<li class="task-list-item"><p><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"><strong>Document gaps</strong> - Note any PII that can’t be redacted (e.g., user-generated content)</p></li>
 </ul>
 </section>
 <section id="common-patterns-by-regulation">
@@ -477,18 +477,18 @@
 <h3>GDPR (EU)<a class="headerlink" href="#gdpr-eu" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;customer_id&quot;</span><span class="p">,</span> <span class="s2">&quot;account_ref&quot;</span><span class="p">])</span>  <span class="c1"># Your domain fields</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"customer_id"</span><span class="p">,</span> <span class="s2">"account_ref"</span><span class="p">])</span>  <span class="c1"># Your domain fields</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
 <span class="c1"># Always use named fields for Article 4 personal data</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-    <span class="s2">&quot;Data subject request&quot;</span><span class="p">,</span>
+    <span class="s2">"Data subject request"</span><span class="p">,</span>
     <span class="n">email</span><span class="o">=</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>           <span class="c1"># Redacted</span>
     <span class="n">name</span><span class="o">=</span><span class="n">user</span><span class="o">.</span><span class="n">full_name</span><span class="p">,</span>        <span class="c1"># Redacted</span>
     <span class="n">ip_address</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">ip</span><span class="p">,</span>      <span class="c1"># Redacted</span>
-    <span class="n">request_type</span><span class="o">=</span><span class="s2">&quot;erasure&quot;</span><span class="p">,</span>     <span class="c1"># Not PII, preserved</span>
+    <span class="n">request_type</span><span class="o">=</span><span class="s2">"erasure"</span><span class="p">,</span>     <span class="c1"># Not PII, preserved</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -497,18 +497,18 @@
 <h3>HIPAA (US Healthcare)<a class="headerlink" href="#hipaa-us-healthcare" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;chart_number&quot;</span><span class="p">,</span> <span class="s2">&quot;room_number&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"chart_number"</span><span class="p">,</span> <span class="s2">"room_number"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
 <span class="c1"># All 18 PHI identifiers should be in named fields</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-    <span class="s2">&quot;Patient admission&quot;</span><span class="p">,</span>
+    <span class="s2">"Patient admission"</span><span class="p">,</span>
     <span class="n">mrn</span><span class="o">=</span><span class="n">patient</span><span class="o">.</span><span class="n">medical_record_number</span><span class="p">,</span>  <span class="c1"># Redacted</span>
     <span class="n">dob</span><span class="o">=</span><span class="n">patient</span><span class="o">.</span><span class="n">date_of_birth</span><span class="p">,</span>          <span class="c1"># Redacted</span>
     <span class="n">ssn</span><span class="o">=</span><span class="n">patient</span><span class="o">.</span><span class="n">ssn</span><span class="p">,</span>                    <span class="c1"># Redacted</span>
-    <span class="n">admission_type</span><span class="o">=</span><span class="s2">&quot;emergency&quot;</span><span class="p">,</span>         <span class="c1"># Not PHI, preserved</span>
+    <span class="n">admission_type</span><span class="o">=</span><span class="s2">"emergency"</span><span class="p">,</span>         <span class="c1"># Not PHI, preserved</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -517,14 +517,14 @@
 <h3>PCI-DSS (Payment Cards)<a class="headerlink" href="#pci-dss-payment-cards" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;PCI_DSS&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"PCI_DSS"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 
 <span class="c1"># Never log full card numbers, but if you must log payment events:</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-    <span class="s2">&quot;Payment processed&quot;</span><span class="p">,</span>
-    <span class="n">card_number</span><span class="o">=</span><span class="n">card</span><span class="o">.</span><span class="n">pan</span><span class="p">,</span>        <span class="c1"># Redacted (but don&#39;t log this!)</span>
+    <span class="s2">"Payment processed"</span><span class="p">,</span>
+    <span class="n">card_number</span><span class="o">=</span><span class="n">card</span><span class="o">.</span><span class="n">pan</span><span class="p">,</span>        <span class="c1"># Redacted (but don't log this!)</span>
     <span class="n">cardholder</span><span class="o">=</span><span class="n">card</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>        <span class="c1"># Redacted</span>
     <span class="n">amount</span><span class="o">=</span><span class="n">transaction</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span>   <span class="c1"># Not cardholder data, preserved</span>
     <span class="n">last_four</span><span class="o">=</span><span class="n">card</span><span class="o">.</span><span class="n">pan</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">:],</span>     <span class="c1"># Consider if this is acceptable</span>
@@ -587,7 +587,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

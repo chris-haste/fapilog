@@ -256,9 +256,9 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># settings.py</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
-<span class="c1"># get_logger() returns a SyncLoggerFacade - designed for Django&#39;s sync model</span>
+<span class="c1"># get_logger() returns a SyncLoggerFacade - designed for Django's sync model</span>
 <span class="c1"># The async queue ensures non-blocking writes even in sync code</span>
-<span class="n">FAPILOG_LOGGER</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>
+<span class="n">FAPILOG_LOGGER</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># views.py</span>
@@ -267,15 +267,15 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">order_detail</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">order_id</span><span class="p">):</span>
     <span class="n">settings</span><span class="o">.</span><span class="n">FAPILOG_LOGGER</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="s2">&quot;Processing order&quot;</span><span class="p">,</span>
+        <span class="s2">"Processing order"</span><span class="p">,</span>
         <span class="n">order_id</span><span class="o">=</span><span class="n">order_id</span><span class="p">,</span>
         <span class="n">user_id</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">({</span><span class="s2">&quot;order_id&quot;</span><span class="p">:</span> <span class="n">order_id</span><span class="p">,</span> <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;shipped&quot;</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">({</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="n">order_id</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"shipped"</span><span class="p">})</span>
 </pre></div>
 </div>
 <p><strong>Output:</strong></p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-01-21T10:30:00.123Z&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Processing order&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;order_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;12345&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;user_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">}</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-21T10:30:00.123Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INFO"</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Processing order"</span><span class="p">,</span><span class="w"> </span><span class="nt">"order_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"12345"</span><span class="p">,</span><span class="w"> </span><span class="nt">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">}</span>
 </pre></div>
 </div>
 <blockquote>
@@ -293,38 +293,38 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_correlation_id</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the current request&#39;s correlation ID.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_correlation_id</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unknown&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Get the current request's correlation ID."""</span>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">_correlation_id</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"unknown"</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CorrelationIdMiddleware</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Middleware that assigns a correlation ID to each request.</span>
+<span class="w">    </span><span class="sd">"""Middleware that assigns a correlation ID to each request.</span>
 
 <span class="sd">    Accepts X-Correlation-ID from upstream services (load balancers, API gateways)</span>
 <span class="sd">    or generates a new UUID if not present.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">get_response</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span> <span class="o">=</span> <span class="n">get_response</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
         <span class="c1"># Accept from upstream or generate new</span>
-        <span class="n">correlation_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;X-Correlation-ID&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()))</span>
+        <span class="n">correlation_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"X-Correlation-ID"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()))</span>
         <span class="n">_correlation_id</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">correlation_id</span>
         <span class="n">request</span><span class="o">.</span><span class="n">correlation_id</span> <span class="o">=</span> <span class="n">correlation_id</span>
 
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
         <span class="c1"># Include in response for client-side debugging</span>
-        <span class="n">response</span><span class="p">[</span><span class="s2">&quot;X-Correlation-ID&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">correlation_id</span>
+        <span class="n">response</span><span class="p">[</span><span class="s2">"X-Correlation-ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">correlation_id</span>
         <span class="k">return</span> <span class="n">response</span>
 </pre></div>
 </div>
 <p>Register in settings:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># settings.py</span>
 <span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;middleware.correlation.CorrelationIdMiddleware&quot;</span><span class="p">,</span>  <span class="c1"># First, so ID is available early</span>
-    <span class="s2">&quot;django.middleware.security.SecurityMiddleware&quot;</span><span class="p">,</span>
+    <span class="s2">"middleware.correlation.CorrelationIdMiddleware"</span><span class="p">,</span>  <span class="c1"># First, so ID is available early</span>
+    <span class="s2">"django.middleware.security.SecurityMiddleware"</span><span class="p">,</span>
     <span class="c1"># ... other middleware</span>
 <span class="p">]</span>
 </pre></div>
@@ -335,7 +335,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">order_detail</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">order_id</span><span class="p">):</span>
     <span class="n">settings</span><span class="o">.</span><span class="n">FAPILOG_LOGGER</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="s2">&quot;Processing order&quot;</span><span class="p">,</span>
+        <span class="s2">"Processing order"</span><span class="p">,</span>
         <span class="n">order_id</span><span class="o">=</span><span class="n">order_id</span><span class="p">,</span>
         <span class="n">correlation_id</span><span class="o">=</span><span class="n">get_correlation_id</span><span class="p">(),</span>
     <span class="p">)</span>
@@ -344,7 +344,7 @@
 </div>
 </section>
 <section id="request-response-logging-middleware">
-<h2>Request/Response Logging Middleware<a class="headerlink" href="#request-response-logging-middleware" title="Link to this heading"></a></h2>
+<span id="requestresponse-logging-middleware"></span><h2>Request/Response Logging Middleware<a class="headerlink" href="#request-response-logging-middleware" title="Link to this heading"></a></h2>
 <p>Log every HTTP request with timing and status:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># middleware/request_logging.py</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -353,7 +353,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">RequestLoggingMiddleware</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Log HTTP requests with method, path, status, and duration.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Log HTTP requests with method, path, status, and duration."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">get_response</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span> <span class="o">=</span> <span class="n">get_response</span>
@@ -367,13 +367,13 @@
         <span class="n">duration_ms</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">&quot;HTTP request&quot;</span><span class="p">,</span>
+            <span class="s2">"HTTP request"</span><span class="p">,</span>
             <span class="n">method</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
             <span class="n">status_code</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span>
             <span class="n">duration_ms</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">duration_ms</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
             <span class="n">correlation_id</span><span class="o">=</span><span class="n">get_correlation_id</span><span class="p">(),</span>
-            <span class="n">user_id</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+            <span class="n">user_id</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">response</span>
@@ -381,15 +381,15 @@
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># settings.py</span>
 <span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;middleware.correlation.CorrelationIdMiddleware&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;middleware.request_logging.RequestLoggingMiddleware&quot;</span><span class="p">,</span>  <span class="c1"># After correlation</span>
-    <span class="s2">&quot;django.middleware.security.SecurityMiddleware&quot;</span><span class="p">,</span>
+    <span class="s2">"middleware.correlation.CorrelationIdMiddleware"</span><span class="p">,</span>
+    <span class="s2">"middleware.request_logging.RequestLoggingMiddleware"</span><span class="p">,</span>  <span class="c1"># After correlation</span>
+    <span class="s2">"django.middleware.security.SecurityMiddleware"</span><span class="p">,</span>
     <span class="c1"># ...</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <p><strong>Output:</strong></p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-01-21T10:30:00.456Z&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HTTP request&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GET&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/api/orders/12345&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;status_code&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;duration_ms&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">15.23</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;correlation_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;550e8400-e29b-41d4-a716-446655440000&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;user_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">}</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-21T10:30:00.456Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INFO"</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HTTP request"</span><span class="p">,</span><span class="w"> </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/api/orders/12345"</span><span class="p">,</span><span class="w"> </span><span class="nt">"status_code"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nt">"duration_ms"</span><span class="p">:</span><span class="w"> </span><span class="mf">15.23</span><span class="p">,</span><span class="w"> </span><span class="nt">"correlation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"550e8400-e29b-41d4-a716-446655440000"</span><span class="p">,</span><span class="w"> </span><span class="nt">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -403,7 +403,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">log_exception</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Log unhandled exceptions with request context.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Log unhandled exceptions with request context."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
     <span class="n">exc_info</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">exc_info</span><span class="p">()</span>
@@ -411,12 +411,12 @@
         <span class="k">return</span>
 
     <span class="n">settings</span><span class="o">.</span><span class="n">FAPILOG_LOGGER</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-        <span class="s2">&quot;Unhandled exception&quot;</span><span class="p">,</span>
+        <span class="s2">"Unhandled exception"</span><span class="p">,</span>
         <span class="n">exc_info</span><span class="o">=</span><span class="n">exc_info</span><span class="p">,</span>
         <span class="n">correlation_id</span><span class="o">=</span><span class="n">get_correlation_id</span><span class="p">(),</span>
         <span class="n">method</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
         <span class="n">path</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
-        <span class="n">user_id</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="n">user_id</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
     <span class="p">)</span>
 
 
@@ -430,8 +430,8 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">YourAppConfig</span><span class="p">(</span><span class="n">AppConfig</span><span class="p">):</span>
-    <span class="n">default_auto_field</span> <span class="o">=</span> <span class="s2">&quot;django.db.models.BigAutoField&quot;</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;your_app&quot;</span>
+    <span class="n">default_auto_field</span> <span class="o">=</span> <span class="s2">"django.db.models.BigAutoField"</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"your_app"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">middleware.exception_logging</span>  <span class="c1"># noqa: F401</span>
@@ -439,47 +439,47 @@
 </div>
 </section>
 <section id="async-views-django-4-1">
-<h2>Async Views (Django 4.1+)<a class="headerlink" href="#async-views-django-4-1" title="Link to this heading"></a></h2>
+<span id="async-views-django-41"></span><h2>Async Views (Django 4.1+)<a class="headerlink" href="#async-views-django-4-1" title="Link to this heading"></a></h2>
 <p>Django’s async views use a different concurrency model. For async views, use <code class="docutils literal notranslate"><span class="pre">contextvars</span></code> instead of thread-locals:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># middleware/correlation_async.py</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">contextvars</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
 
 <span class="n">_correlation_id_var</span><span class="p">:</span> <span class="n">contextvars</span><span class="o">.</span><span class="n">ContextVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">contextvars</span><span class="o">.</span><span class="n">ContextVar</span><span class="p">(</span>
-    <span class="s2">&quot;correlation_id&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;unknown&quot;</span>
+    <span class="s2">"correlation_id"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"unknown"</span>
 <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_correlation_id</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get correlation ID (works in both sync and async contexts).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Get correlation ID (works in both sync and async contexts)."""</span>
     <span class="k">return</span> <span class="n">_correlation_id_var</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CorrelationIdMiddleware</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Async-compatible correlation ID middleware.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Async-compatible correlation ID middleware."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">get_response</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span> <span class="o">=</span> <span class="n">get_response</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-        <span class="n">correlation_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;X-Correlation-ID&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()))</span>
+        <span class="n">correlation_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"X-Correlation-ID"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()))</span>
         <span class="n">_correlation_id_var</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">correlation_id</span><span class="p">)</span>
         <span class="n">request</span><span class="o">.</span><span class="n">correlation_id</span> <span class="o">=</span> <span class="n">correlation_id</span>
 
         <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
-        <span class="n">response</span><span class="p">[</span><span class="s2">&quot;X-Correlation-ID&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">correlation_id</span>
+        <span class="n">response</span><span class="p">[</span><span class="s2">"X-Correlation-ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">correlation_id</span>
         <span class="k">return</span> <span class="n">response</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">__acall__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Handle async requests.&quot;&quot;&quot;</span>
-        <span class="n">correlation_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;X-Correlation-ID&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()))</span>
+<span class="w">        </span><span class="sd">"""Handle async requests."""</span>
+        <span class="n">correlation_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"X-Correlation-ID"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()))</span>
         <span class="n">_correlation_id_var</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">correlation_id</span><span class="p">)</span>
         <span class="n">request</span><span class="o">.</span><span class="n">correlation_id</span> <span class="o">=</span> <span class="n">correlation_id</span>
 
         <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_response</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
-        <span class="n">response</span><span class="p">[</span><span class="s2">&quot;X-Correlation-ID&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">correlation_id</span>
+        <span class="n">response</span><span class="p">[</span><span class="s2">"X-Correlation-ID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">correlation_id</span>
         <span class="k">return</span> <span class="n">response</span>
 </pre></div>
 </div>
@@ -495,7 +495,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
 <span class="c1"># JSON format for log aggregators</span>
-<span class="n">FAPILOG_LOGGER</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>
+<span class="n">FAPILOG_LOGGER</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
 
 <span class="c1"># Optional: Configure via environment variables</span>
 <span class="c1"># FAPILOG_CORE__LOG_LEVEL=INFO</span>
@@ -511,7 +511,7 @@ gunicorn<span class="w"> </span>myproject.wsgi:application<span class="w"> </spa
 </div>
 </section>
 <section id="asgi-deployment-uvicorn-daphne">
-<h3>ASGI Deployment (Uvicorn/Daphne)<a class="headerlink" href="#asgi-deployment-uvicorn-daphne" title="Link to this heading"></a></h3>
+<span id="asgi-deployment-uvicorndaphne"></span><h3>ASGI Deployment (Uvicorn/Daphne)<a class="headerlink" href="#asgi-deployment-uvicorn-daphne" title="Link to this heading"></a></h3>
 <p>For async Django with ASGI:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uvicorn<span class="w"> </span>myproject.asgi:application<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
@@ -531,7 +531,7 @@ gunicorn<span class="w"> </span>myproject.wsgi:application<span class="w"> </spa
 
 <span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
 
-<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;gunicorn&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;myproject.wsgi:application&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;--bind&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;0.0.0.0:8000&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;--workers&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;4&quot;</span><span class="p">]</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"gunicorn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"myproject.wsgi:application"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--bind"</span><span class="p">,</span><span class="w"> </span><span class="s2">"0.0.0.0:8000"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--workers"</span><span class="p">,</span><span class="w"> </span><span class="s2">"4"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -549,11 +549,11 @@ gunicorn<span class="w"> </span>myproject.wsgi:application<span class="w"> </spa
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
-<span class="n">FAPILOG_LOGGER</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">)</span>
+<span class="n">FAPILOG_LOGGER</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">FapilogHandler</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">Handler</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bridge stdlib logging to fapilog.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Bridge stdlib logging to fapilog."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">emit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
         <span class="n">FAPILOG_LOGGER</span><span class="o">.</span><span class="n">log</span><span class="p">(</span>
@@ -563,18 +563,18 @@ gunicorn<span class="w"> </span>myproject.wsgi:application<span class="w"> </spa
         <span class="p">)</span>
 
 
-<span class="c1"># Add to Django&#39;s logging config if needed</span>
+<span class="c1"># Add to Django's logging config if needed</span>
 <span class="n">LOGGING</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="s2">&quot;disable_existing_loggers&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="s2">&quot;handlers&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;fapilog&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;()&quot;</span><span class="p">:</span> <span class="n">FapilogHandler</span><span class="p">,</span>
+    <span class="s2">"version"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s2">"disable_existing_loggers"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"handlers"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"fapilog"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"()"</span><span class="p">:</span> <span class="n">FapilogHandler</span><span class="p">,</span>
         <span class="p">},</span>
     <span class="p">},</span>
-    <span class="s2">&quot;root&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;handlers&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;fapilog&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;level&quot;</span><span class="p">:</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">,</span>  <span class="c1"># Only capture warnings and above from Django internals</span>
+    <span class="s2">"root"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"handlers"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"fapilog"</span><span class="p">],</span>
+        <span class="s2">"level"</span><span class="p">:</span> <span class="s2">"WARNING"</span><span class="p">,</span>  <span class="c1"># Only capture warnings and above from Django internals</span>
     <span class="p">},</span>
 <span class="p">}</span>
 </pre></div>
@@ -592,9 +592,9 @@ gunicorn<span class="w"> </span>myproject.wsgi:application<span class="w"> </spa
 <span class="nd">@shared_task</span><span class="p">(</span><span class="n">bind</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">process_order</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order_id</span><span class="p">,</span> <span class="n">correlation_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="n">settings</span><span class="o">.</span><span class="n">FAPILOG_LOGGER</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="s2">&quot;Processing order in background&quot;</span><span class="p">,</span>
+        <span class="s2">"Processing order in background"</span><span class="p">,</span>
         <span class="n">order_id</span><span class="o">=</span><span class="n">order_id</span><span class="p">,</span>
-        <span class="n">correlation_id</span><span class="o">=</span><span class="n">correlation_id</span> <span class="ow">or</span> <span class="s2">&quot;unknown&quot;</span><span class="p">,</span>
+        <span class="n">correlation_id</span><span class="o">=</span><span class="n">correlation_id</span> <span class="ow">or</span> <span class="s2">"unknown"</span><span class="p">,</span>
         <span class="n">celery_task_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="c1"># ... task logic</span>
@@ -603,7 +603,7 @@ gunicorn<span class="w"> </span>myproject.wsgi:application<span class="w"> </spa
 <span class="c1"># When calling the task, pass the correlation ID</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">order_view</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">order_id</span><span class="p">):</span>
     <span class="n">process_order</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span> <span class="n">correlation_id</span><span class="o">=</span><span class="n">get_correlation_id</span><span class="p">())</span>
-    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">({</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;queued&quot;</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"queued"</span><span class="p">})</span>
 </pre></div>
 </div>
 </section>
@@ -636,7 +636,7 @@ gunicorn<span class="w"> </span>myproject.wsgi:application<span class="w"> </spa
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

@@ -279,14 +279,14 @@
 <h2>Plugin Metadata Keys<a class="headerlink" href="#plugin-metadata-keys" title="Link to this heading"></a></h2>
 <p>Minimal <code class="docutils literal notranslate"><span class="pre">PLUGIN_METADATA</span></code> example for a sink:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PLUGIN_METADATA</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;stdout_json&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;0.1.0&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;plugin_type&quot;</span><span class="p">:</span> <span class="s2">&quot;sink&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;entry_point&quot;</span><span class="p">:</span> <span class="s2">&quot;your_module:YourPluginClassOrModule&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Your description&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;author&quot;</span><span class="p">:</span> <span class="s2">&quot;Your Name&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;compatibility&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min_fapilog_version&quot;</span><span class="p">:</span> <span class="s2">&quot;3.0.0&quot;</span><span class="p">},</span>
-    <span class="s2">&quot;api_version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0&quot;</span><span class="p">,</span>  <span class="c1"># Contract version</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"stdout_json"</span><span class="p">,</span>
+    <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"0.1.0"</span><span class="p">,</span>
+    <span class="s2">"plugin_type"</span><span class="p">:</span> <span class="s2">"sink"</span><span class="p">,</span>
+    <span class="s2">"entry_point"</span><span class="p">:</span> <span class="s2">"your_module:YourPluginClassOrModule"</span><span class="p">,</span>
+    <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Your description"</span><span class="p">,</span>
+    <span class="s2">"author"</span><span class="p">:</span> <span class="s2">"Your Name"</span><span class="p">,</span>
+    <span class="s2">"compatibility"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min_fapilog_version"</span><span class="p">:</span> <span class="s2">"3.0.0"</span><span class="p">},</span>
+    <span class="s2">"api_version"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">,</span>  <span class="c1"># Contract version</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -304,7 +304,7 @@
 </ul>
 </section>
 <section id="plugin-min-fapilog-version-policy">
-<h2>Plugin <code class="docutils literal notranslate"><span class="pre">min_fapilog_version</span></code> Policy<a class="headerlink" href="#plugin-min-fapilog-version-policy" title="Link to this heading"></a></h2>
+<span id="plugin-min_fapilog_version-policy"></span><h2>Plugin <code class="docutils literal notranslate"><span class="pre">min_fapilog_version</span></code> Policy<a class="headerlink" href="#plugin-min-fapilog-version-policy" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">compatibility.min_fapilog_version</span></code> field declares the minimum fapilog version required for the plugin to function correctly.</p>
 <section id="best-practice">
 <h3>Best Practice<a class="headerlink" href="#best-practice" title="Link to this heading"></a></h3>
@@ -327,8 +327,8 @@
 <section id="example">
 <h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PLUGIN_METADATA</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;my_plugin&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;compatibility&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min_fapilog_version&quot;</span><span class="p">:</span> <span class="s2">&quot;0.3.0&quot;</span><span class="p">},</span>  <span class="c1"># Earliest compatible version</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"my_plugin"</span><span class="p">,</span>
+    <span class="s2">"compatibility"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min_fapilog_version"</span><span class="p">:</span> <span class="s2">"0.3.0"</span><span class="p">},</span>  <span class="c1"># Earliest compatible version</span>
     <span class="c1"># ...</span>
 <span class="p">}</span>
 </pre></div>
@@ -358,7 +358,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

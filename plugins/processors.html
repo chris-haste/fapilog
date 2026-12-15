@@ -298,9 +298,9 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GzipProcessor</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compress serialized entries with gzip.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Compress serialized entries with gzip."""</span>
 
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;gzip&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"gzip"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_level</span> <span class="o">=</span> <span class="n">level</span>
@@ -327,7 +327,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">EncryptProcessor</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;encrypt&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"encrypt"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_fernet</span> <span class="o">=</span> <span class="n">Fernet</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
@@ -345,7 +345,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MsgPackProcessor</span><span class="p">:</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;msgpack&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"msgpack"</span>
 
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view</span><span class="p">:</span> <span class="nb">memoryview</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">memoryview</span><span class="p">:</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="n">view</span><span class="p">))</span>
@@ -381,19 +381,19 @@ are enabled.</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">processors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;size_guard&quot;</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">processors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"size_guard"</span><span class="p">]</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">processor_config</span><span class="o">.</span><span class="n">size_guard</span><span class="o">.</span><span class="n">max_bytes</span> <span class="o">=</span> <span class="mi">256_000</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">processor_config</span><span class="o">.</span><span class="n">size_guard</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="s2">&quot;truncate&quot;</span>  <span class="c1"># or &quot;drop&quot;/&quot;warn&quot;</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">processor_config</span><span class="o">.</span><span class="n">size_guard</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="s2">"truncate"</span>  <span class="c1"># or "drop"/"warn"</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">processor_config</span><span class="o">.</span><span class="n">size_guard</span><span class="o">.</span><span class="n">preserve_fields</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;level&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;timestamp&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;logger&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;correlation_id&quot;</span><span class="p">,</span>
+    <span class="s2">"level"</span><span class="p">,</span>
+    <span class="s2">"timestamp"</span><span class="p">,</span>
+    <span class="s2">"logger"</span><span class="p">,</span>
+    <span class="s2">"correlation_id"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <p>Environment shortcuts:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__PROCESSORS</span><span class="o">=</span><span class="s1">&#39;[&quot;size_guard&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__PROCESSORS</span><span class="o">=</span><span class="s1">'["size_guard"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_PROCESSOR_CONFIG__SIZE_GUARD__MAX_BYTES</span><span class="o">=</span><span class="m">200000</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_PROCESSOR_CONFIG__SIZE_GUARD__ACTION</span><span class="o">=</span>drop
 <span class="c1"># Short aliases for ops overrides</span>
@@ -457,7 +457,7 @@ invoked.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

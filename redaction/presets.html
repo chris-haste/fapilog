@@ -242,10 +242,10 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
 <span class="c1"># GDPR compliance in one line</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;signup&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;john@example.com&quot;</span><span class="p">,</span> <span class="n">phone</span><span class="o">=</span><span class="s2">&quot;+1-555-1234&quot;</span><span class="p">)</span>
-<span class="c1"># Output: {&quot;data&quot;: {&quot;email&quot;: &quot;***&quot;, &quot;phone&quot;: &quot;***&quot;}}</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"signup"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"john@example.com"</span><span class="p">,</span> <span class="n">phone</span><span class="o">=</span><span class="s2">"+1-555-1234"</span><span class="p">)</span>
+<span class="c1"># Output: {"data": {"email": "***", "phone": "***"}}</span>
 </pre></div>
 </div>
 </section>
@@ -343,7 +343,7 @@
 <h3>Single Preset<a class="headerlink" href="#single-preset" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -353,7 +353,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Healthcare + payment data</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">,</span> <span class="s2">&quot;PCI_DSS&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="p">[</span><span class="s2">"HIPAA_PHI"</span><span class="p">,</span> <span class="s2">"PCI_DSS"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -364,8 +364,8 @@
 <p>Presets and custom fields are additive:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;internal_user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;employee_badge&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"internal_user_id"</span><span class="p">,</span> <span class="s2">"employee_badge"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -377,20 +377,20 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
 <span class="c1"># Automatically redacts passwords, API keys, tokens</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>  <span class="c1"># Same redaction, with auto-scaling</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"adaptive"</span><span class="p">)</span>  <span class="c1"># Same redaction, with auto-scaling</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">hardened</span></code> preset applies comprehensive redaction from HIPAA_PHI, PCI_DSS, and CREDENTIALS presets:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Maximum security for regulated environments</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;hardened&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"hardened"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>To add compliance presets to other environment presets:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>  <span class="c1"># Includes CREDENTIALS</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>  <span class="c1"># Add HIPAA protection</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>  <span class="c1"># Includes CREDENTIALS</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>  <span class="c1"># Add HIPAA protection</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -414,15 +414,15 @@ GDPR_PII_UK
 </pre></div>
 </div>
 <section id="example-gdpr-pii-uk">
-<h3>Example: GDPR_PII_UK<a class="headerlink" href="#example-gdpr-pii-uk" title="Link to this heading"></a></h3>
+<span id="example-gdpr_pii_uk"></span><h3>Example: GDPR_PII_UK<a class="headerlink" href="#example-gdpr-pii-uk" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.redaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_preset_fields</span>
 
-<span class="n">fields</span><span class="p">,</span> <span class="n">patterns</span> <span class="o">=</span> <span class="n">resolve_preset_fields</span><span class="p">(</span><span class="s2">&quot;GDPR_PII_UK&quot;</span><span class="p">)</span>
+<span class="n">fields</span><span class="p">,</span> <span class="n">patterns</span> <span class="o">=</span> <span class="n">resolve_preset_fields</span><span class="p">(</span><span class="s2">"GDPR_PII_UK"</span><span class="p">)</span>
 
 <span class="c1"># Includes all GDPR_PII fields plus UK-specific:</span>
-<span class="k">assert</span> <span class="s2">&quot;email&quot;</span> <span class="ow">in</span> <span class="n">fields</span>      <span class="c1"># From CONTACT_INFO via GDPR_PII</span>
-<span class="k">assert</span> <span class="s2">&quot;nhs_number&quot;</span> <span class="ow">in</span> <span class="n">fields</span>  <span class="c1"># From UK_GOVERNMENT_IDS</span>
-<span class="k">assert</span> <span class="s2">&quot;ni_number&quot;</span> <span class="ow">in</span> <span class="n">fields</span>   <span class="c1"># From UK_GOVERNMENT_IDS</span>
+<span class="k">assert</span> <span class="s2">"email"</span> <span class="ow">in</span> <span class="n">fields</span>      <span class="c1"># From CONTACT_INFO via GDPR_PII</span>
+<span class="k">assert</span> <span class="s2">"nhs_number"</span> <span class="ow">in</span> <span class="n">fields</span>  <span class="c1"># From UK_GOVERNMENT_IDS</span>
+<span class="k">assert</span> <span class="s2">"ni_number"</span> <span class="ow">in</span> <span class="n">fields</span>   <span class="c1"># From UK_GOVERNMENT_IDS</span>
 </pre></div>
 </div>
 </section>
@@ -435,25 +435,25 @@ GDPR_PII_UK
 
 <span class="n">presets</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="o">.</span><span class="n">list_redaction_presets</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">presets</span><span class="p">)</span>
-<span class="c1"># [&#39;CCPA_PII&#39;, &#39;CONTACT_INFO&#39;, &#39;CREDENTIALS&#39;, &#39;EU_GOVERNMENT_IDS&#39;,</span>
-<span class="c1">#  &#39;FINANCIAL_IDENTIFIERS&#39;, &#39;GDPR_PII&#39;, &#39;GDPR_PII_UK&#39;, &#39;HIPAA_PHI&#39;,</span>
-<span class="c1">#  &#39;ONLINE_IDENTIFIERS&#39;, &#39;PCI_DSS&#39;, &#39;PERSONAL_IDENTIFIERS&#39;,</span>
-<span class="c1">#  &#39;UK_GOVERNMENT_IDS&#39;, &#39;US_GOVERNMENT_IDS&#39;]</span>
+<span class="c1"># ['CCPA_PII', 'CONTACT_INFO', 'CREDENTIALS', 'EU_GOVERNMENT_IDS',</span>
+<span class="c1">#  'FINANCIAL_IDENTIFIERS', 'GDPR_PII', 'GDPR_PII_UK', 'HIPAA_PHI',</span>
+<span class="c1">#  'ONLINE_IDENTIFIERS', 'PCI_DSS', 'PERSONAL_IDENTIFIERS',</span>
+<span class="c1">#  'UK_GOVERNMENT_IDS', 'US_GOVERNMENT_IDS']</span>
 </pre></div>
 </div>
 </section>
 <section id="get-preset-details">
 <h3>Get Preset Details<a class="headerlink" href="#get-preset-details" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">info</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="o">.</span><span class="n">get_redaction_preset_info</span><span class="p">(</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">info</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="o">.</span><span class="n">get_redaction_preset_info</span><span class="p">(</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">])</span>        <span class="c1"># &quot;GDPR_PII&quot;</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">])</span> <span class="c1"># &quot;GDPR Article 4 personal data identifiers&quot;</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;regulation&quot;</span><span class="p">])</span>  <span class="c1"># &quot;GDPR&quot;</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">])</span>      <span class="c1"># &quot;EU&quot;</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;tags&quot;</span><span class="p">])</span>        <span class="c1"># [&quot;gdpr&quot;, &quot;pii&quot;, &quot;eu&quot;]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;extends&quot;</span><span class="p">])</span>     <span class="c1"># [&quot;CONTACT_INFO&quot;, &quot;PERSONAL_IDENTIFIERS&quot;, ...]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;fields&quot;</span><span class="p">][:</span><span class="mi">5</span><span class="p">])</span>  <span class="c1"># [&quot;email&quot;, &quot;phone&quot;, &quot;name&quot;, &quot;address&quot;, ...]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;patterns&quot;</span><span class="p">][:</span><span class="mi">3</span><span class="p">])</span> <span class="c1"># [&quot;(?i).*email.*&quot;, &quot;(?i).*phone.*&quot;, ...]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>        <span class="c1"># "GDPR_PII"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"description"</span><span class="p">])</span> <span class="c1"># "GDPR Article 4 personal data identifiers"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"regulation"</span><span class="p">])</span>  <span class="c1"># "GDPR"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"region"</span><span class="p">])</span>      <span class="c1"># "EU"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"tags"</span><span class="p">])</span>        <span class="c1"># ["gdpr", "pii", "eu"]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"extends"</span><span class="p">])</span>     <span class="c1"># ["CONTACT_INFO", "PERSONAL_IDENTIFIERS", ...]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"fields"</span><span class="p">][:</span><span class="mi">5</span><span class="p">])</span>  <span class="c1"># ["email", "phone", "name", "address", ...]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"patterns"</span><span class="p">][:</span><span class="mi">3</span><span class="p">])</span> <span class="c1"># ["(?i).*email.*", "(?i).*phone.*", ...]</span>
 </pre></div>
 </div>
 </section>
@@ -466,16 +466,16 @@ GDPR_PII_UK
 <span class="p">)</span>
 
 <span class="c1"># By regulation</span>
-<span class="n">gdpr_presets</span> <span class="o">=</span> <span class="n">get_presets_by_regulation</span><span class="p">(</span><span class="s2">&quot;GDPR&quot;</span><span class="p">)</span>
-<span class="c1"># [&quot;GDPR_PII&quot;]</span>
+<span class="n">gdpr_presets</span> <span class="o">=</span> <span class="n">get_presets_by_regulation</span><span class="p">(</span><span class="s2">"GDPR"</span><span class="p">)</span>
+<span class="c1"># ["GDPR_PII"]</span>
 
 <span class="c1"># By region</span>
-<span class="n">us_presets</span> <span class="o">=</span> <span class="n">get_presets_by_region</span><span class="p">(</span><span class="s2">&quot;US&quot;</span><span class="p">)</span>
-<span class="c1"># [&quot;CCPA_PII&quot;, &quot;HIPAA_PHI&quot;, &quot;US_GOVERNMENT_IDS&quot;]</span>
+<span class="n">us_presets</span> <span class="o">=</span> <span class="n">get_presets_by_region</span><span class="p">(</span><span class="s2">"US"</span><span class="p">)</span>
+<span class="c1"># ["CCPA_PII", "HIPAA_PHI", "US_GOVERNMENT_IDS"]</span>
 
 <span class="c1"># By tag</span>
-<span class="n">healthcare</span> <span class="o">=</span> <span class="n">get_presets_by_tag</span><span class="p">(</span><span class="s2">&quot;healthcare&quot;</span><span class="p">)</span>
-<span class="c1"># [&quot;HIPAA_PHI&quot;]</span>
+<span class="n">healthcare</span> <span class="o">=</span> <span class="n">get_presets_by_tag</span><span class="p">(</span><span class="s2">"healthcare"</span><span class="p">)</span>
+<span class="c1"># ["HIPAA_PHI"]</span>
 </pre></div>
 </div>
 </section>
@@ -485,7 +485,7 @@ GDPR_PII_UK
 <p>This section lists every field covered by each preset. Use Ctrl+F to search for specific field names.</p>
 <hr class="docutils" />
 <section id="id1">
-<h3>Building Block Presets<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<span id="building-block-presets-1"></span><h3>Building Block Presets<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <section id="contact-info">
 <h4>CONTACT_INFO<a class="headerlink" href="#contact-info" title="Link to this heading"></a></h4>
 <p>Contact information fields:</p>
@@ -567,7 +567,7 @@ GDPR_PII_UK
 </section>
 <hr class="docutils" />
 <section id="id2">
-<h3>Regulation Presets<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<span id="regulation-presets-1"></span><h3>Regulation Presets<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <section id="credentials">
 <h4>CREDENTIALS<a class="headerlink" href="#credentials" title="Link to this heading"></a></h4>
 <p>Authentication and authorization secrets:</p>
@@ -648,51 +648,51 @@ GDPR_PII_UK
 <section id="best-practices">
 <h2>Best Practices<a class="headerlink" href="#best-practices" title="Link to this heading"></a></h2>
 <section id="use-presets-over-manual-configuration">
-<h3>1. Use Presets Over Manual Configuration<a class="headerlink" href="#use-presets-over-manual-configuration" title="Link to this heading"></a></h3>
+<span id="1-use-presets-over-manual-configuration"></span><h3>1. Use Presets Over Manual Configuration<a class="headerlink" href="#use-presets-over-manual-configuration" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Good: preset handles field list maintenance</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># Avoid: manual list is hard to maintain</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span>
-    <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="s2">&quot;phone&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>  <span class="c1"># 30+ fields</span>
+    <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">"phone"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>  <span class="c1"># 30+ fields</span>
 <span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
 <section id="combine-presets-for-multi-regulation">
-<h3>2. Combine Presets for Multi-Regulation<a class="headerlink" href="#combine-presets-for-multi-regulation" title="Link to this heading"></a></h3>
+<span id="2-combine-presets-for-multi-regulation"></span><h3>2. Combine Presets for Multi-Regulation<a class="headerlink" href="#combine-presets-for-multi-regulation" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Healthcare company processing payments</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">,</span> <span class="s2">&quot;PCI_DSS&quot;</span><span class="p">,</span> <span class="s2">&quot;CREDENTIALS&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="p">[</span><span class="s2">"HIPAA_PHI"</span><span class="p">,</span> <span class="s2">"PCI_DSS"</span><span class="p">,</span> <span class="s2">"CREDENTIALS"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="extend-presets-with-domain-specific-fields">
-<h3>3. Extend Presets with Domain-Specific Fields<a class="headerlink" href="#extend-presets-with-domain-specific-fields" title="Link to this heading"></a></h3>
+<span id="3-extend-presets-with-domain-specific-fields"></span><h3>3. Extend Presets with Domain-Specific Fields<a class="headerlink" href="#extend-presets-with-domain-specific-fields" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;internal_customer_id&quot;</span><span class="p">,</span> <span class="s2">&quot;crm_reference&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"internal_customer_id"</span><span class="p">,</span> <span class="s2">"crm_reference"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="audit-whats-covered">
-<h3>4. Audit What’s Covered<a class="headerlink" href="#audit-whats-covered" title="Link to this heading"></a></h3>
+<span id="4-audit-whats-covered"></span><h3>4. Audit What’s Covered<a class="headerlink" href="#audit-whats-covered" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># For compliance documentation</span>
-<span class="n">info</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="o">.</span><span class="n">get_redaction_preset_info</span><span class="p">(</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;HIPAA PHI fields covered:&quot;</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;fields&quot;</span><span class="p">]):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="o">.</span><span class="n">get_redaction_preset_info</span><span class="p">(</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"HIPAA PHI fields covered:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"fields"</span><span class="p">]):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  - </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="test-redaction-in-ci">
-<h3>5. Test Redaction in CI<a class="headerlink" href="#test-redaction-in-ci" title="Link to this heading"></a></h3>
+<span id="5-test-redaction-in-ci"></span><h3>5. Test Redaction in CI<a class="headerlink" href="#test-redaction-in-ci" title="Link to this heading"></a></h3>
 <p>See <a class="reference internal" href="testing.html"><span class="std std-doc">Testing Redaction</span></a> for comprehensive examples.</p>
 </section>
 </section>
@@ -732,7 +732,7 @@ GDPR_PII_UK
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

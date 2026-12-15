@@ -231,7 +231,7 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="examples-recipes">
-<h1>Examples &amp; Recipes<a class="headerlink" href="#examples-recipes" title="Link to this heading"></a></h1>
+<span id="examples--recipes"></span><h1>Examples &amp; Recipes<a class="headerlink" href="#examples-recipes" title="Link to this heading"></a></h1>
 <p>Real-world usage patterns and practical examples for fapilog.</p>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Examples &amp; Recipes</span></p>
@@ -282,14 +282,14 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
 
 <span class="c1"># Simple logging</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Application started&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Application started"</span><span class="p">)</span>
 
 <span class="c1"># With structured data</span>
 <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-    <span class="s2">&quot;User action&quot;</span><span class="p">,</span>
-    <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;123&quot;</span><span class="p">,</span>
-    <span class="n">action</span><span class="o">=</span><span class="s2">&quot;login&quot;</span><span class="p">,</span>
-    <span class="n">timestamp</span><span class="o">=</span><span class="s2">&quot;2024-01-15T10:30:00Z&quot;</span><span class="p">,</span>
+    <span class="s2">"User action"</span><span class="p">,</span>
+    <span class="n">user_id</span><span class="o">=</span><span class="s2">"123"</span><span class="p">,</span>
+    <span class="n">action</span><span class="o">=</span><span class="s2">"login"</span><span class="p">,</span>
+    <span class="n">timestamp</span><span class="o">=</span><span class="s2">"2024-01-15T10:30:00Z"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -301,11 +301,11 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
 
 <span class="c1"># Bind context for this request</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-123&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;user-456&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-123"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"user-456"</span><span class="p">)</span>
 
 <span class="c1"># Context automatically included</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Processing request&quot;</span><span class="p">)</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request completed&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Processing request"</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request completed"</span><span class="p">)</span>
 
 <span class="c1"># Output includes request_id and user_id automatically</span>
 <span class="c1"># Clear when done</span>
@@ -319,15 +319,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_logger</span>
 
 <span class="c1"># Configure rotating file logging</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;FAPILOG_SINK_CONFIG__ROTATING_FILE__DIRECTORY&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;./logs&quot;</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;FAPILOG_SINK_CONFIG__ROTATING_FILE__MAX_BYTES&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;1048576&quot;</span>  <span class="c1"># 1MB</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;FAPILOG_SINK_CONFIG__ROTATING_FILE__MAX_FILES&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;5&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"FAPILOG_SINK_CONFIG__ROTATING_FILE__DIRECTORY"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"./logs"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"FAPILOG_SINK_CONFIG__ROTATING_FILE__MAX_BYTES"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"1048576"</span>  <span class="c1"># 1MB</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"FAPILOG_SINK_CONFIG__ROTATING_FILE__MAX_FILES"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"5"</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">()</span>
 
 <span class="c1"># Logs go to rotating files</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Log message </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Log message </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -359,18 +359,18 @@
 
     <span class="k">try</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="n">request_id</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request started&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request started"</span><span class="p">)</span>
 
         <span class="c1"># Process request</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">process_request</span><span class="p">()</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request completed&quot;</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">,</span> <span class="n">duration_ms</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request completed"</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="s2">"success"</span><span class="p">,</span> <span class="n">duration_ms</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">result</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-            <span class="s2">&quot;Request failed&quot;</span><span class="p">,</span>
+            <span class="s2">"Request failed"</span><span class="p">,</span>
             <span class="n">exc</span><span class="o">=</span><span class="n">e</span><span class="p">,</span>
             <span class="n">error_type</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
             <span class="n">error_message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span>
@@ -388,7 +388,7 @@
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">process_items</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">runtime_async</span><span class="p">()</span> <span class="k">as</span> <span class="n">logger</span><span class="p">:</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Batch processing started&quot;</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Batch processing started"</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
 
         <span class="n">processed</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">failed</span> <span class="o">=</span> <span class="mi">0</span>
@@ -400,7 +400,7 @@
 
                 <span class="k">if</span> <span class="n">processed</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                        <span class="s2">&quot;Progress update&quot;</span><span class="p">,</span>
+                        <span class="s2">"Progress update"</span><span class="p">,</span>
                         <span class="n">processed</span><span class="o">=</span><span class="n">processed</span><span class="p">,</span>
                         <span class="n">total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">),</span>
                         <span class="n">progress_pct</span><span class="o">=</span><span class="p">(</span><span class="n">processed</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
@@ -409,13 +409,13 @@
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">failed</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-                    <span class="s2">&quot;Item processing failed&quot;</span><span class="p">,</span>
+                    <span class="s2">"Item processing failed"</span><span class="p">,</span>
                     <span class="n">item_id</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
                     <span class="n">exc</span><span class="o">=</span><span class="n">e</span><span class="p">,</span>
                 <span class="p">)</span>
 
         <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">&quot;Batch processing completed&quot;</span><span class="p">,</span>
+            <span class="s2">"Batch processing completed"</span><span class="p">,</span>
             <span class="n">total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">),</span>
             <span class="n">processed</span><span class="o">=</span><span class="n">processed</span><span class="p">,</span>
             <span class="n">failed</span><span class="o">=</span><span class="n">failed</span><span class="p">,</span>
@@ -435,16 +435,16 @@
         <span class="c1"># Attempt operation</span>
         <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">perform_operation</span><span class="p">()</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Operation successful&quot;</span><span class="p">,</span> <span class="n">operation</span><span class="o">=</span><span class="s2">&quot;risky_operation&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Operation successful"</span><span class="p">,</span> <span class="n">operation</span><span class="o">=</span><span class="s2">"risky_operation"</span><span class="p">,</span> <span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">result</span>
 
     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="c1"># Handle specific error type</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="s2">&quot;Operation failed with invalid input&quot;</span><span class="p">,</span>
-            <span class="n">operation</span><span class="o">=</span><span class="s2">&quot;risky_operation&quot;</span><span class="p">,</span>
-            <span class="n">error_type</span><span class="o">=</span><span class="s2">&quot;ValueError&quot;</span><span class="p">,</span>
+            <span class="s2">"Operation failed with invalid input"</span><span class="p">,</span>
+            <span class="n">operation</span><span class="o">=</span><span class="s2">"risky_operation"</span><span class="p">,</span>
+            <span class="n">error_type</span><span class="o">=</span><span class="s2">"ValueError"</span><span class="p">,</span>
             <span class="n">error_message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span>
             <span class="n">input_data</span><span class="o">=</span><span class="n">get_input_data</span><span class="p">(),</span>
         <span class="p">)</span>
@@ -453,9 +453,9 @@
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="c1"># Handle unexpected errors</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-            <span class="s2">&quot;Operation failed unexpectedly&quot;</span><span class="p">,</span>
+            <span class="s2">"Operation failed unexpectedly"</span><span class="p">,</span>
             <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">operation</span><span class="o">=</span><span class="s2">&quot;risky_operation&quot;</span><span class="p">,</span>
+            <span class="n">operation</span><span class="o">=</span><span class="s2">"risky_operation"</span><span class="p">,</span>
             <span class="n">error_type</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
             <span class="n">error_message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span>
             <span class="n">context</span><span class="o">=</span><span class="n">get_operation_context</span><span class="p">(),</span>
@@ -523,7 +523,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

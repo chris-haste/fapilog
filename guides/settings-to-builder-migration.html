@@ -437,11 +437,11 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span>
-        <span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
+        <span class="n">log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
     <span class="p">)</span>
 <span class="p">)</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;app&quot;</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"app"</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>After (Builder):</strong></p>
@@ -449,8 +449,8 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">&quot;app&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="s2">"app"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -466,13 +466,13 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span>
-        <span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">],</span>
+        <span class="n">log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">],</span>
     <span class="p">),</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">rotating_file</span><span class="o">=</span><span class="n">RotatingFileSinkSettings</span><span class="p">(</span>
-            <span class="n">directory</span><span class="o">=</span><span class="s2">&quot;/var/log/myapp&quot;</span><span class="p">,</span>
-            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;50 MB&quot;</span><span class="p">,</span>
+            <span class="n">directory</span><span class="o">=</span><span class="s2">"/var/log/myapp"</span><span class="p">,</span>
+            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"50 MB"</span><span class="p">,</span>
             <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
             <span class="n">compress_rotated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span>
@@ -486,10 +486,10 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_file</span><span class="p">(</span>
-        <span class="s2">&quot;/var/log/myapp&quot;</span><span class="p">,</span>
-        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;50 MB&quot;</span><span class="p">,</span>
+        <span class="s2">"/var/log/myapp"</span><span class="p">,</span>
+        <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"50 MB"</span><span class="p">,</span>
         <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
         <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
@@ -507,16 +507,16 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span>
-        <span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">],</span>
+        <span class="n">log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">],</span>
         <span class="n">sink_circuit_breaker_enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">sink_circuit_breaker_failure_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
         <span class="n">sink_circuit_breaker_recovery_timeout_seconds</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">cloudwatch</span><span class="o">=</span><span class="n">CloudWatchSinkSettings</span><span class="p">(</span>
-            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span>
-            <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
+            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">"/myapp/prod"</span><span class="p">,</span>
+            <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">),</span>
 <span class="p">)</span>
@@ -528,12 +528,12 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_circuit_breaker</span><span class="p">(</span>
         <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">failure_threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
-        <span class="n">recovery_timeout</span><span class="o">=</span><span class="s2">&quot;30s&quot;</span><span class="p">,</span>
+        <span class="n">recovery_timeout</span><span class="o">=</span><span class="s2">"30s"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -549,9 +549,9 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span>
-        <span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
-        <span class="n">filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sampling&quot;</span><span class="p">,</span> <span class="s2">&quot;rate_limit&quot;</span><span class="p">],</span>
+        <span class="n">log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
+        <span class="n">filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"sampling"</span><span class="p">,</span> <span class="s2">"rate_limit"</span><span class="p">],</span>
     <span class="p">),</span>
     <span class="n">filter_config</span><span class="o">=</span><span class="n">FilterConfig</span><span class="p">(</span>
         <span class="n">sampling</span><span class="o">=</span><span class="n">SamplingFilterSettings</span><span class="p">(</span><span class="n">sample_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">),</span>
@@ -569,7 +569,7 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_sampling</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_rate_limit</span><span class="p">(</span><span class="n">capacity</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">refill_rate</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
@@ -587,17 +587,17 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span>
-        <span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
-        <span class="n">redactors</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;field_mask&quot;</span><span class="p">,</span> <span class="s2">&quot;regex_mask&quot;</span><span class="p">,</span> <span class="s2">&quot;url_credentials&quot;</span><span class="p">],</span>
+        <span class="n">log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
+        <span class="n">redactors</span><span class="o">=</span><span class="p">[</span><span class="s2">"field_mask"</span><span class="p">,</span> <span class="s2">"regex_mask"</span><span class="p">,</span> <span class="s2">"url_credentials"</span><span class="p">],</span>
     <span class="p">),</span>
     <span class="n">redactor_config</span><span class="o">=</span><span class="n">RedactorConfig</span><span class="p">(</span>
         <span class="n">field_mask</span><span class="o">=</span><span class="n">FieldMaskSettings</span><span class="p">(</span>
-            <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">],</span>
-            <span class="n">mask_string</span><span class="o">=</span><span class="s2">&quot;[REDACTED]&quot;</span><span class="p">,</span>
+            <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">],</span>
+            <span class="n">mask_string</span><span class="o">=</span><span class="s2">"[REDACTED]"</span><span class="p">,</span>
         <span class="p">),</span>
         <span class="n">regex_mask</span><span class="o">=</span><span class="n">RegexMaskSettings</span><span class="p">(</span>
-            <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;(?i).*secret.*&quot;</span><span class="p">],</span>
+            <span class="n">patterns</span><span class="o">=</span><span class="p">[</span><span class="s2">"(?i).*secret.*"</span><span class="p">],</span>
         <span class="p">),</span>
     <span class="p">),</span>
 <span class="p">)</span>
@@ -609,10 +609,10 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">([</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="s2">&quot;[REDACTED]&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_regex_mask</span><span class="p">([</span><span class="s2">&quot;(?i).*secret.*&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">([</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="s2">"[REDACTED]"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_regex_mask</span><span class="p">([</span><span class="s2">"(?i).*secret.*"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">with_url_credential_redaction</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -628,21 +628,21 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span>
-        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">,</span> <span class="s2">&quot;cloudwatch&quot;</span><span class="p">],</span>
+        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">,</span> <span class="s2">"cloudwatch"</span><span class="p">],</span>
     <span class="p">),</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">cloudwatch</span><span class="o">=</span><span class="n">CloudWatchSinkSettings</span><span class="p">(</span>
-            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">&quot;/myapp/errors&quot;</span><span class="p">,</span>
-            <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
+            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">"/myapp/errors"</span><span class="p">,</span>
+            <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">),</span>
     <span class="n">sink_routing</span><span class="o">=</span><span class="n">SinkRoutingSettings</span><span class="p">(</span>
         <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">]},</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"WARNING"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">]},</span>
         <span class="p">],</span>
-        <span class="n">fallback_sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
+        <span class="n">fallback_sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
     <span class="p">),</span>
 <span class="p">)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
@@ -654,13 +654,13 @@
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/errors&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/errors"</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_routing</span><span class="p">(</span>
         <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;cloudwatch&quot;</span><span class="p">]},</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cloudwatch"</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"WARNING"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">]},</span>
         <span class="p">],</span>
-        <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;stdout_json&quot;</span><span class="p">],</span>
+        <span class="n">fallback</span><span class="o">=</span><span class="p">[</span><span class="s2">"stdout_json"</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -685,11 +685,11 @@
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">core</span><span class="o">=</span><span class="n">CoreSettings</span><span class="p">(</span>
-        <span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span>
-        <span class="n">app_name</span><span class="o">=</span><span class="s2">&quot;my-service&quot;</span><span class="p">,</span>
-        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;rotating_file&quot;</span><span class="p">,</span> <span class="s2">&quot;cloudwatch&quot;</span><span class="p">],</span>
-        <span class="n">filters</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sampling&quot;</span><span class="p">],</span>
-        <span class="n">redactors</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;field_mask&quot;</span><span class="p">,</span> <span class="s2">&quot;url_credentials&quot;</span><span class="p">],</span>
+        <span class="n">log_level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">,</span>
+        <span class="n">app_name</span><span class="o">=</span><span class="s2">"my-service"</span><span class="p">,</span>
+        <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="s2">"rotating_file"</span><span class="p">,</span> <span class="s2">"cloudwatch"</span><span class="p">],</span>
+        <span class="n">filters</span><span class="o">=</span><span class="p">[</span><span class="s2">"sampling"</span><span class="p">],</span>
+        <span class="n">redactors</span><span class="o">=</span><span class="p">[</span><span class="s2">"field_mask"</span><span class="p">,</span> <span class="s2">"url_credentials"</span><span class="p">],</span>
         <span class="n">max_queue_size</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span>
         <span class="n">batch_max_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
         <span class="n">worker_count</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
@@ -700,14 +700,14 @@
     <span class="p">),</span>
     <span class="n">sink_config</span><span class="o">=</span><span class="n">SinkConfig</span><span class="p">(</span>
         <span class="n">rotating_file</span><span class="o">=</span><span class="n">RotatingFileSinkSettings</span><span class="p">(</span>
-            <span class="n">directory</span><span class="o">=</span><span class="s2">&quot;logs/app&quot;</span><span class="p">,</span>
-            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;100 MB&quot;</span><span class="p">,</span>
+            <span class="n">directory</span><span class="o">=</span><span class="s2">"logs/app"</span><span class="p">,</span>
+            <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"100 MB"</span><span class="p">,</span>
             <span class="n">max_files</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
             <span class="n">compress_rotated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">),</span>
         <span class="n">cloudwatch</span><span class="o">=</span><span class="n">CloudWatchSinkSettings</span><span class="p">(</span>
-            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span>
-            <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
+            <span class="n">log_group_name</span><span class="o">=</span><span class="s2">"/myapp/prod"</span><span class="p">,</span>
+            <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">),</span>
     <span class="n">filter_config</span><span class="o">=</span><span class="n">FilterConfig</span><span class="p">(</span>
@@ -715,7 +715,7 @@
     <span class="p">),</span>
     <span class="n">redactor_config</span><span class="o">=</span><span class="n">RedactorConfig</span><span class="p">(</span>
         <span class="n">field_mask</span><span class="o">=</span><span class="n">FieldMaskSettings</span><span class="p">(</span>
-            <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">],</span>
+            <span class="n">fields_to_mask</span><span class="o">=</span><span class="p">[</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">],</span>
         <span class="p">),</span>
     <span class="p">),</span>
 <span class="p">)</span>
@@ -727,18 +727,18 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">&quot;INFO&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">with_app_name</span><span class="p">(</span><span class="s2">&quot;my-service&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_level</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_app_name</span><span class="p">(</span><span class="s2">"my-service"</span><span class="p">)</span>
 
     <span class="c1"># Sinks</span>
-    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">&quot;logs/app&quot;</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">&quot;100 MB&quot;</span><span class="p">,</span> <span class="n">max_files</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_file</span><span class="p">(</span><span class="s2">"logs/app"</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="s2">"100 MB"</span><span class="p">,</span> <span class="n">max_files</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">)</span>
 
     <span class="c1"># Filters</span>
     <span class="o">.</span><span class="n">with_sampling</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
     <span class="c1"># Redaction</span>
-    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">([</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;api_key&quot;</span><span class="p">,</span> <span class="s2">&quot;ssn&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_field_mask</span><span class="p">([</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">,</span> <span class="s2">"ssn"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">with_url_credential_redaction</span><span class="p">()</span>
 
     <span class="c1"># Performance</span>
@@ -776,7 +776,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="c1"># Use preset based on environment</span>
-<span class="n">preset</span> <span class="o">=</span> <span class="s2">&quot;production&quot;</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;ENV&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;production&quot;</span> <span class="k">else</span> <span class="s2">&quot;dev&quot;</span>
+<span class="n">preset</span> <span class="o">=</span> <span class="s2">"production"</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"ENV"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"production"</span> <span class="k">else</span> <span class="s2">"dev"</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="n">preset</span><span class="p">)</span>
@@ -826,7 +826,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

@@ -276,7 +276,7 @@
 <section id="common-issues">
 <h2>Common Issues<a class="headerlink" href="#common-issues" title="Link to this heading"></a></h2>
 <section id="logs-are-dropped-under-load">
-<h3>1. Logs Are Dropped Under Load<a class="headerlink" href="#logs-are-dropped-under-load" title="Link to this heading"></a></h3>
+<span id="1-logs-are-dropped-under-load"></span><h3>1. Logs Are Dropped Under Load<a class="headerlink" href="#logs-are-dropped-under-load" title="Link to this heading"></a></h3>
 <p><strong>Symptoms:</strong></p>
 <ul class="simple">
 <li><p>Log messages disappear during high traffic</p></li>
@@ -303,7 +303,7 @@
 </div>
 </section>
 <section id="context-values-missing">
-<h3>2. Context Values Missing<a class="headerlink" href="#context-values-missing" title="Link to this heading"></a></h3>
+<span id="2-context-values-missing"></span><h3>2. Context Values Missing<a class="headerlink" href="#context-values-missing" title="Link to this heading"></a></h3>
 <p><strong>Symptoms:</strong></p>
 <ul class="simple">
 <li><p>Request ID not appearing in logs</p></li>
@@ -325,7 +325,7 @@
     <span class="n">logger</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="n">request_id</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
 
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Request started&quot;</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Request started"</span><span class="p">)</span>
         <span class="c1"># ... process request ...</span>
     <span class="k">finally</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">clear_context</span><span class="p">()</span>  <span class="c1"># Clean up context</span>
@@ -333,7 +333,7 @@
 </div>
 </section>
 <section id="file-sink-not-rotating">
-<h3>3. File Sink Not Rotating<a class="headerlink" href="#file-sink-not-rotating" title="Link to this heading"></a></h3>
+<span id="3-file-sink-not-rotating"></span><h3>3. File Sink Not Rotating<a class="headerlink" href="#file-sink-not-rotating" title="Link to this heading"></a></h3>
 <p><strong>Symptoms:</strong></p>
 <ul class="simple">
 <li><p>Log files grow indefinitely</p></li>
@@ -360,7 +360,7 @@ sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</sp
 </div>
 </section>
 <section id="serialization-errors">
-<h3>4. Serialization Errors<a class="headerlink" href="#serialization-errors" title="Link to this heading"></a></h3>
+<span id="4-serialization-errors"></span><h3>4. Serialization Errors<a class="headerlink" href="#serialization-errors" title="Link to this heading"></a></h3>
 <p><strong>Symptoms:</strong></p>
 <ul class="simple">
 <li><p>JSON encoding errors in logs</p></li>
@@ -380,18 +380,18 @@ sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</sp
 
 <span class="c1"># Convert complex objects to simple types</span>
 <span class="n">user_data</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>  <span class="c1"># Simple types only</span>
-    <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">,</span>
-    <span class="s2">&quot;created_at&quot;</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">created_at</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>  <span class="c1"># Convert datetime</span>
-    <span class="s2">&quot;preferences&quot;</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">preferences</span><span class="p">)</span>  <span class="c1"># Convert to dict</span>
+    <span class="s2">"user_id"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>  <span class="c1"># Simple types only</span>
+    <span class="s2">"username"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">username</span><span class="p">,</span>
+    <span class="s2">"created_at"</span><span class="p">:</span> <span class="n">user</span><span class="o">.</span><span class="n">created_at</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>  <span class="c1"># Convert datetime</span>
+    <span class="s2">"preferences"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">preferences</span><span class="p">)</span>  <span class="c1"># Convert to dict</span>
 <span class="p">}</span>
 
-<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;User data&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">user_data</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"User data"</span><span class="p">,</span> <span class="o">**</span><span class="n">user_data</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="pii-showing-despite-redaction">
-<h3>5. PII Showing Despite Redaction<a class="headerlink" href="#pii-showing-despite-redaction" title="Link to this heading"></a></h3>
+<span id="5-pii-showing-despite-redaction"></span><h3>5. PII Showing Despite Redaction<a class="headerlink" href="#pii-showing-despite-redaction" title="Link to this heading"></a></h3>
 <p><strong>Symptoms:</strong></p>
 <ul class="simple">
 <li><p>Passwords visible in logs</p></li>
@@ -515,7 +515,7 @@ sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</sp
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

@@ -271,7 +271,7 @@
 </section>
 <hr class="docutils" />
 <section id="add-on-spotlight-tamper-evident-logging-kms-vault">
-<h2>Add-on spotlight: Tamper-Evident Logging + KMS/Vault<a class="headerlink" href="#add-on-spotlight-tamper-evident-logging-kms-vault" title="Link to this heading"></a></h2>
+<span id="add-on-spotlight-tamper-evident-logging--kmsvault"></span><h2>Add-on spotlight: Tamper-Evident Logging + KMS/Vault<a class="headerlink" href="#add-on-spotlight-tamper-evident-logging-kms-vault" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>What</strong>: <code class="docutils literal notranslate"><span class="pre">fapilog-tamper</span></code> add-on that adds per-record MAC/signatures, sealed manifests, and cross-file chain verification.</p></li>
 <li><p><strong>Key management</strong>: Integrates with AWS KMS, GCP KMS, Azure Key Vault, and HashiCorp Vault (including KMS-native signing so keys never leave the provider). Optional extras: <code class="docutils literal notranslate"><span class="pre">fapilog-tamper[all-kms]</span></code>.</p></li>
@@ -342,24 +342,24 @@
 <span class="c1"># Initialize audit trail</span>
 <span class="n">audit</span> <span class="o">=</span> <span class="n">AuditTrail</span><span class="p">(</span>
     <span class="n">policy</span><span class="o">=</span><span class="n">CompliancePolicy</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">ComplianceLevel</span><span class="o">.</span><span class="n">SOC2</span><span class="p">),</span>
-    <span class="n">storage_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./audit_logs&quot;</span><span class="p">),</span>
+    <span class="n">storage_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"./audit_logs"</span><span class="p">),</span>
 <span class="p">)</span>
 <span class="k">await</span> <span class="n">audit</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
 
 <span class="c1"># Log security events</span>
 <span class="k">await</span> <span class="n">audit</span><span class="o">.</span><span class="n">log_security_event</span><span class="p">(</span>
     <span class="n">AuditEventType</span><span class="o">.</span><span class="n">AUTHENTICATION_FAILED</span><span class="p">,</span>
-    <span class="s2">&quot;Login attempt failed&quot;</span><span class="p">,</span>
-    <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;user@example.com&quot;</span><span class="p">,</span>
-    <span class="n">client_ip</span><span class="o">=</span><span class="s2">&quot;192.168.1.100&quot;</span><span class="p">,</span>
+    <span class="s2">"Login attempt failed"</span><span class="p">,</span>
+    <span class="n">user_id</span><span class="o">=</span><span class="s2">"user@example.com"</span><span class="p">,</span>
+    <span class="n">client_ip</span><span class="o">=</span><span class="s2">"192.168.1.100"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># Log data access for compliance</span>
 <span class="k">await</span> <span class="n">audit</span><span class="o">.</span><span class="n">log_data_access</span><span class="p">(</span>
-    <span class="n">resource</span><span class="o">=</span><span class="s2">&quot;customer_records&quot;</span><span class="p">,</span>
-    <span class="n">operation</span><span class="o">=</span><span class="s2">&quot;read&quot;</span><span class="p">,</span>
-    <span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;admin@example.com&quot;</span><span class="p">,</span>
-    <span class="n">data_classification</span><span class="o">=</span><span class="s2">&quot;confidential&quot;</span><span class="p">,</span>
+    <span class="n">resource</span><span class="o">=</span><span class="s2">"customer_records"</span><span class="p">,</span>
+    <span class="n">operation</span><span class="o">=</span><span class="s2">"read"</span><span class="p">,</span>
+    <span class="n">user_id</span><span class="o">=</span><span class="s2">"admin@example.com"</span><span class="p">,</span>
+    <span class="n">data_classification</span><span class="o">=</span><span class="s2">"confidential"</span><span class="p">,</span>
     <span class="n">contains_pii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -422,10 +422,10 @@
 <span class="c1"># result = await audit.verify_chain_from_storage()</span>
 
 <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">valid</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✓ </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">events_checked</span><span class="si">}</span><span class="s2"> events verified&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✓ </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">events_checked</span><span class="si">}</span><span class="s2"> events verified"</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✗ Chain broken at sequence </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">first_invalid_sequence</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Error: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">error_message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✗ Chain broken at sequence </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">first_invalid_sequence</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Error: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">error_message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -443,14 +443,14 @@
 <section id="data-protection">
 <h2>Data Protection<a class="headerlink" href="#data-protection" title="Link to this heading"></a></h2>
 <section id="pii-phi-classification">
-<h3>PII/PHI Classification<a class="headerlink" href="#pii-phi-classification" title="Link to this heading"></a></h3>
+<span id="piiphi-classification"></span><h3>PII/PHI Classification<a class="headerlink" href="#pii-phi-classification" title="Link to this heading"></a></h3>
 <p>Flag events containing sensitive data:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">audit</span><span class="o">.</span><span class="n">log_data_access</span><span class="p">(</span>
-    <span class="n">resource</span><span class="o">=</span><span class="s2">&quot;patient_records&quot;</span><span class="p">,</span>
-    <span class="n">operation</span><span class="o">=</span><span class="s2">&quot;read&quot;</span><span class="p">,</span>
+    <span class="n">resource</span><span class="o">=</span><span class="s2">"patient_records"</span><span class="p">,</span>
+    <span class="n">operation</span><span class="o">=</span><span class="s2">"read"</span><span class="p">,</span>
     <span class="n">contains_pii</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>    <span class="c1"># Personally Identifiable Information</span>
     <span class="n">contains_phi</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>    <span class="c1"># Protected Health Information (HIPAA)</span>
-    <span class="n">data_classification</span><span class="o">=</span><span class="s2">&quot;restricted&quot;</span><span class="p">,</span>
+    <span class="n">data_classification</span><span class="o">=</span><span class="s2">"restricted"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -461,18 +461,18 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
 <span class="c1"># HIPAA: Protects PHI (18 identifier categories)</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"HIPAA_PHI"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># GDPR: Protects EU personal data</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># PCI-DSS: Protects cardholder data</span>
-<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;PCI_DSS&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"PCI_DSS"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
 <span class="c1"># Multiple regulations</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;HIPAA_PHI&quot;</span><span class="p">,</span> <span class="s2">&quot;PCI_DSS&quot;</span><span class="p">,</span> <span class="s2">&quot;CREDENTIALS&quot;</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="p">[</span><span class="s2">"HIPAA_PHI"</span><span class="p">,</span> <span class="s2">"PCI_DSS"</span><span class="p">,</span> <span class="s2">"CREDENTIALS"</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -529,8 +529,8 @@
 
 <span class="n">access</span> <span class="o">=</span> <span class="n">AccessControlSettings</span><span class="p">(</span>
     <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">auth_mode</span><span class="o">=</span><span class="s2">&quot;oauth2&quot;</span><span class="p">,</span>  <span class="c1"># Options: none, basic, token, oauth2</span>
-    <span class="n">allowed_roles</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;admin&quot;</span><span class="p">,</span> <span class="s2">&quot;auditor&quot;</span><span class="p">,</span> <span class="s2">&quot;system&quot;</span><span class="p">],</span>
+    <span class="n">auth_mode</span><span class="o">=</span><span class="s2">"oauth2"</span><span class="p">,</span>  <span class="c1"># Options: none, basic, token, oauth2</span>
+    <span class="n">allowed_roles</span><span class="o">=</span><span class="p">[</span><span class="s2">"admin"</span><span class="p">,</span> <span class="s2">"auditor"</span><span class="p">,</span> <span class="s2">"system"</span><span class="p">],</span>
     <span class="n">require_admin_for_sensitive_ops</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">allow_anonymous_read</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">allow_anonymous_write</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -540,7 +540,7 @@
 <span class="n">result</span> <span class="o">=</span> <span class="n">validate_access_control</span><span class="p">(</span><span class="n">access</span><span class="p">)</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">field</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">field</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Integration responsibility:</strong> Use these settings to configure your authentication middleware, API gateway, or application-level access checks. For example:</p>
@@ -549,7 +549,7 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">settings</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
         <span class="k">return</span>
     <span class="k">if</span> <span class="n">role</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">settings</span><span class="o">.</span><span class="n">allowed_roles</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="s2">&quot;Insufficient permissions&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="s2">"Insufficient permissions"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -575,7 +575,7 @@
 
 <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">field</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">field</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Example validation output:</strong></p>
@@ -603,7 +603,7 @@
 <p><strong>Option 1: Custom sink for alert routing</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ComplianceAlertSink</span><span class="p">:</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;log_level&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;SECURITY&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"log_level"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"SECURITY"</span><span class="p">:</span>
             <span class="k">await</span> <span class="n">send_to_pagerduty</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
             <span class="k">await</span> <span class="n">send_to_slack</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
 </pre></div>
@@ -728,7 +728,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

@@ -229,7 +229,7 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="migrating-from-setup-logging-to-fastapibuilder">
-<h1>Migrating from setup_logging() to FastAPIBuilder<a class="headerlink" href="#migrating-from-setup-logging-to-fastapibuilder" title="Link to this heading"></a></h1>
+<span id="migrating-from-setup_logging-to-fastapibuilder"></span><h1>Migrating from setup_logging() to FastAPIBuilder<a class="headerlink" href="#migrating-from-setup-logging-to-fastapibuilder" title="Link to this heading"></a></h1>
 <p>This guide helps you migrate from the deprecated <code class="docutils literal notranslate"><span class="pre">setup_logging()</span></code> function to the new <code class="docutils literal notranslate"><span class="pre">FastAPIBuilder</span></code> class.</p>
 <section id="why-migrate">
 <h2>Why migrate?<a class="headerlink" href="#why-migrate" title="Link to this heading"></a></h2>
@@ -249,11 +249,11 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">setup_logging</span><span class="p">(</span>
-        <span class="n">preset</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-        <span class="n">skip_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">],</span>
+        <span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
+        <span class="n">skip_paths</span><span class="o">=</span><span class="p">[</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">],</span>
         <span class="n">sample_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
         <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;user-agent&quot;</span><span class="p">],</span>
+        <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"user-agent"</span><span class="p">],</span>
         <span class="n">log_errors_on_skip</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
 <span class="p">)</span>
@@ -266,10 +266,10 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">sample_rate</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;user-agent&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"user-agent"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">log_errors_on_skip</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -318,17 +318,17 @@
 <p>With <code class="docutils literal notranslate"><span class="pre">FastAPIBuilder</span></code>, you now have access to all core fapilog options:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="c1"># FastAPI-specific</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">sample_rate</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
         <span class="c1"># Core options (not available with setup_logging)</span>
         <span class="o">.</span><span class="n">with_backpressure</span><span class="p">(</span><span class="n">drop_on_full</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_sampling</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># Log-level sampling</span>
-        <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">&quot;GDPR_PII&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"GDPR_PII"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_queue_size</span><span class="p">(</span><span class="mi">50000</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_batch_size</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">&quot;/myapp/prod&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="s2">"/myapp/prod"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -372,7 +372,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

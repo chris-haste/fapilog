@@ -890,16 +890,16 @@ well as numeric values. Rotation intervals also accept <code class="docutils lit
 <section id="deployment-examples">
 <h2>Deployment Examples<a class="headerlink" href="#deployment-examples" title="Link to this heading"></a></h2>
 <section id="kubernetes-configmap-env">
-<h3>Kubernetes (ConfigMap/Env)<a class="headerlink" href="#kubernetes-configmap-env" title="Link to this heading"></a></h3>
+<span id="kubernetes-configmapenv"></span><h3>Kubernetes (ConfigMap/Env)<a class="headerlink" href="#kubernetes-configmap-env" title="Link to this heading"></a></h3>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConfigMap</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fapilog-config</span>
 <span class="nt">data</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">FAPILOG_CORE__LOG_LEVEL</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;INFO&quot;</span>
-<span class="w">  </span><span class="nt">FAPILOG_CORE__SINKS</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;[&quot;cloudwatch&quot;]&#39;</span>
-<span class="w">  </span><span class="nt">FAPILOG_CLOUDWATCH__LOG_GROUP_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/myapp/prod&quot;</span>
-<span class="w">  </span><span class="nt">FAPILOG_CLOUDWATCH__REGION</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;us-east-1&quot;</span>
+<span class="w">  </span><span class="nt">FAPILOG_CORE__LOG_LEVEL</span><span class="p">:</span><span class="w"> </span><span class="s">"INFO"</span>
+<span class="w">  </span><span class="nt">FAPILOG_CORE__SINKS</span><span class="p">:</span><span class="w"> </span><span class="s">'["cloudwatch"]'</span>
+<span class="w">  </span><span class="nt">FAPILOG_CLOUDWATCH__LOG_GROUP_NAME</span><span class="p">:</span><span class="w"> </span><span class="s">"/myapp/prod"</span>
+<span class="w">  </span><span class="nt">FAPILOG_CLOUDWATCH__REGION</span><span class="p">:</span><span class="w"> </span><span class="s">"us-east-1"</span>
 </pre></div>
 </div>
 </section>
@@ -909,17 +909,17 @@ well as numeric values. Rotation intervals also accept <code class="docutils lit
 <span class="w">  </span><span class="nt">app</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">FAPILOG_CORE__LOG_LEVEL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DEBUG</span>
-<span class="w">      </span><span class="nt">FAPILOG_CORE__SINKS</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;[&quot;loki&quot;]&#39;</span>
+<span class="w">      </span><span class="nt">FAPILOG_CORE__SINKS</span><span class="p">:</span><span class="w"> </span><span class="s">'["loki"]'</span>
 <span class="w">      </span><span class="nt">FAPILOG_LOKI__URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://loki:3100</span>
-<span class="w">      </span><span class="nt">FAPILOG_LOKI__LABELS</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;{&quot;service&quot;:&quot;app&quot;,&quot;env&quot;:&quot;dev&quot;}&#39;</span>
+<span class="w">      </span><span class="nt">FAPILOG_LOKI__LABELS</span><span class="p">:</span><span class="w"> </span><span class="s">'{"service":"app","env":"dev"}'</span>
 </pre></div>
 </div>
 </section>
 <section id="heroku-railway">
-<h3>Heroku / Railway<a class="headerlink" href="#heroku-railway" title="Link to this heading"></a></h3>
+<span id="heroku--railway"></span><h3>Heroku / Railway<a class="headerlink" href="#heroku-railway" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>heroku<span class="w"> </span>config:set<span class="w"> </span><span class="nv">FAPILOG_CORE__LOG_LEVEL</span><span class="o">=</span>INFO
 heroku<span class="w"> </span>config:set<span class="w"> </span><span class="nv">FAPILOG_POSTGRES__DSN</span><span class="o">=</span><span class="nv">$DATABASE_URL</span>
-heroku<span class="w"> </span>config:set<span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">&#39;[&quot;postgres&quot;]&#39;</span>
+heroku<span class="w"> </span>config:set<span class="w"> </span><span class="nv">FAPILOG_CORE__SINKS</span><span class="o">=</span><span class="s1">'["postgres"]'</span>
 </pre></div>
 </div>
 </section>
@@ -955,7 +955,7 @@ heroku<span class="w"> </span>config:set<span class="w"> </span><span class="nv"
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

@@ -256,18 +256,18 @@
 </div>
 </section>
 <section id="create-task-with-context">
-<h2>create_task_with_context<a class="headerlink" href="#create-task-with-context" title="Link to this heading"></a></h2>
+<span id="create_task_with_context"></span><h2>create_task_with_context<a class="headerlink" href="#create-task-with-context" title="Link to this heading"></a></h2>
 <p>Use this when spawning background tasks that need access to the current logging context.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">fapilog</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">background_work</span><span class="p">():</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;background task&quot;</span><span class="p">)</span>  <span class="c1"># includes request_id from parent</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"background task"</span><span class="p">)</span>  <span class="c1"># includes request_id from parent</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-123&quot;</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;main task&quot;</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-123"</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"main task"</span><span class="p">)</span>
 
     <span class="c1"># Without helper - context may be lost</span>
     <span class="n">task1</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">background_work</span><span class="p">())</span>
@@ -282,14 +282,14 @@
 <h3>With Task Names<a class="headerlink" href="#with-task-names" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">task</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">create_task_with_context</span><span class="p">(</span>
     <span class="n">background_work</span><span class="p">(),</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;process-order-123&quot;</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"process-order-123"</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="run-in-executor-with-context">
-<h2>run_in_executor_with_context<a class="headerlink" href="#run-in-executor-with-context" title="Link to this heading"></a></h2>
+<span id="run_in_executor_with_context"></span><h2>run_in_executor_with_context<a class="headerlink" href="#run-in-executor-with-context" title="Link to this heading"></a></h2>
 <p>Use this when running synchronous code in a thread pool while preserving context.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span>
@@ -298,10 +298,10 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">sync_work</span><span class="p">():</span>
     <span class="c1"># Context variables from caller are available here</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;sync work in thread&quot;</span><span class="p">)</span>  <span class="c1"># includes request_id</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"sync work in thread"</span><span class="p">)</span>  <span class="c1"># includes request_id</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-456&quot;</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-456"</span><span class="p">)</span>
     <span class="n">executor</span> <span class="o">=</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
     <span class="c1"># Context preserved in the executor thread</span>
@@ -315,13 +315,13 @@
 <h3>Passing Arguments<a class="headerlink" href="#passing-arguments" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">process_item</span><span class="p">(</span><span class="n">item_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;processing&quot;</span><span class="p">,</span> <span class="n">item_id</span><span class="o">=</span><span class="n">item_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;done&quot;</span><span class="p">}</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"processing"</span><span class="p">,</span> <span class="n">item_id</span><span class="o">=</span><span class="n">item_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"done"</span><span class="p">}</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">run_in_executor_with_context</span><span class="p">(</span>
     <span class="n">executor</span><span class="p">,</span>
     <span class="n">process_item</span><span class="p">,</span>
-    <span class="s2">&quot;item-123&quot;</span><span class="p">,</span>
+    <span class="s2">"item-123"</span><span class="p">,</span>
     <span class="n">priority</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
@@ -329,7 +329,7 @@
 </section>
 </section>
 <section id="preserve-context-decorator">
-<h2>preserve_context Decorator<a class="headerlink" href="#preserve-context-decorator" title="Link to this heading"></a></h2>
+<span id="preserve_context-decorator"></span><h2>preserve_context Decorator<a class="headerlink" href="#preserve-context-decorator" title="Link to this heading"></a></h2>
 <p>Use this decorator on async functions that may be scheduled as tasks, ensuring they always preserve context from their call site.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">fapilog</span>
@@ -337,10 +337,10 @@
 <span class="nd">@fapilog</span><span class="o">.</span><span class="n">preserve_context</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">worker</span><span class="p">():</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;worker&quot;</span><span class="p">)</span>  <span class="c1"># has parent context</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"worker"</span><span class="p">)</span>  <span class="c1"># has parent context</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="o">=</span><span class="s2">&quot;user-789&quot;</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="o">=</span><span class="s2">"user-789"</span><span class="p">)</span>
 
     <span class="c1"># Even when scheduled as task, context is preserved</span>
     <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">worker</span><span class="p">(),</span> <span class="n">worker</span><span class="p">())</span>
@@ -357,20 +357,20 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">contextvars</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">fapilog</span>
 
-<span class="n">request_id</span> <span class="o">=</span> <span class="n">contextvars</span><span class="o">.</span><span class="n">ContextVar</span><span class="p">(</span><span class="s2">&quot;request_id&quot;</span><span class="p">)</span>
+<span class="n">request_id</span> <span class="o">=</span> <span class="n">contextvars</span><span class="o">.</span><span class="n">ContextVar</span><span class="p">(</span><span class="s2">"request_id"</span><span class="p">)</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">child_task</span><span class="p">():</span>
     <span class="c1"># This modification is local to the child</span>
-    <span class="n">request_id</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;child-override&quot;</span><span class="p">)</span>
+    <span class="n">request_id</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"child-override"</span><span class="p">)</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">request_id</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;parent-value&quot;</span><span class="p">)</span>
+    <span class="n">request_id</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"parent-value"</span><span class="p">)</span>
 
     <span class="n">task</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">create_task_with_context</span><span class="p">(</span><span class="n">child_task</span><span class="p">())</span>
     <span class="k">await</span> <span class="n">task</span>
 
     <span class="c1"># Parent still sees original value</span>
-    <span class="k">assert</span> <span class="n">request_id</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;parent-value&quot;</span>
+    <span class="k">assert</span> <span class="n">request_id</span><span class="o">.</span><span class="n">get</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"parent-value"</span>
 </pre></div>
 </div>
 </section>
@@ -385,18 +385,18 @@
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">send_notification</span><span class="p">(</span><span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
     <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span>
     <span class="c1"># request_id from the request context is available here</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;sending notification&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"sending notification"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/orders&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/orders"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create_order</span><span class="p">(</span><span class="n">background_tasks</span><span class="p">:</span> <span class="n">BackgroundTasks</span><span class="p">):</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">&quot;req-abc&quot;</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">request_id</span><span class="o">=</span><span class="s2">"req-abc"</span><span class="p">)</span>
 
     <span class="c1"># Use create_task_with_context for context-aware background work</span>
     <span class="n">task</span> <span class="o">=</span> <span class="n">fapilog</span><span class="o">.</span><span class="n">create_task_with_context</span><span class="p">(</span>
-        <span class="n">send_notification</span><span class="p">(</span><span class="s2">&quot;user-123&quot;</span><span class="p">)</span>
+        <span class="n">send_notification</span><span class="p">(</span><span class="s2">"user-123"</span><span class="p">)</span>
     <span class="p">)</span>
 
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;created&quot;</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"created"</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -444,7 +444,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

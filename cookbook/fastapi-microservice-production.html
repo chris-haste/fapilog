@@ -242,9 +242,9 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/healthz&quot;</span><span class="p">,</span> <span class="s2">&quot;/ready&quot;</span><span class="p">,</span> <span class="s2">&quot;/live&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;accept&quot;</span><span class="p">,</span> <span class="s2">&quot;user-agent&quot;</span><span class="p">,</span> <span class="s2">&quot;x-request-id&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/healthz"</span><span class="p">,</span> <span class="s2">"/ready"</span><span class="p">,</span> <span class="s2">"/live"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"accept"</span><span class="p">,</span> <span class="s2">"user-agent"</span><span class="p">,</span> <span class="s2">"x-request-id"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -282,23 +282,23 @@
 </tbody>
 </table>
 <section id="standard-microservice-100-1000-req-sec">
-<h3>Standard Microservice (100-1000 req/sec)<a class="headerlink" href="#standard-microservice-100-1000-req-sec" title="Link to this heading"></a></h3>
+<span id="standard-microservice-100-1000-reqsec"></span><h3>Standard Microservice (100-1000 req/sec)<a class="headerlink" href="#standard-microservice-100-1000-req-sec" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/healthz&quot;</span><span class="p">,</span> <span class="s2">&quot;/ready&quot;</span><span class="p">,</span> <span class="s2">&quot;/live&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/healthz"</span><span class="p">,</span> <span class="s2">"/ready"</span><span class="p">,</span> <span class="s2">"/live"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="high-volume-service-1000-req-sec">
-<h3>High-Volume Service (&gt;1000 req/sec)<a class="headerlink" href="#high-volume-service-1000-req-sec" title="Link to this heading"></a></h3>
+<span id="high-volume-service-1000-reqsec"></span><h3>High-Volume Service (&gt;1000 req/sec)<a class="headerlink" href="#high-volume-service-1000-req-sec" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>  <span class="c1"># Protected levels survive queue pressure</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"adaptive"</span><span class="p">)</span>  <span class="c1"># Protected levels survive queue pressure</span>
         <span class="o">.</span><span class="n">with_adaptive_sampling</span><span class="p">(</span><span class="n">target_events_per_sec</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>  <span class="c1"># Optional: add sampling</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/healthz&quot;</span><span class="p">,</span> <span class="s2">&quot;/ready&quot;</span><span class="p">,</span> <span class="s2">&quot;/live&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/healthz"</span><span class="p">,</span> <span class="s2">"/ready"</span><span class="p">,</span> <span class="s2">"/live"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -311,12 +311,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPIBuilder</span>
 
-<span class="n">PRESET</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;FAPILOG_PRESET&quot;</span><span class="p">,</span> <span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<span class="n">PRESET</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"FAPILOG_PRESET"</span><span class="p">,</span> <span class="s2">"production"</span><span class="p">)</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
         <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="n">PRESET</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/healthz&quot;</span><span class="p">,</span> <span class="s2">&quot;/ready&quot;</span><span class="p">,</span> <span class="s2">&quot;/live&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/healthz"</span><span class="p">,</span> <span class="s2">"/ready"</span><span class="p">,</span> <span class="s2">"/live"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -340,23 +340,23 @@
 <h3>Probe Configuration<a class="headerlink" href="#probe-configuration" title="Link to this heading"></a></h3>
 <p>Kubernetes uses multiple probe endpoints. Skip all of them:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">KUBERNETES_PROBES</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;/health&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/healthz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/ready&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/readiness&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/live&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/livez&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/startup&quot;</span><span class="p">,</span>
+    <span class="s2">"/health"</span><span class="p">,</span>
+    <span class="s2">"/healthz"</span><span class="p">,</span>
+    <span class="s2">"/ready"</span><span class="p">,</span>
+    <span class="s2">"/readiness"</span><span class="p">,</span>
+    <span class="s2">"/live"</span><span class="p">,</span>
+    <span class="s2">"/livez"</span><span class="p">,</span>
+    <span class="s2">"/startup"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">OBSERVABILITY_PATHS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;/metrics&quot;</span><span class="p">,</span>      <span class="c1"># Prometheus</span>
-    <span class="s2">&quot;/metrics/&quot;</span><span class="p">,</span>
+    <span class="s2">"/metrics"</span><span class="p">,</span>      <span class="c1"># Prometheus</span>
+    <span class="s2">"/metrics/"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">skip_paths</span><span class="p">(</span><span class="n">KUBERNETES_PROBES</span> <span class="o">+</span> <span class="n">OBSERVABILITY_PATHS</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -371,7 +371,7 @@
 <span class="c1"># For memory-constrained pods (256-512MB)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_batch_size</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>      <span class="c1"># Smaller batches</span>
     <span class="o">.</span><span class="n">with_queue_size</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>    <span class="c1"># Limit memory usage</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -380,7 +380,7 @@
 <span class="c1"># For larger pods (1GB+)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_batch_size</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_queue_size</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -401,12 +401,12 @@
 <span class="w">          </span><span class="nt">lifecycle</span><span class="p">:</span>
 <span class="w">            </span><span class="nt">preStop</span><span class="p">:</span>
 <span class="w">              </span><span class="nt">exec</span><span class="p">:</span>
-<span class="w">                </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;sleep&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;5&quot;</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># Allow in-flight requests</span>
+<span class="w">                </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"sleep"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"5"</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># Allow in-flight requests</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">FastAPIBuilder</span></code> lifespan handles drain automatically:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># No manual drain needed - handled by lifespan</span>
-<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span><span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span><span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">())</span>
 </pre></div>
 </div>
 </section>
@@ -421,8 +421,8 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>  <span class="c1"># Smaller batches, fast drain</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/_ah/health&quot;</span><span class="p">])</span>  <span class="c1"># Cloud Run health checks</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"serverless"</span><span class="p">)</span>  <span class="c1"># Smaller batches, fast drain</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/_ah/health"</span><span class="p">])</span>  <span class="c1"># Cloud Run health checks</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -441,9 +441,9 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"serverless"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout_json</span><span class="p">(</span>
-        <span class="n">level_key</span><span class="o">=</span><span class="s2">&quot;severity&quot;</span><span class="p">,</span>  <span class="c1"># Cloud Logging expects &quot;severity&quot;</span>
+        <span class="n">level_key</span><span class="o">=</span><span class="s2">"severity"</span><span class="p">,</span>  <span class="c1"># Cloud Logging expects "severity"</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -452,16 +452,16 @@
 </section>
 </section>
 <section id="aws-fargate-ecs">
-<h3>AWS Fargate / ECS<a class="headerlink" href="#aws-fargate-ecs" title="Link to this heading"></a></h3>
+<span id="aws-fargate--ecs"></span><h3>AWS Fargate / ECS<a class="headerlink" href="#aws-fargate-ecs" title="Link to this heading"></a></h3>
 <p>Fargate captures stdout to CloudWatch. Configure the awslogs driver:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;containerDefinitions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
-<span class="w">    </span><span class="nt">&quot;logConfiguration&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;logDriver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;awslogs&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;options&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;awslogs-group&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/ecs/my-service&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;awslogs-region&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;awslogs-stream-prefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ecs&quot;</span>
+<span class="w">  </span><span class="nt">"containerDefinitions"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">    </span><span class="nt">"logConfiguration"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"logDriver"</span><span class="p">:</span><span class="w"> </span><span class="s2">"awslogs"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"awslogs-group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ecs/my-service"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"awslogs-region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"us-east-1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"awslogs-stream-prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ecs"</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}]</span>
@@ -471,8 +471,8 @@
 <p>fapilog configuration:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">])</span>  <span class="c1"># ALB health check path</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"serverless"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">])</span>  <span class="c1"># ALB health check path</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -484,11 +484,11 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"serverless"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span>
-        <span class="n">log_group</span><span class="o">=</span><span class="s2">&quot;/ecs/my-service&quot;</span><span class="p">,</span>
-        <span class="n">log_stream</span><span class="o">=</span><span class="s2">&quot;app&quot;</span><span class="p">,</span>
-        <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
+        <span class="n">log_group</span><span class="o">=</span><span class="s2">"/ecs/my-service"</span><span class="p">,</span>
+        <span class="n">log_stream</span><span class="o">=</span><span class="s2">"app"</span><span class="p">,</span>
+        <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -504,14 +504,14 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">root</span><span class="p">():</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;lambda&quot;</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;request processed&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;ok&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"lambda"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"serverless"</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"request processed"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
 
 <span class="c1"># Mangum adapter for Lambda</span>
-<span class="n">handler</span> <span class="o">=</span> <span class="n">Mangum</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">lifespan</span><span class="o">=</span><span class="s2">&quot;off&quot;</span><span class="p">)</span>
+<span class="n">handler</span> <span class="o">=</span> <span class="n">Mangum</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">lifespan</span><span class="o">=</span><span class="s2">"off"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>For proper lifespan support with Lambda, use explicit drain:</p>
@@ -519,11 +519,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_async_logger</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">lambda_handler</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
-    <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">&quot;lambda&quot;</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="s2">"lambda"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"serverless"</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;processing&quot;</span><span class="p">,</span> <span class="n">event_type</span><span class="o">=</span><span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">))</span>
+        <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"processing"</span><span class="p">,</span> <span class="n">event_type</span><span class="o">=</span><span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">))</span>
         <span class="c1"># ... your logic ...</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;statusCode&quot;</span><span class="p">:</span> <span class="mi">200</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"statusCode"</span><span class="p">:</span> <span class="mi">200</span><span class="p">}</span>
     <span class="k">finally</span><span class="p">:</span>
         <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">drain</span><span class="p">()</span>  <span class="c1"># Critical: drain before Lambda freezes</span>
 </pre></div>
@@ -534,8 +534,8 @@
 <p>Similar to Cloud Run, Azure captures stdout:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;serverless&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/liveness&quot;</span><span class="p">,</span> <span class="s2">&quot;/readiness&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"serverless"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/liveness"</span><span class="p">,</span> <span class="s2">"/readiness"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -549,14 +549,14 @@
 <p>Log only known-safe headers:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">include_headers</span><span class="p">([</span>
-            <span class="s2">&quot;content-type&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;accept&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;user-agent&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;x-request-id&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;x-correlation-id&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;x-forwarded-for&quot;</span><span class="p">,</span>
+            <span class="s2">"content-type"</span><span class="p">,</span>
+            <span class="s2">"accept"</span><span class="p">,</span>
+            <span class="s2">"user-agent"</span><span class="p">,</span>
+            <span class="s2">"x-request-id"</span><span class="p">,</span>
+            <span class="s2">"x-correlation-id"</span><span class="p">,</span>
+            <span class="s2">"x-forwarded-for"</span><span class="p">,</span>
         <span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -577,16 +577,16 @@
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 <span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
     <span class="n">LoggingMiddleware</span><span class="p">,</span>
     <span class="n">include_headers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">additional_redact_headers</span><span class="o">=</span><span class="p">[</span>
-        <span class="s2">&quot;x-api-key&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;x-internal-token&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;x-session-id&quot;</span><span class="p">,</span>
+        <span class="s2">"x-api-key"</span><span class="p">,</span>
+        <span class="s2">"x-internal-token"</span><span class="p">,</span>
+        <span class="s2">"x-session-id"</span><span class="p">,</span>
     <span class="p">],</span>
 <span class="p">)</span>
 </pre></div>
@@ -607,10 +607,10 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_loki</span><span class="p">(</span>
-        <span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://loki:3100/loki/api/v1/push&quot;</span><span class="p">,</span>
-        <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;app&quot;</span><span class="p">:</span> <span class="s2">&quot;my-service&quot;</span><span class="p">,</span> <span class="s2">&quot;env&quot;</span><span class="p">:</span> <span class="s2">&quot;production&quot;</span><span class="p">},</span>
+        <span class="n">url</span><span class="o">=</span><span class="s2">"http://loki:3100/loki/api/v1/push"</span><span class="p">,</span>
+        <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"app"</span><span class="p">:</span> <span class="s2">"my-service"</span><span class="p">,</span> <span class="s2">"env"</span><span class="p">:</span> <span class="s2">"production"</span><span class="p">},</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout_json</span><span class="p">()</span>  <span class="c1"># Keep stdout for container logs</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -624,11 +624,11 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span>
-        <span class="n">log_group</span><span class="o">=</span><span class="s2">&quot;/app/my-service&quot;</span><span class="p">,</span>
-        <span class="n">log_stream</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-        <span class="n">region</span><span class="o">=</span><span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
+        <span class="n">log_group</span><span class="o">=</span><span class="s2">"/app/my-service"</span><span class="p">,</span>
+        <span class="n">log_stream</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
+        <span class="n">region</span><span class="o">=</span><span class="s2">"us-east-1"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -641,12 +641,12 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout_json</span><span class="p">(</span>
         <span class="c1"># Datadog-compatible fields</span>
         <span class="n">extra_fields</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;ddsource&quot;</span><span class="p">:</span> <span class="s2">&quot;python&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;my-service&quot;</span><span class="p">,</span>
+            <span class="s2">"ddsource"</span><span class="p">:</span> <span class="s2">"python"</span><span class="p">,</span>
+            <span class="s2">"service"</span><span class="p">:</span> <span class="s2">"my-service"</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -663,20 +663,20 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPIBuilder</span><span class="p">,</span> <span class="n">get_request_logger</span>
 
 <span class="c1"># Configuration from environment</span>
-<span class="n">PRESET</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;FAPILOG_PRESET&quot;</span><span class="p">,</span> <span class="s2">&quot;production&quot;</span><span class="p">)</span>
+<span class="n">PRESET</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"FAPILOG_PRESET"</span><span class="p">,</span> <span class="s2">"production"</span><span class="p">)</span>
 <span class="n">SKIP_PATHS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/healthz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/ready&quot;</span><span class="p">,</span> <span class="s2">&quot;/readiness&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/live&quot;</span><span class="p">,</span> <span class="s2">&quot;/livez&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;/metrics&quot;</span><span class="p">,</span>
+    <span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/healthz"</span><span class="p">,</span>
+    <span class="s2">"/ready"</span><span class="p">,</span> <span class="s2">"/readiness"</span><span class="p">,</span>
+    <span class="s2">"/live"</span><span class="p">,</span> <span class="s2">"/livez"</span><span class="p">,</span>
+    <span class="s2">"/metrics"</span><span class="p">,</span>
 <span class="p">]</span>
 <span class="n">ALLOWED_HEADERS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;content-type&quot;</span><span class="p">,</span> <span class="s2">&quot;accept&quot;</span><span class="p">,</span> <span class="s2">&quot;user-agent&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;x-request-id&quot;</span><span class="p">,</span> <span class="s2">&quot;x-correlation-id&quot;</span><span class="p">,</span> <span class="s2">&quot;x-forwarded-for&quot;</span><span class="p">,</span>
+    <span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"accept"</span><span class="p">,</span> <span class="s2">"user-agent"</span><span class="p">,</span>
+    <span class="s2">"x-request-id"</span><span class="p">,</span> <span class="s2">"x-correlation-id"</span><span class="p">,</span> <span class="s2">"x-forwarded-for"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;My Microservice&quot;</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"My Microservice"</span><span class="p">,</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
         <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="n">PRESET</span><span class="p">)</span>
         <span class="o">.</span><span class="n">skip_paths</span><span class="p">(</span><span class="n">SKIP_PATHS</span><span class="p">)</span>
@@ -685,15 +685,15 @@
 <span class="p">)</span>
 
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/health&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/health"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">health</span><span class="p">():</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;healthy&quot;</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"healthy"</span><span class="p">}</span>
 
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/users/</span><span class="si">{user_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/users/</span><span class="si">{user_id}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">Depends</span><span class="p">(</span><span class="n">get_request_logger</span><span class="p">)):</span>
-    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;fetching user&quot;</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;user_id&quot;</span><span class="p">:</span> <span class="n">user_id</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Example User&quot;</span><span class="p">}</span>
+    <span class="k">await</span> <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"fetching user"</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="n">user_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"user_id"</span><span class="p">:</span> <span class="n">user_id</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Example User"</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -702,9 +702,9 @@
 <p>The adaptive pipeline works out-of-the-box with all defaults. Because fapilog always runs workers on a dedicated background thread, sink I/O never blocks your HTTP handlers — all actuators cooperate without contention:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">with_adaptive</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">&quot;/health&quot;</span><span class="p">,</span> <span class="s2">&quot;/healthz&quot;</span><span class="p">,</span> <span class="s2">&quot;/ready&quot;</span><span class="p">,</span> <span class="s2">&quot;/live&quot;</span><span class="p">,</span> <span class="s2">&quot;/metrics&quot;</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">skip_paths</span><span class="p">([</span><span class="s2">"/health"</span><span class="p">,</span> <span class="s2">"/healthz"</span><span class="p">,</span> <span class="s2">"/ready"</span><span class="p">,</span> <span class="s2">"/live"</span><span class="p">,</span> <span class="s2">"/metrics"</span><span class="p">])</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -728,7 +728,7 @@
 <section id="high-memory-usage">
 <h3>High Memory Usage<a class="headerlink" href="#high-memory-usage" title="Link to this heading"></a></h3>
 <p>Reduce buffer sizes:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">with_queue_size</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span><span class="o">.</span><span class="n">with_queue_size</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -777,7 +777,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

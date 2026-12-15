@@ -250,13 +250,13 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 </ul>
 </section>
 <section id="the-solution-adaptive-preset-adaptive-sampling">
-<h2>The Solution: adaptive Preset + Adaptive Sampling<a class="headerlink" href="#the-solution-adaptive-preset-adaptive-sampling" title="Link to this heading"></a></h2>
+<span id="the-solution-adaptive-preset--adaptive-sampling"></span><h2>The Solution: adaptive Preset + Adaptive Sampling<a class="headerlink" href="#the-solution-adaptive-preset-adaptive-sampling" title="Link to this heading"></a></h2>
 <p>Combine the <code class="docutils literal notranslate"><span class="pre">adaptive</span></code> preset with adaptive sampling for intelligent cost control:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBuilder</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"adaptive"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_adaptive_sampling</span><span class="p">(</span><span class="n">target_events_per_sec</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -293,7 +293,7 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
         <span class="n">max_rate</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>               <span class="c1"># Full logging when quiet</span>
         <span class="n">window_seconds</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>        <span class="c1"># 10-second rolling window</span>
     <span class="p">)</span>
-    <span class="o">.</span><span class="n">with_protected_levels</span><span class="p">([</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">,</span> <span class="s2">&quot;FATAL&quot;</span><span class="p">])</span>  <span class="c1"># Queue protection</span>
+    <span class="o">.</span><span class="n">with_protected_levels</span><span class="p">([</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">,</span> <span class="s2">"FATAL"</span><span class="p">])</span>  <span class="c1"># Queue protection</span>
     <span class="o">.</span><span class="n">with_workers</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>        <span class="c1"># Throughput optimization</span>
     <span class="o">.</span><span class="n">with_drop_on_full</span><span class="p">()</span>    <span class="c1"># Protect latency under pressure</span>
     <span class="o">.</span><span class="n">add_stdout_json</span><span class="p">()</span>
@@ -338,9 +338,9 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 <h2>Errors Always Pass Through<a class="headerlink" href="#errors-always-pass-through" title="Link to this heading"></a></h2>
 <p>The most important feature: <strong>errors are never dropped</strong>. The <code class="docutils literal notranslate"><span class="pre">protected_levels</span></code> setting ensures ERROR, CRITICAL, and FATAL messages survive queue pressure:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Even during a 10,000 req/sec spike with 1% sampling:</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;request processed&quot;</span><span class="p">)</span>   <span class="c1"># May be sampled out or dropped under pressure</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;database timeout&quot;</span><span class="p">)</span>   <span class="c1"># Protected: survives queue pressure</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">critical</span><span class="p">(</span><span class="s2">&quot;service down&quot;</span><span class="p">)</span>    <span class="c1"># Protected: survives queue pressure</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"request processed"</span><span class="p">)</span>   <span class="c1"># May be sampled out or dropped under pressure</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"database timeout"</span><span class="p">)</span>   <span class="c1"># Protected: survives queue pressure</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">critical</span><span class="p">(</span><span class="s2">"service down"</span><span class="p">)</span>    <span class="c1"># Protected: survives queue pressure</span>
 </pre></div>
 </div>
 <p>This is production-safe because you’ll always see:</p>
@@ -363,7 +363,7 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fixed 10% sampling - problematic</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">LoggerBuilder</span><span class="p">()</span><span class="o">.</span><span class="n">with_sampling</span><span class="p">(</span><span class="n">rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 
-<span class="c1"># Problem 1: During quiet periods, you&#39;re missing 90% of data</span>
+<span class="c1"># Problem 1: During quiet periods, you're missing 90% of data</span>
 <span class="c1"># Problem 2: During flash sale, you might still be over budget</span>
 <span class="c1"># Problem 3: No automatic adjustment</span>
 </pre></div>
@@ -376,7 +376,7 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 <span class="c1"># Adaptive sampling - responds to actual traffic</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"adaptive"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_adaptive_sampling</span><span class="p">(</span><span class="n">target_events_per_sec</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -427,7 +427,7 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 <span class="c1"># Higher target for services that need more visibility</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"adaptive"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_adaptive_sampling</span><span class="p">(</span><span class="n">target_events_per_sec</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>  <span class="c1"># Override target</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -435,7 +435,7 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 <span class="c1"># Lower minimum rate for extremely high-volume services</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"adaptive"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_adaptive_sampling</span><span class="p">(</span><span class="n">min_rate</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>  <span class="c1"># 0.1% minimum</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -443,8 +443,8 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 <span class="c1"># Add a cloud sink while keeping preset configuration</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
-    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="n">log_group</span><span class="o">=</span><span class="s2">&quot;/app/production&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"adaptive"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">add_cloudwatch</span><span class="p">(</span><span class="n">log_group</span><span class="o">=</span><span class="s2">"/app/production"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
 </pre></div>
@@ -494,7 +494,7 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 
 <span class="n">logger</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">LoggerBuilder</span><span class="p">()</span>
-    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"adaptive"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">with_metrics</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -533,7 +533,7 @@ Flash sale: 10,000 req/s × 3,600 sec = 36M logs/hour  ($18/hour)
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

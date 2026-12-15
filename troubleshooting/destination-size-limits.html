@@ -258,7 +258,7 @@ errors.</p>
 <ol class="arabic simple">
 <li><p><strong>Enable SizeGuardProcessor</strong></p></li>
 </ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__PROCESSORS</span><span class="o">=</span><span class="s1">&#39;[&quot;size_guard&quot;]&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__PROCESSORS</span><span class="o">=</span><span class="s1">'["size_guard"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_PROCESSOR_CONFIG__SIZE_GUARD__MAX_BYTES</span><span class="o">=</span><span class="m">256000</span><span class="w">   </span><span class="c1"># CloudWatch/Loki</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_PROCESSOR_CONFIG__SIZE_GUARD__ACTION</span><span class="o">=</span>truncate<span class="w">    </span><span class="c1"># or drop/warn</span>
 </pre></div>
@@ -318,7 +318,7 @@ the destination’s hard limit to allow for framing/headers added by the transpo
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

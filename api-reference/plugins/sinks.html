@@ -277,15 +277,15 @@
 <section id="convenience-factories">
 <h2>Convenience factories<a class="headerlink" href="#convenience-factories" title="Link to this heading"></a></h2>
 <section id="rotating-file-fapilog-sinks">
-<h3>rotating_file (fapilog.sinks)<a class="headerlink" href="#rotating-file-fapilog-sinks" title="Link to this heading"></a></h3>
+<span id="rotating_file-fapilogsinks"></span><h3>rotating_file (fapilog.sinks)<a class="headerlink" href="#rotating-file-fapilog-sinks" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog.sinks</span><span class="w"> </span><span class="kn">import</span> <span class="n">rotating_file</span>
 
 <span class="n">sink</span> <span class="o">=</span> <span class="n">rotating_file</span><span class="p">(</span>
-    <span class="s2">&quot;logs/app.log&quot;</span><span class="p">,</span>
-    <span class="n">rotation</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span><span class="p">,</span>
+    <span class="s2">"logs/app.log"</span><span class="p">,</span>
+    <span class="n">rotation</span><span class="o">=</span><span class="s2">"10 MB"</span><span class="p">,</span>
     <span class="n">retention</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
     <span class="n">compression</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -303,10 +303,10 @@
 <h2>Configuration (env)<a class="headerlink" href="#configuration-env" title="Link to this heading"></a></h2>
 <p>Rotating file:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__DIRECTORY</span><span class="o">=</span>/var/log/myapp
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">&quot;10 MB&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_BYTES</span><span class="o">=</span><span class="s2">"10 MB"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__MAX_FILES</span><span class="o">=</span><span class="m">5</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__COMPRESS_ROTATED</span><span class="o">=</span><span class="nb">true</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">&quot;daily&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILE__INTERVAL_SECONDS</span><span class="o">=</span><span class="s2">"daily"</span>
 </pre></div>
 </div>
 <p>HTTP sink:</p>
@@ -333,9 +333,9 @@ that you can use to build performance-critical custom sinks.</p>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyMmapSink</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Example custom sink using MemoryMappedPersistence.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Example custom sink using MemoryMappedPersistence."""</span>
     
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;my_mmap&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my_mmap"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_mmap</span> <span class="o">=</span> <span class="n">MemoryMappedPersistence</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -362,7 +362,7 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <h2>CloudWatch Sink<a class="headerlink" href="#cloudwatch-sink" title="Link to this heading"></a></h2>
 <p>AWS CloudWatch Logs sink with batching, retry, and circuit breaker support.</p>
 <p><strong>Requires:</strong> <code class="docutils literal notranslate"><span class="pre">boto3&gt;=1.26.0</span></code></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;fapilog[cloudwatch]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"fapilog[cloudwatch]"</span>
 </pre></div>
 </div>
 <section id="configuration-options">
@@ -470,11 +470,11 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sinks</span><span class="o">=</span><span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;cloudwatch&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;log_group_name&quot;</span><span class="p">:</span> <span class="s2">&quot;/myapp/production&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;log_stream_name&quot;</span><span class="p">:</span> <span class="s2">&quot;api-server-1&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;region&quot;</span><span class="p">:</span> <span class="s2">&quot;us-east-1&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"cloudwatch"</span><span class="p">,</span>
+            <span class="s2">"log_group_name"</span><span class="p">:</span> <span class="s2">"/myapp/production"</span><span class="p">,</span>
+            <span class="s2">"log_stream_name"</span><span class="p">:</span> <span class="s2">"api-server-1"</span><span class="p">,</span>
+            <span class="s2">"region"</span><span class="p">:</span> <span class="s2">"us-east-1"</span><span class="p">,</span>
+            <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -494,7 +494,7 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <h2>Loki Sink<a class="headerlink" href="#loki-sink" title="Link to this heading"></a></h2>
 <p>Grafana Loki sink with batching, label management, and retry support.</p>
 <section id="id1">
-<h3>Configuration Options<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<span id="configuration-options-1"></span><h3>Configuration Options<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Option</p></th>
@@ -578,7 +578,7 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 </table>
 </section>
 <section id="id2">
-<h3>Environment Variables<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<span id="environment-variables-1"></span><h3>Environment Variables<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Variable</p></th>
@@ -610,10 +610,10 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sinks</span><span class="o">=</span><span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;loki&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;https://loki.example.com&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;auth_username&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;auth_password&quot;</span><span class="p">:</span> <span class="s2">&quot;secret&quot;</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"loki"</span><span class="p">,</span>
+            <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"https://loki.example.com"</span><span class="p">,</span>
+            <span class="s2">"auth_username"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span>
+            <span class="s2">"auth_password"</span><span class="p">:</span> <span class="s2">"secret"</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -623,9 +623,9 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sinks</span><span class="o">=</span><span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;loki&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;https://loki.example.com&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;auth_token&quot;</span><span class="p">:</span> <span class="s2">&quot;your-api-token&quot;</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"loki"</span><span class="p">,</span>
+            <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"https://loki.example.com"</span><span class="p">,</span>
+            <span class="s2">"auth_token"</span><span class="p">:</span> <span class="s2">"your-api-token"</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -638,12 +638,12 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sinks</span><span class="o">=</span><span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;loki&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;labels&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;api-gateway&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;env&quot;</span><span class="p">:</span> <span class="s2">&quot;production&quot;</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"loki"</span><span class="p">,</span>
+            <span class="s2">"labels"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"service"</span><span class="p">:</span> <span class="s2">"api-gateway"</span><span class="p">,</span>
+                <span class="s2">"env"</span><span class="p">:</span> <span class="s2">"production"</span><span class="p">,</span>
             <span class="p">},</span>
-            <span class="s2">&quot;label_keys&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;level&quot;</span><span class="p">,</span> <span class="s2">&quot;logger&quot;</span><span class="p">],</span>  <span class="c1"># Extract from each log entry</span>
+            <span class="s2">"label_keys"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"level"</span><span class="p">,</span> <span class="s2">"logger"</span><span class="p">],</span>  <span class="c1"># Extract from each log entry</span>
         <span class="p">}</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -656,11 +656,11 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <h2>PostgreSQL Sink<a class="headerlink" href="#postgresql-sink" title="Link to this heading"></a></h2>
 <p>PostgreSQL sink with async connection pooling, batching, and automatic table creation.</p>
 <p><strong>Requires:</strong> <code class="docutils literal notranslate"><span class="pre">asyncpg&gt;=0.28.0</span></code></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;fapilog[postgres]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"fapilog[postgres]"</span>
 </pre></div>
 </div>
 <section id="id3">
-<h3>Configuration Options<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<span id="configuration-options-2"></span><h3>Configuration Options<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Option</p></th>
@@ -779,7 +779,7 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 </table>
 </section>
 <section id="id4">
-<h3>Environment Variables<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<span id="environment-variables-2"></span><h3>Environment Variables<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Variable</p></th>
@@ -811,7 +811,7 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <section id="table-schema">
 <h3>Table Schema<a class="headerlink" href="#table-schema" title="Link to this heading"></a></h3>
 <p>When <code class="docutils literal notranslate"><span class="pre">create_table=True</span></code>, the sink auto-creates a table with:</p>
-<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="ss">&quot;public&quot;</span><span class="p">.</span><span class="ss">&quot;logs&quot;</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="ss">"public"</span><span class="p">.</span><span class="ss">"logs"</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="n">BIGSERIAL</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
 <span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">NOW</span><span class="p">(),</span>
 <span class="w">    </span><span class="k">timestamp</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="p">,</span>
@@ -832,19 +832,19 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 </ul>
 </section>
 <section id="id5">
-<h3>Usage Example<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<span id="usage-example-1"></span><h3>Usage Example<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sinks</span><span class="o">=</span><span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;postgres&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;host&quot;</span><span class="p">:</span> <span class="s2">&quot;db.example.com&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;database&quot;</span><span class="p">:</span> <span class="s2">&quot;logs&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;user&quot;</span><span class="p">:</span> <span class="s2">&quot;fapilog_writer&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="s2">&quot;secret&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;table_name&quot;</span><span class="p">:</span> <span class="s2">&quot;app_logs&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;max_pool_size&quot;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"postgres"</span><span class="p">,</span>
+            <span class="s2">"host"</span><span class="p">:</span> <span class="s2">"db.example.com"</span><span class="p">,</span>
+            <span class="s2">"database"</span><span class="p">:</span> <span class="s2">"logs"</span><span class="p">,</span>
+            <span class="s2">"user"</span><span class="p">:</span> <span class="s2">"fapilog_writer"</span><span class="p">,</span>
+            <span class="s2">"password"</span><span class="p">:</span> <span class="s2">"secret"</span><span class="p">,</span>
+            <span class="s2">"table_name"</span><span class="p">:</span> <span class="s2">"app_logs"</span><span class="p">,</span>
+            <span class="s2">"max_pool_size"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -854,8 +854,8 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">(</span>
     <span class="n">sinks</span><span class="o">=</span><span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;postgres&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;dsn&quot;</span><span class="p">:</span> <span class="s2">&quot;postgresql://user:pass@host:5432/dbname&quot;</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"postgres"</span><span class="p">,</span>
+            <span class="s2">"dsn"</span><span class="p">:</span> <span class="s2">"postgresql://user:pass@host:5432/dbname"</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">]</span>
 <span class="p">)</span>
@@ -891,7 +891,7 @@ configuration options for initial size, growth factor, and sync behavior.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

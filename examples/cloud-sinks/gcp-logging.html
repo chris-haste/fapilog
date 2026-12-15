@@ -242,15 +242,15 @@
 
 <span class="n">sink</span> <span class="o">=</span> <span class="n">GCPCloudLoggingSink</span><span class="p">(</span>
     <span class="n">GCPCloudLoggingConfig</span><span class="p">(</span>
-        <span class="n">log_name</span><span class="o">=</span><span class="s2">&quot;myapp&quot;</span><span class="p">,</span>
-        <span class="n">project</span><span class="o">=</span><span class="s2">&quot;my-gcp-project&quot;</span><span class="p">,</span>
-        <span class="n">resource_type</span><span class="o">=</span><span class="s2">&quot;gce_instance&quot;</span><span class="p">,</span>
-        <span class="n">resource_labels</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;instance_id&quot;</span><span class="p">:</span> <span class="s2">&quot;abc&quot;</span><span class="p">,</span> <span class="s2">&quot;zone&quot;</span><span class="p">:</span> <span class="s2">&quot;us-central1-a&quot;</span><span class="p">},</span>
-        <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;env&quot;</span><span class="p">:</span> <span class="s2">&quot;prod&quot;</span><span class="p">},</span>
+        <span class="n">log_name</span><span class="o">=</span><span class="s2">"myapp"</span><span class="p">,</span>
+        <span class="n">project</span><span class="o">=</span><span class="s2">"my-gcp-project"</span><span class="p">,</span>
+        <span class="n">resource_type</span><span class="o">=</span><span class="s2">"gce_instance"</span><span class="p">,</span>
+        <span class="n">resource_labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"instance_id"</span><span class="p">:</span> <span class="s2">"abc"</span><span class="p">,</span> <span class="s2">"zone"</span><span class="p">:</span> <span class="s2">"us-central1-a"</span><span class="p">},</span>
+        <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"env"</span><span class="p">:</span> <span class="s2">"prod"</span><span class="p">},</span>
     <span class="p">)</span>
 <span class="p">)</span>
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">Settings</span><span class="p">(),</span> <span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">sink</span><span class="p">])</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;hello gcp&quot;</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="s2">&quot;alice&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"hello gcp"</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="s2">"alice"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -265,24 +265,24 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">examples.sinks.gcp_logging_sink</span><span class="w"> </span><span class="kn">import</span> <span class="n">GCPCloudLoggingSink</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="n">sinks</span><span class="o">=</span><span class="p">[</span><span class="n">GCPCloudLoggingSink</span><span class="p">()])</span>
-<span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;rate limited&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">&quot;/api&quot;</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"rate limited"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"/api"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="entry-point-registration">
 <h2>Entry-point registration<a class="headerlink" href="#entry-point-registration" title="Link to this heading"></a></h2>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">&quot;fapilog.sinks&quot;</span><span class="k">]</span>
-<span class="n">gcp_cloud_logging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;myapp.sinks.gcp_logging_sink:GCPCloudLoggingSink&quot;</span>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"fapilog.sinks"</span><span class="k">]</span>
+<span class="n">gcp_cloud_logging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"myapp.sinks.gcp_logging_sink:GCPCloudLoggingSink"</span>
 </pre></div>
 </div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">core</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">sinks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;gcp_cloud_logging&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">sinks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"gcp_cloud_logging"</span><span class="p p-Indicator">]</span>
 <span class="nt">sink_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">gcp_cloud_logging</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">log_name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;myapp&quot;</span>
-<span class="w">    </span><span class="nt">resource_type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;global&quot;</span>
+<span class="w">    </span><span class="nt">log_name</span><span class="p">:</span><span class="w"> </span><span class="s">"myapp"</span>
+<span class="w">    </span><span class="nt">resource_type</span><span class="p">:</span><span class="w"> </span><span class="s">"global"</span>
 <span class="w">    </span><span class="nt">labels</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">env</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;prod&quot;</span>
+<span class="w">      </span><span class="nt">env</span><span class="p">:</span><span class="w"> </span><span class="s">"prod"</span>
 </pre></div>
 </div>
 </section>
@@ -320,7 +320,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 

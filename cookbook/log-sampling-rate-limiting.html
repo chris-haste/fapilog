@@ -254,7 +254,7 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">sample_rate</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># Log 10% of successful requests</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
@@ -279,8 +279,8 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">get_async_logger</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sampling&quot;</span><span class="p">]</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">filter_config</span><span class="o">.</span><span class="n">sampling</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;sample_rate&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">}</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sampling"</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">filter_config</span><span class="o">.</span><span class="n">sampling</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sample_rate"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">}</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
 </pre></div>
@@ -350,10 +350,10 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fapilog</span><span class="w"> </span><span class="kn">import</span> <span class="n">Settings</span><span class="p">,</span> <span class="n">get_async_logger</span>
 
 <span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
-<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;rate_limit&quot;</span><span class="p">]</span>
+<span class="n">settings</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">filters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"rate_limit"</span><span class="p">]</span>
 <span class="n">settings</span><span class="o">.</span><span class="n">filter_config</span><span class="o">.</span><span class="n">rate_limit</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;capacity&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
-    <span class="s2">&quot;refill_rate_per_sec&quot;</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="s2">"capacity"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="s2">"refill_rate_per_sec"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_async_logger</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">)</span>
@@ -382,7 +382,7 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
     <span class="o">.</span><span class="n">with_rate_limit</span><span class="p">(</span>
         <span class="n">capacity</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
         <span class="n">refill_rate</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-        <span class="n">key_field</span><span class="o">=</span><span class="s2">&quot;user_id&quot;</span><span class="p">,</span>  <span class="c1"># Separate bucket per user</span>
+        <span class="n">key_field</span><span class="o">=</span><span class="s2">"user_id"</span><span class="p">,</span>  <span class="c1"># Separate bucket per user</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -399,7 +399,7 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
     <span class="o">.</span><span class="n">with_rate_limit</span><span class="p">(</span>
         <span class="n">capacity</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
         <span class="n">refill_rate</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
-        <span class="n">overflow_action</span><span class="o">=</span><span class="s2">&quot;mark&quot;</span><span class="p">,</span>  <span class="c1"># Add rate_limited=True instead of dropping</span>
+        <span class="n">overflow_action</span><span class="o">=</span><span class="s2">"mark"</span><span class="p">,</span>  <span class="c1"># Add rate_limited=True instead of dropping</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -475,7 +475,7 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
 <p>When using <code class="docutils literal notranslate"><span class="pre">FastAPIBuilder</span></code> with <code class="docutils literal notranslate"><span class="pre">sample_rate()</span></code>, errors bypass sampling:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
     <span class="n">lifespan</span><span class="o">=</span><span class="n">FastAPIBuilder</span><span class="p">()</span>
-        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">&quot;production&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_preset</span><span class="p">(</span><span class="s2">"production"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">sample_rate</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># 10% of successful requests</span>
         <span class="c1"># Errors (5xx, unhandled exceptions) always logged</span>
         <span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -499,8 +499,8 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
     <span class="n">LoggerBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">with_routing</span><span class="p">(</span>
         <span class="n">rules</span><span class="o">=</span><span class="p">[</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ERROR&quot;</span><span class="p">,</span> <span class="s2">&quot;CRITICAL&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;errors&quot;</span><span class="p">]},</span>
-            <span class="p">{</span><span class="s2">&quot;levels&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;INFO&quot;</span><span class="p">,</span> <span class="s2">&quot;DEBUG&quot;</span><span class="p">,</span> <span class="s2">&quot;WARNING&quot;</span><span class="p">],</span> <span class="s2">&quot;sinks&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;main&quot;</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="s2">"CRITICAL"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"errors"</span><span class="p">]},</span>
+            <span class="p">{</span><span class="s2">"levels"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"INFO"</span><span class="p">,</span> <span class="s2">"DEBUG"</span><span class="p">,</span> <span class="s2">"WARNING"</span><span class="p">],</span> <span class="s2">"sinks"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"main"</span><span class="p">]},</span>
         <span class="p">],</span>
     <span class="p">)</span>
     <span class="o">.</span><span class="n">add_stdout</span><span class="p">()</span>
@@ -548,7 +548,7 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
 <h2>Environment-Based Configuration<a class="headerlink" href="#environment-based-configuration" title="Link to this heading"></a></h2>
 <p>Adjust sampling by environment:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Production: aggressive sampling</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">&#39;[&quot;sampling&quot;, &quot;rate_limit&quot;]&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_CORE__FILTERS</span><span class="o">=</span><span class="s1">'["sampling", "rate_limit"]'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__SAMPLING__SAMPLE_RATE</span><span class="o">=</span><span class="m">0</span>.1
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__RATE_LIMIT__CAPACITY</span><span class="o">=</span><span class="m">1000</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">FAPILOG_FILTER_CONFIG__RATE_LIMIT__REFILL_RATE_PER_SEC</span><span class="o">=</span><span class="m">100</span>
@@ -587,7 +587,7 @@ Spike:  10,000 req/s × 3,600 sec/hour = 36M logs/hour
 
   <div role="contentinfo">
     <p>&#169; Copyright 2024, Chris Haste.
-      <span class="lastupdated">Last updated on February 20, 2026.
+      <span class="lastupdated">Last updated on December 15, 2026.
       </span></p>
   </div>
 
