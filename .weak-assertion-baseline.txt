@@ -7,7 +7,6 @@
 #   WA002: assert x >= 1 (may be too weak)
 #   WA003: assert x is not None (standalone)
 
-tests/integration/test_load_metrics.py:147  # WA003
 tests/integration/test_postgres_sink.py:121  # WA003
 tests/integration/test_redactors_stage.py:126  # WA002
 tests/integration/test_redactors_stage.py:127  # WA002

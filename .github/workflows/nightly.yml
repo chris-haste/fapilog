@@ -15,15 +15,17 @@ jobs:
     name: Full Test Suite & Coverage
     runs-on: ubuntu-latest
     strategy:
+      # One version failing should not hide results from the others
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -44,9 +46,9 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: matrix.python-version == '3.11'
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         with:
-          file: ./coverage.xml
+          files: ./coverage.xml
           flags: nightly
           name: nightly-coverage
           fail_ci_if_error: false
@@ -59,7 +61,7 @@ jobs:
     if: failure()
     steps:
       - name: Create issue on failure
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = `Nightly build failed on ${new Date().toISOString().split('T')[0]}`;
@@ -82,3 +84,19 @@ jobs:
                 labels: ['nightly-failure', 'bug']
               });
             }
+
+  keep-schedules-enabled:
+    name: Keep Scheduled Workflows Enabled
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    permissions:
+      actions: write
+    steps:
+      # GitHub disables cron workflows after 60 days without repo activity.
+      # Re-enabling an active workflow resets that timer.
+      - name: Re-enable scheduled workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow enable nightly.yml --repo "$GITHUB_REPOSITORY"
+          gh workflow enable cleanup-merged-branches.yml --repo "$GITHUB_REPOSITORY"

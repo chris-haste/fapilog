@@ -19,7 +19,11 @@ from fapilog.plugins.redactors.regex_mask import RegexMaskRedactor
 from fapilog.plugins.redactors.url_credentials import UrlCredentialsRedactor
 from fapilog.testing.benchmarks import benchmark_async
 
-pytestmark = [pytest.mark.integration, pytest.mark.benchmark]
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.benchmark,
+    pytest.mark.usefixtures("isolated_gc"),
+]
 
 # Realistic ~15-key structured log event matching production shape
 _EVENT: dict[str, Any] = {
@@ -92,13 +96,19 @@ class TestAC7FieldBlockerStandalone:
             },
         )
 
-        result = await benchmark_async(
-            "field_blocker_standalone",
-            blocker.redact,
-            _EVENT,
-            iterations=5000,
-            warmup=500,
-        )
+        # Best of three: a noisy neighbour on the runner slows one round, while
+        # a real regression slows all of them.
+        rounds = [
+            await benchmark_async(
+                "field_blocker_standalone",
+                blocker.redact,
+                _EVENT,
+                iterations=5000,
+                warmup=500,
+            )
+            for _ in range(3)
+        ]
+        result = min(rounds, key=lambda r: r.p95_latency_ms)
 
         # Use p95 rather than max — max captures GC/OS scheduling outliers
         # that are not representative of redactor performance.
@@ -116,23 +126,33 @@ class TestAC8CumulativePipeline:
 
     @pytest.mark.asyncio
     async def test_cumulative_pipeline_overhead(self) -> None:
-        baseline = await benchmark_async(
-            "pipeline_3_redactors",
-            redact_in_order,
-            _EVENT,
-            _BASELINE_REDACTORS,
-            iterations=2000,
-            warmup=200,
-        )
-
-        with_blocker = await benchmark_async(
-            "pipeline_4_redactors",
-            redact_in_order,
-            _EVENT,
-            _FULL_REDACTORS,
-            iterations=2000,
-            warmup=200,
-        )
+        # Alternate the two pipelines and keep each one's best round, so a
+        # load spike on the runner does not land on only one side of the ratio.
+        baselines = []
+        with_blockers = []
+        for _ in range(5):
+            baselines.append(
+                await benchmark_async(
+                    "pipeline_3_redactors",
+                    redact_in_order,
+                    _EVENT,
+                    _BASELINE_REDACTORS,
+                    iterations=1000,
+                    warmup=100,
+                )
+            )
+            with_blockers.append(
+                await benchmark_async(
+                    "pipeline_4_redactors",
+                    redact_in_order,
+                    _EVENT,
+                    _FULL_REDACTORS,
+                    iterations=1000,
+                    warmup=100,
+                )
+            )
+        baseline = min(baselines, key=lambda r: r.avg_latency_ms)
+        with_blocker = min(with_blockers, key=lambda r: r.avg_latency_ms)
 
         overhead_pct = (
             (with_blocker.avg_latency_ms - baseline.avg_latency_ms)

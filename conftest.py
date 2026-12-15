@@ -4,6 +4,7 @@ Root pytest configuration.
 
 from __future__ import annotations
 
+import gc
 import os
 from collections.abc import AsyncGenerator, Generator
 
@@ -122,6 +123,21 @@ async def _clear_logger_cache() -> AsyncGenerator[None, None]:
     await clear_logger_cache()
     yield
     await clear_logger_cache()
+
+
+@pytest.fixture
+def isolated_gc() -> Generator[None, None, None]:
+    """Keep garbage from earlier tests out of timing measurements.
+
+    A full collection scans every live object in the process. Late in a full
+    run that pauses all threads for hundreds of milliseconds, which looks like
+    an event loop stall. Freezing existing objects leaves collection on for
+    whatever the test itself allocates.
+    """
+    gc.collect()
+    gc.freeze()
+    yield
+    gc.unfreeze()
 
 
 @pytest.fixture
