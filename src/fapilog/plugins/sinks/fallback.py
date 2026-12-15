@@ -73,7 +73,7 @@ def minimal_redact(
 
     result: dict[str, Any] = {}
     for key, value in payload.items():
-        if key.lower() in FALLBACK_SENSITIVE_FIELDS:
+        if str(key).lower() in FALLBACK_SENSITIVE_FIELDS:
             result[key] = "***"
         elif isinstance(value, dict):
             result[key] = minimal_redact(value, _depth=_depth + 1)

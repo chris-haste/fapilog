@@ -126,7 +126,7 @@ class FieldBlockerRedactor:
                         )
                         return
 
-                    if key.lower() in blocklist:
+                    if str(key).lower() in blocklist:
                         obj[key] = replacement
                         self.last_policy_violations += 1
                         diagnostics.warn(

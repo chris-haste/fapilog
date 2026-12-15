@@ -327,7 +327,7 @@ When a redactor encounters a value it cannot process:
 
 ### Global Pipeline Behavior (`redaction_fail_mode`)
 
-Controls what happens when the entire redaction pipeline fails unexpectedly:
+Controls what happens when redaction fails unexpectedly, including when a single redactor raises:
 
 ```python
 # Production/FastAPI/Serverless presets default to "warn"
@@ -339,9 +339,29 @@ Settings(core=CoreSettings(redaction_fail_mode="closed"))
 
 | Mode | Behavior | Use Case |
 |------|----------|----------|
-| `"open"` | Pass original event through | Development, debugging |
-| `"warn"` | Pass event through + emit diagnostic | Production (default) |
+| `"open"` | Skip the failed redactor and continue | Development, debugging |
+| `"warn"` | Skip the failed redactor, continue + emit diagnostic | Production (default) |
 | `"closed"` | Drop event entirely | High-security compliance |
+
+### Structured and Unserializable Values
+
+Redactors work on a copy of the event in which structured values are plain data. Pydantic models, dataclasses, named tuples and other mappings become dicts and lists, so field paths reach inside them exactly as they do for a dict:
+
+```python
+builder.with_redaction(fields=["data.user.password"])
+logger.info("signup", user=User(name="bob", password="secret"))
+# data.user.password is masked
+```
+
+Values JSON cannot represent, such as `Decimal` or `bytes`, do not stop the rest of the event from being redacted. Content that cannot be copied safely is replaced with a marker:
+
+| Marker | Meaning |
+|--------|---------|
+| `[REDACTED:CYCLE]` | The value contains itself |
+| `[REDACTED:MAX_DEPTH]` | Nested deeper than 250 levels |
+| `[REDACTED:UNREADABLE]` | The object raised while being converted |
+
+Redactors cannot see inside other objects. Avoid logging custom objects whose `str()` includes secrets.
 
 ### Fallback Redaction (`fallback_redact_mode`)
 

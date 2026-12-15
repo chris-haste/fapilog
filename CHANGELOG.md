@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file. This change
 
 ## [Unreleased]
 
+## [0.18.4] - 2026-12-15
+
+Security release. Upgrade promptly if you log Pydantic models or rely on redaction.
+
+### Security
+
+- **Redactors - Keep redacting events that contain models or non-JSON values:** An event containing a Pydantic model skipped every redactor, so fields configured for masking were written to sinks in plain text. This affected all presets, including `production` and `hardened`, from 0.15.0 to 0.18.3. Events containing `Decimal`, `bytes`, sets or non-string dictionary keys also skipped redactors and could expose custom field names on the stderr fallback. Earlier versions did not mask fields inside models. Check existing logs for exposed values and rotate any credentials you find.
+
+### Changed
+
+- **Redactors - Field paths reach inside structured values:** Paths such as `data.user.password` now match inside Pydantic models and named tuples as they do for dicts.
+- **Redactors - Honor `redaction_fail_mode="closed"` for individual redactors:** An event is now dropped when any redactor raises. Previously the failed redactor was skipped. The `hardened` preset uses this mode.
+- **Redactors - Replace values that cannot be copied safely:** Cyclic, extremely deep or unreadable values are written as `[REDACTED:CYCLE]`, `[REDACTED:MAX_DEPTH]` or `[REDACTED:UNREADABLE]`.
+- **Performance:** Logging calls take the same time as before. Background processing of events with hundreds of nested values costs slightly more.
+
+### Fixed
+
+- **Sinks - Non-string keys in the stderr fallback:** Events with non-string dictionary keys are no longer lost when they fall back to stderr.
+
 ## [0.18.3] - 2026-12-15
 
 Security release. Upgrading is recommended for all users.

@@ -10,9 +10,8 @@ from __future__ import annotations
 
 from typing import Iterable, Protocol, runtime_checkable
 
-import meteorjson
-
 from ...core import diagnostics
+from ...core.serialization import copy_event
 from ...metrics.metrics import MetricsCollector, plugin_timer
 from ..loader import register_builtin
 from .field_blocker import FieldBlockerRedactor
@@ -47,26 +46,19 @@ class BaseRedactor(Protocol):
         return True
 
 
-def _deep_copy_event(event: dict) -> dict:
-    """Deep-copy a JSON-like event dict via meteorjson roundtrip.
-
-    Events are JSON-serializable by contract, so meteorjson.loads(meteorjson.dumps(...))
-    produces a fully independent copy with no shared nested references.
-    """
-    result: dict = meteorjson.loads(meteorjson.dumps(event))
-    return result
-
-
 async def redact_in_order(
     event: dict,
     redactors: Iterable[BaseRedactor],
     *,
     metrics: MetricsCollector | None = None,
+    raise_on_error: bool = False,
 ) -> dict:
     """Apply redactors sequentially and deterministically.
 
     - Each redactor runs in the given order inside a plugin timing context
     - Exceptions are contained; the last good snapshot is preserved
+    - With ``raise_on_error``, exceptions propagate so the caller can drop the
+      event instead of writing one that was not fully redacted
     - Metrics are recorded via the shared metrics collector when enabled
     """
 
@@ -75,7 +67,7 @@ async def redact_in_order(
         plugin_name = getattr(r, "__class__", type(r)).__name__
         try:
             async with plugin_timer(metrics, plugin_name):
-                snapshot = _deep_copy_event(current)
+                snapshot = copy_event(current)
                 next_event = await r.redact(snapshot)
             # Shallow replacement to preserve mapping semantics
             if isinstance(next_event, dict):
@@ -89,6 +81,8 @@ async def redact_in_order(
                 if violations:
                     await metrics.record_policy_violations(violations)
         except Exception as exc:
+            if raise_on_error:
+                raise
             # Contain failure and continue with last good snapshot
             # Errors are recorded by plugin_timer when metrics is enabled
             try:
