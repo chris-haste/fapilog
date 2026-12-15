@@ -7,17 +7,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redaction Behavior &mdash; fapilog 0.18.3 documentation</title>
+  <title>Redaction Behavior &mdash; fapilog latest documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
 
   
-    <link rel="canonical" href="https://docs.fapilog.dev/en/stable/redaction/behavior.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=8dd6f163"></script>
+      <script src="../_static/documentation_options.js?v=c6e86fd7"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,6 +29,9 @@
     <link rel="prev" title="Redaction Configuration" href="configuration.html" />
  
 
+
+<link rel="canonical" href="https://docs.fapilog.dev/en/stable/redaction/behavior.html" />
+<meta name="robots" content="noindex, follow" />
 
 
 </head>
@@ -665,7 +667,7 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </section>
 <section id="global-pipeline-behavior-redaction-fail-mode">
 <span id="global-pipeline-behavior-redaction_fail_mode"></span><h3>Global Pipeline Behavior (<code class="docutils literal notranslate"><span class="pre">redaction_fail_mode</span></code>)<a class="headerlink" href="#global-pipeline-behavior-redaction-fail-mode" title="Link to this heading"></a></h3>
-<p>Controls what happens when the entire redaction pipeline fails unexpectedly:</p>
+<p>Controls what happens when redaction fails unexpectedly, including when a single redactor raises:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Production/FastAPI/Serverless presets default to "warn"</span>
 <span class="n">Settings</span><span class="p">(</span><span class="n">preset</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>  <span class="c1"># redaction_fail_mode="warn"</span>
 
@@ -682,11 +684,11 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;open&quot;</span></code></p></td>
-<td><p>Pass original event through</p></td>
+<td><p>Skip the failed redactor and continue</p></td>
 <td><p>Development, debugging</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;warn&quot;</span></code></p></td>
-<td><p>Pass event through + emit diagnostic</p></td>
+<td><p>Skip the failed redactor, continue + emit diagnostic</p></td>
 <td><p>Production (default)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;closed&quot;</span></code></p></td>
@@ -695,6 +697,35 @@ Masks specific field paths under `data.*`. With production/fastapi/serverless pr
 </tr>
 </tbody>
 </table>
+</section>
+<section id="structured-and-unserializable-values">
+<h3>Structured and Unserializable Values<a class="headerlink" href="#structured-and-unserializable-values" title="Link to this heading"></a></h3>
+<p>Redactors work on a copy of the event in which structured values are plain data. Pydantic models, dataclasses, named tuples and other mappings become dicts and lists, so field paths reach inside them exactly as they do for a dict:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">with_redaction</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"data.user.password"</span><span class="p">])</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"signup"</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"bob"</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">"secret"</span><span class="p">))</span>
+<span class="c1"># data.user.password is masked</span>
+</pre></div>
+</div>
+<p>Values JSON cannot represent, such as <code class="docutils literal notranslate"><span class="pre">Decimal</span></code> or <code class="docutils literal notranslate"><span class="pre">bytes</span></code>, do not stop the rest of the event from being redacted. Content that cannot be copied safely is replaced with a marker:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Marker</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[REDACTED:CYCLE]</span></code></p></td>
+<td><p>The value contains itself</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[REDACTED:MAX_DEPTH]</span></code></p></td>
+<td><p>Nested deeper than 250 levels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[REDACTED:UNREADABLE]</span></code></p></td>
+<td><p>The object raised while being converted</p></td>
+</tr>
+</tbody>
+</table>
+<p>Redactors cannot see inside other objects. Avoid logging custom objects whose <code class="docutils literal notranslate"><span class="pre">str()</span></code> includes secrets.</p>
 </section>
 <section id="fallback-redaction-fallback-redact-mode">
 <span id="fallback-redaction-fallback_redact_mode"></span><h3>Fallback Redaction (<code class="docutils literal notranslate"><span class="pre">fallback_redact_mode</span></code>)<a class="headerlink" href="#fallback-redaction-fallback-redact-mode" title="Link to this heading"></a></h3>
