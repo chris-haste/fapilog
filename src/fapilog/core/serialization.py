@@ -2,7 +2,7 @@
 Zero-copy-oriented serialization utilities for core pipeline.
 
 This module provides JSON serialization optimized for the fapilog logging
-pipeline, minimizing copies by using orjson and exposing bytes directly.
+pipeline, minimizing copies by using meteorjson and exposing bytes directly.
 Callers can create memoryviews over the returned bytes to avoid further copying.
 
 Key functions:
@@ -32,7 +32,7 @@ from typing import (
     runtime_checkable,
 )
 
-import orjson
+import meteorjson
 
 from .errors import (
     ErrorCategory,
@@ -100,16 +100,16 @@ def serialize_mapping_to_json_bytes(
     *,
     on_memory_usage_bytes: Callable[[int], None] | None = None,
 ) -> SerializedView:
-    """Serialize mapping to JSON bytes using orjson without intermediate str.
+    """Serialize mapping to JSON bytes using meteorjson without intermediate str.
 
     Returns a `SerializedView` exposing a memoryview to avoid copying when
     writing to files or sockets.
     """
     try:
-        data = orjson.dumps(
+        data = meteorjson.dumps(
             payload,
             default=_default,
-            option=orjson.OPT_SORT_KEYS,
+            option=meteorjson.OPT_SORT_KEYS,
         )
     except TypeError as e:
         context = create_error_context(
