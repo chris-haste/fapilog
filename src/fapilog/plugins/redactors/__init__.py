@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Iterable, Protocol, runtime_checkable
 
-import orjson
+import meteorjson
 
 from ...core import diagnostics
 from ...metrics.metrics import MetricsCollector, plugin_timer
@@ -48,12 +48,12 @@ class BaseRedactor(Protocol):
 
 
 def _deep_copy_event(event: dict) -> dict:
-    """Deep-copy a JSON-like event dict via orjson roundtrip.
+    """Deep-copy a JSON-like event dict via meteorjson roundtrip.
 
-    Events are JSON-serializable by contract, so orjson.loads(orjson.dumps(...))
+    Events are JSON-serializable by contract, so meteorjson.loads(meteorjson.dumps(...))
     produces a fully independent copy with no shared nested references.
     """
-    result: dict = orjson.loads(orjson.dumps(event))
+    result: dict = meteorjson.loads(meteorjson.dumps(event))
     return result
 
 

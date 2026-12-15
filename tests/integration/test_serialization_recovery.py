@@ -46,7 +46,7 @@ pytestmark = pytest.mark.integration
 
 
 class NonSerializable:
-    """Object that cannot be JSON serialized by orjson."""
+    """Object that cannot be JSON serialized by meteorjson."""
 
     pass
 
