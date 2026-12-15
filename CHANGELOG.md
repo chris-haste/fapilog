@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file. This change
 
 ## [Unreleased]
 
+## [0.18.3] - 2026-12-15
+
+Security release. Upgrading is recommended for all users.
+
+### Security
+
+- **Core - Replace orjson with meteorjson:** `orjson` has public, unpatched vulnerabilities, including heap buffer overflows when serializing lists (CVE-2026-120506, CVE-2026-111186) and key substitution when parsing (CVE-2026-111182). fapilog now depends on `meteorjson`, an API-compatible fork maintained by Trail of Bits with fixes for these issues. The fork is maintained until 2027-05-31; a permanent replacement will follow. If your application imports `orjson` without declaring it, add it or an alternative to your own dependencies. Upgrading fapilog does not uninstall `orjson`.
+- **Known issue - meteorjson 3.13.0:** Two medium-severity advisories are awaiting a `meteorjson` release: a crash when a custom `tzinfo` raises during serialization (GHSA-qrww-563p-hxwh) and a memory leak with dynamically created dataclasses on Python 3.12+ (GHSA-qqhf-38q8-r27p). Upgrade `meteorjson` when a fix is published.
+
+### Fixed
+
+- **Redactors - Preserve fields with colliding keys:** Redaction no longer drops an event field when two keys collide in the JSON parser's key cache.
+
 ## [0.18.2] - 2026-12-14
 
 Maintenance release. No API or behavior changes.
