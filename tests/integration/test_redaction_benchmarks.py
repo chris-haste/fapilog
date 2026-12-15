@@ -170,7 +170,7 @@ class TestAC8CumulativePipeline:
 
         # Budget: adding the 4th redactor should cost roughly 1/3 of the
         # baseline (one extra traversal on top of three). Allow up to 50%
-        # to accommodate orjson deep-copy cost per redactor in the pipeline.
+        # to accommodate meteorjson deep-copy cost per redactor in the pipeline.
         assert overhead_pct <= 50.0, (
             f"AC8: cumulative overhead {overhead_pct:.1f}% exceeds 50% budget "
             f"(baseline={baseline.avg_latency_ms * 1000:.1f}us, "
