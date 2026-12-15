@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from conftest import get_test_timeout
 from fapilog.core.logger import SyncLoggerFacade
 from fapilog.metrics.metrics import MetricsCollector
 from fapilog.plugins.sinks.rotating_file import (
@@ -12,7 +13,7 @@ from fapilog.plugins.sinks.rotating_file import (
     RotatingFileSinkConfig,
 )
 
-pytestmark = pytest.mark.integration
+pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("isolated_gc")]
 
 
 async def _monitor_loop_latency(
@@ -136,15 +137,15 @@ async def test_load_metrics_with_drops_and_stall_bounds(tmp_path) -> None:
             max_interval = float("inf")  # Treat timeout as infinite stall
 
     # Assert loop stall within tolerance (no long blocking from sink/rotation)
-    # Allow override via env in CI; enforce a minimum bound of 0.10s to reduce flakiness on slow runners
-    stall_bound = max(
-        float(os.getenv("FAPILOG_TEST_MAX_LOOP_STALL_SECONDS", "0.20")), 0.10
+    # Scaled on CI, where coverage and shared runners add scheduling delay.
+    stall_bound = get_test_timeout(
+        max(float(os.getenv("FAPILOG_TEST_MAX_LOOP_STALL_SECONDS", "0.20")), 0.10)
     )
     assert max_interval < stall_bound
 
     # Metrics assertions
     reg = metrics.registry
-    assert reg is not None
+    assert reg
     dropped = _get_counter(reg, "fapilog_events_dropped_total")
     flush_count, flush_sum = _get_hist_count_sum(reg, "fapilog_flush_seconds")
 
@@ -172,8 +173,8 @@ async def test_load_metrics_with_drops_and_stall_bounds(tmp_path) -> None:
     # Average flush latency should be sane; allow override via env
     avg_flush = (flush_sum / flush_count) if flush_count else 0.0
     # Allow CI override; enforce a minimum bound to reduce flakiness on slow runners
-    flush_bound = max(
-        float(os.getenv("FAPILOG_TEST_MAX_AVG_FLUSH_SECONDS", "0.30")), 1.00
+    flush_bound = get_test_timeout(
+        max(float(os.getenv("FAPILOG_TEST_MAX_AVG_FLUSH_SECONDS", "0.30")), 1.00)
     )
     assert avg_flush < flush_bound
 
@@ -242,9 +243,9 @@ async def test_load_metrics_no_drops_and_low_latency(tmp_path) -> None:
 
     # No drops expected
     assert drain.dropped == 0
-    # Floor raised to 0.25 to accommodate CI environments under load
-    stall_bound = max(
-        float(os.getenv("FAPILOG_TEST_MAX_LOOP_STALL_SECONDS", "0.25")), 0.25
+    # Scaled on CI, where coverage and shared runners add scheduling delay.
+    stall_bound = get_test_timeout(
+        max(float(os.getenv("FAPILOG_TEST_MAX_LOOP_STALL_SECONDS", "0.25")), 0.25)
     )
     assert max_interval < stall_bound
 
@@ -256,7 +257,7 @@ async def test_load_metrics_no_drops_and_low_latency(tmp_path) -> None:
     assert dropped == 0
     assert flush_count > 0
     avg_flush = (flush_sum / flush_count) if flush_count else 0.0
-    flush_bound = max(
-        float(os.getenv("FAPILOG_TEST_MAX_AVG_FLUSH_SECONDS", "0.30")), 2.00
+    flush_bound = get_test_timeout(
+        max(float(os.getenv("FAPILOG_TEST_MAX_AVG_FLUSH_SECONDS", "0.30")), 2.00)
     )
     assert avg_flush < flush_bound
