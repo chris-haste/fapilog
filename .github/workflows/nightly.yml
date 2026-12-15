@@ -14,6 +14,8 @@ jobs:
   full-test-suite:
     name: Full Test Suite & Coverage
     runs-on: ubuntu-latest
+    # Normally takes 10-15 minutes. The default limit would let a hang run for 6 hours.
+    timeout-minutes: 45
     strategy:
       # One version failing should not hide results from the others
       fail-fast: false

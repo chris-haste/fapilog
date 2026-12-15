@@ -6,7 +6,6 @@ import dataclasses
 import enum
 import json
 import math
-import threading
 import uuid
 from collections import OrderedDict, namedtuple
 from datetime import date, datetime, time, timedelta, timezone
@@ -218,27 +217,39 @@ def test_copy_replaces_objects_that_cannot_be_read() -> None:
     }
 
 
-def test_copy_tolerates_concurrent_mutation() -> None:
-    """The caller may keep changing a logged dict while the worker copies it."""
-    live: dict[str, Any] = {str(i): {"v": i} for i in range(200)}
-    stop = threading.Event()
+@pytest.mark.parametrize("wrappers", [0, 30], ids=["fast_path", "cycle_aware_path"])
+@pytest.mark.parametrize("kind", ["dict", "list"])
+def test_copy_tolerates_mutation_while_copying(kind: str, wrappers: int) -> None:
+    """The caller may keep changing a logged container while it is copied.
 
-    def churn() -> None:
-        i = 0
-        while not stop.is_set():
-            live[f"new{i % 50}"] = i
-            live.pop(f"new{(i + 25) % 50}", None)
-            i += 1
+    The change is made from inside the copy, not from a second thread. A busy
+    thread made this test take hours when coverage was on, and could also miss
+    the moment that matters.
+    """
+    live: Any = {} if kind == "dict" else []
 
-    thread = threading.Thread(target=churn)
-    thread.start()
-    try:
-        for _ in range(2000):
-            copied = copy_event({"data": live})
-            assert copied["data"]["0"] == {"v": 0}
-    finally:
-        stop.set()
-        thread.join()
+    class Grows:
+        def model_dump(self, **_: Any) -> Any:
+            if kind == "dict":
+                live[f"late{len(live)}"] = "late"
+            else:
+                live.append("late")
+            return "copied"
+
+    if kind == "dict":
+        live.update(a=Grows(), b=1)
+    else:
+        live.extend([Grows(), 1])
+    event: Any = live
+    for _ in range(wrappers):
+        event = [event]
+
+    copied: Any = copy_event({"data": event})["data"]
+    for _ in range(wrappers):
+        copied = copied[0]
+
+    assert copied == ({"a": "copied", "b": 1} if kind == "dict" else ["copied", 1])
+    assert "late" in (live.values() if kind == "dict" else live)
 
 
 @pytest.mark.asyncio
@@ -249,7 +260,7 @@ async def test_failing_redactor_drops_event_in_closed_mode() -> None:
         level="INFO", message="m", extra={"nested": {"password": "s"}}
     )
 
-    await worker._flush_batch([event])
+    await worker._flush_batch([dict(event)])
 
     assert written == []
     assert worker._counters["dropped"] == 1
@@ -264,7 +275,7 @@ async def test_failing_redactor_keeps_last_good_snapshot(mode: str) -> None:
         level="INFO", message="m", extra={"nested": {"password": "s"}}
     )
 
-    await worker._flush_batch([event])
+    await worker._flush_batch([dict(event)])
 
     assert written[0]["data"]["nested"] == {"password": "s"}
 
