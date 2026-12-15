@@ -430,7 +430,12 @@ class LoggerWorker:
         if not redactors:
             return entry
         try:
-            return await redact_in_order(entry, redactors, metrics=self._metrics)
+            return await redact_in_order(
+                entry,
+                redactors,
+                metrics=self._metrics,
+                raise_on_error=self._redaction_fail_mode == "closed",
+            )
         except Exception as exc:
             # Record metric for all fail modes
             if self._metrics:
