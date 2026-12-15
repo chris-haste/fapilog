@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file. This change
 
 ## [Unreleased]
 
+## [0.18.2] - 2026-12-14
+
+Maintenance release. No API or behavior changes.
+
+### Fixed
+
+- **Sinks - Pass bytes content to http sender:** Normalize batch payloads to `bytes` before `HttpSink` sends them, matching the sender's type contract. Fixes a type error under mypy 2.x.
+
+### Security
+
+- **Development dependencies:** Refresh `uv.lock`, resolving all open Dependabot alerts in the development and CI environment, including `cryptography`, `urllib3`, `starlette`, `certifi`, `anyio`, `virtualenv` and `filelock`. The lockfile is not part of the published package, so upgrade these packages in your own environment if you use them. The lockfile now targets Python 3.11+; the package still supports Python 3.10.
+- **Known issue - orjson:** As of this release, `orjson` 3.13.0 and earlier have open advisories (PYSEC-2026-4403, PYSEC-2026-4404, PYSEC-2026-4405, PYSEC-2026-4406) with no patched version available. Upgrade `orjson` when a fix is published.
+
+### Documentation
+
+- **User guide - Prefer with_queue_budget() over integer queue sizes:** Use `with_queue_budget()` in builder configuration examples and add memory context to queue size references.
+
 ## [0.18.1] - 2026-02-19
 
 ### Fixed
