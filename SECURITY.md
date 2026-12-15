@@ -6,14 +6,12 @@ The following versions of fapilog are currently supported with security updates:
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.11.x  | :white_check_mark: |
-| 0.10.x  | :white_check_mark: |
-| < 0.10  | :x:                |
+| 0.18.x  | :white_check_mark: |
+| < 0.18  | :x:                |
 
 ## Version Support Policy
 
-- **Current release (0.11.x)**: Full security support
-- **Previous minor (0.10.x)**: Security fixes only, 6 months after next minor release
+- **Current minor release (0.18.x)**: Full security support. Use 0.18.4 or later, which fixes [GHSA-36pw-vf97-qxr2](https://github.com/chris-haste/fapilog/security/advisories/GHSA-36pw-vf97-qxr2).
 - **Older versions**: No support, upgrade recommended
 
 ## Reporting a Vulnerability
