@@ -178,13 +178,16 @@ class HttpSink(BatchingMixin):
     async def _send_batch(self, batch: list[dict[str, Any]]) -> None:
         try:
             payload, content_type = self._format_batch(batch)
+            content = (
+                bytes(payload) if isinstance(payload, (bytes, bytearray)) else None
+            )
             headers = dict(self._config.headers)
             headers["Content-Type"] = content_type
 
             response = await self._sender.post(
                 self._config.endpoint,
-                json=payload if not isinstance(payload, (bytes, bytearray)) else None,
-                content=payload if isinstance(payload, (bytes, bytearray)) else None,
+                json=payload if content is None else None,
+                content=content,
                 headers=headers,
             )
             self._last_status = response.status_code
