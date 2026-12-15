@@ -81,7 +81,7 @@ fapilog automatically installs these core dependencies:
 
 - `pydantic` and `pydantic-settings` - Settings and validation
 - `httpx` - HTTP client for webhook/remote sinks
-- `orjson` - Fast JSON handling
+- `meteorjson` - Fast JSON handling (security-patched fork of `orjson`)
 - `packaging` - Version parsing and compatibility helpers
 
 ### Optional Dependencies

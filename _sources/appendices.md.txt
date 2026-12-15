@@ -339,7 +339,7 @@ fapilog builds on the work of many open source projects:
 - **asyncio-mqtt** - MQTT client support
 - **aiofiles** - Async file operations
 - **httpx** - HTTP client library
-- **orjson** - Fast JSON serialization
+- **meteorjson** - Fast JSON serialization (security-patched fork of `orjson`)
 - **prometheus-client** - Metrics collection
 
 #### Inspiration
